@@ -37,7 +37,7 @@ const socials = [
 >
   <!-- PROMO BANNER — dải gold mảnh, chữ đen -->
   <div class="bg-gold text-night text-center text-[13px] font-bold py-2 px-4">
-    🎁 Học thử miễn phí buổi đầu cho con — <a href={href('/#dang-ky')} class="underline underline-offset-2 hover:opacity-70 transition">đăng ký ngay</a>
+    🎁 Học thử miễn phí buổi đầu cho con — <a href={href('/dang-ky')} class="underline underline-offset-2 hover:opacity-70 transition">đăng ký ngay</a>
   </div>
 
   <!-- HERO COLLAGE (nền đen, wordmark FITCITY khổng lồ + ảnh rải rác) -->
@@ -136,7 +136,7 @@ const socials = [
             Đăng ký một buổi học thử miễn phí — đội ngũ FitCity đánh giá tư thế và tư vấn lộ trình phù hợp với con.
           </p>
         </div>
-        <a href="tel:19000000" class="btn btn-dark text-base px-8 py-4 shrink-0">Đăng ký học thử →</a>
+        <a href={href('/dang-ky')} class="btn btn-dark text-base px-8 py-4 shrink-0">Đăng ký học thử →</a>
       </div>
     </div>
   </section>
@@ -205,7 +205,7 @@ const socials = [
   <HugeBand
     word="LỚP HỌC"
     tone="night"
-    sub='Lịch lớp buổi chiều &amp; cuối tuần — <a href="#" class="text-gold underline underline-offset-4">xem lịch học</a> chi tiết từng chi nhánh.'
+    sub={`Lịch lớp buổi chiều &amp; cuối tuần — <a href="${href('/lich-hoc')}" class="text-gold underline underline-offset-4">xem lịch học</a> chi tiết từng chi nhánh.`}
   />
 
   <!-- SOCIAL BAND (teardown #9). Footer ở Base layout (teardown #10). -->

@@ -1,0 +1,173 @@
+---
+// Trang LỊCH HỌC tổng (S5/T5.2) — gộp lịch mọi chi nhánh, lọc theo chương trình · chi nhánh · độ tuổi.
+// Dark Phive-faithful. Lọc bằng island JS nhẹ (re-bind astro:page-load). Lịch sinh deterministic
+// từ timetableFor() nên ổn định giữa các build (không random).
+import Base from '../layouts/Base.astro';
+import branches from '../data/branches.json';
+import { timetableFor } from '../lib/branch-content';
+import { organizationSchema, breadcrumbSchema } from '../schema/jsonld';
+import { href } from '../lib/href';
+import Button from '../components/Button.astro';
+import SectionShell from '../components/SectionShell.astro';
+import RoundIcon from '../components/RoundIcon.astro';
+import Reveal from '../components/Reveal.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+// Gộp toàn bộ slot mọi chi nhánh, gắn thông tin chi nhánh.
+const DAY_ORDER = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+const rows = branches
+  .flatMap((b) =>
+    timetableFor(b.slug).map((s) => ({
+      ...s,
+      branchSlug: b.slug,
+      branchName: b.name,
+      city: b.city,
+    })),
+  )
+  .sort((a, b) => DAY_ORDER.indexOf(a.day) - DAY_ORDER.indexOf(b.day) || a.time.localeCompare(b.time));
+
+const PROGRAMS = ['GymKid', 'PilatesKid', 'Chỉnh tư thế'];
+const AGES = ['5–8', '9–12', '13–16'];
+const cities = [...new Set(branches.map((b) => b.city))];
+const progColor: Record<string, 'brand' | 'leaf' | 'sky'> = {
+  GymKid: 'brand',
+  PilatesKid: 'leaf',
+  'Chỉnh tư thế': 'sky',
+};
+
+const crumb = [
+  { name: 'Trang chủ', path: '/' },
+  { name: 'Lịch học', path: '/lich-hoc/' },
+];
+const schema = [organizationSchema(), breadcrumbSchema(crumb)];
+---
+<Base
+  title="Lịch học toàn hệ thống — GymKid · PilatesKid · Chỉnh tư thế | FitCity"
+  description="Lịch lớp vận động & chỉnh tư thế trẻ em FitCity tại 11 chi nhánh Hà Nội & TP.HCM. Lọc theo chương trình, chi nhánh và độ tuổi để chọn khung giờ phù hợp với con."
+  schema={schema}
+>
+  <!-- HERO -->
+  <section class="bg-night overflow-hidden">
+    <div class="wrap pt-10 md:pt-14 pb-12 md:pb-16">
+      <Reveal><Breadcrumb items={crumb} tone="dark" class="mb-8" /></Reveal>
+      <Reveal as="span" class="eyebrow">Lịch lớp toàn hệ thống</Reveal>
+      <Reveal as="h1" delay={70} class="mt-3 huge text-gold">LỊCH HỌC</Reveal>
+      <Reveal as="p" delay={140} class="mt-6 max-w-[640px] text-lg md:text-xl text-cloud">
+        Lọc theo chương trình, chi nhánh và độ tuổi để tìm khung giờ phù hợp với con. Lịch có thể điều chỉnh theo khoá — liên hệ để xác nhận chỗ.
+      </Reveal>
+    </div>
+  </section>
+
+  <!-- FILTER + BẢNG -->
+  <SectionShell tone="soft" pad="md">
+    <div data-tt class="space-y-7">
+      <!-- Bộ lọc: chương trình -->
+      <div>
+        <span class="block text-xs font-bold uppercase tracking-wider text-mut mb-2.5">Chương trình</span>
+        <div class="flex flex-wrap gap-2.5" data-group="prog">
+          <button type="button" data-val="all" aria-pressed="true" class="tt-chip is-active">Tất cả</button>
+          {PROGRAMS.map((p) => <button type="button" data-val={p} aria-pressed="false" class="tt-chip">{p}</button>)}
+        </div>
+      </div>
+      <!-- Bộ lọc: chi nhánh (theo thành phố) -->
+      <div>
+        <span class="block text-xs font-bold uppercase tracking-wider text-mut mb-2.5">Chi nhánh</span>
+        <div class="flex flex-wrap gap-2.5" data-group="branch">
+          <button type="button" data-val="all" aria-pressed="true" class="tt-chip is-active">Tất cả</button>
+          {cities.map((city) => (
+            <>
+              <span class="self-center text-[11px] font-bold uppercase tracking-wider text-gold/80 pl-1">{city}</span>
+              {branches.filter((b) => b.city === city).map((b) => (
+                <button type="button" data-val={b.slug} aria-pressed="false" class="tt-chip">{b.name.replace('FitCity ', '')}</button>
+              ))}
+            </>
+          ))}
+        </div>
+      </div>
+      <!-- Bộ lọc: độ tuổi -->
+      <div>
+        <span class="block text-xs font-bold uppercase tracking-wider text-mut mb-2.5">Độ tuổi</span>
+        <div class="flex flex-wrap gap-2.5" data-group="age">
+          <button type="button" data-val="all" aria-pressed="true" class="tt-chip is-active">Tất cả</button>
+          {AGES.map((a) => <button type="button" data-val={a} aria-pressed="false" class="tt-chip">{a} tuổi</button>)}
+        </div>
+      </div>
+
+      <!-- Số kết quả -->
+      <p class="text-sm text-mut"><span data-tt-count>{rows.length}</span> lớp phù hợp</p>
+
+      <!-- Bảng lịch -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3" data-tt-grid>
+        {rows.map((r) => (
+          <a
+            href={href(`/chi-nhanh/${r.branchSlug}#lich-hoc`)}
+            data-prog={r.program}
+            data-branch={r.branchSlug}
+            data-age={r.age}
+            class="card-dark p-5 flex items-center gap-4 hover:border-gold transition group"
+          >
+            <RoundIcon color={progColor[r.program] ?? 'gold'} size="sm" glyph={r.day} class="!text-sm font-display" />
+            <div class="min-w-0">
+              <div class="font-extrabold text-white">{r.time} · <span class="text-gold">{r.program}</span></div>
+              <div class="text-sm text-cloud truncate">{r.branchName.replace('FitCity ', '')} · {r.age} tuổi</div>
+              <div class="text-xs text-mut">{r.city}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+      <p class="text-cloud" data-tt-empty hidden>Chưa có lớp nào khớp bộ lọc — thử nới lại lựa chọn.</p>
+    </div>
+
+    <!-- CTA -->
+    <div class="flex flex-wrap gap-3 mt-12" data-reveal>
+      <Button href="/dang-ky">Đăng ký học thử →</Button>
+      <Button href="/chi-nhanh" variant="ghost">Xem tất cả chi nhánh</Button>
+    </div>
+  </SectionShell>
+</Base>
+
+<script>
+  // Lọc lịch học tổng (T5.2) — 3 nhóm filter (prog · branch · age) giao nhau (AND). Re-bind astro:page-load.
+  function initTimetablePage() {
+    const root = document.querySelector('[data-tt]');
+    if (!root || (root as any).__bound) return;
+    (root as any).__bound = true;
+
+    const grid = root.querySelector('[data-tt-grid]')!;
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-prog]'));
+    const countEl = root.querySelector('[data-tt-count]') as HTMLElement | null;
+    const emptyEl = root.querySelector('[data-tt-empty]') as HTMLElement | null;
+    const state: Record<string, string> = { prog: 'all', branch: 'all', age: 'all' };
+
+    const apply = () => {
+      let visible = 0;
+      for (const c of cards) {
+        const show =
+          (state.prog === 'all' || c.dataset.prog === state.prog) &&
+          (state.branch === 'all' || c.dataset.branch === state.branch) &&
+          (state.age === 'all' || c.dataset.age === state.age);
+        c.hidden = !show;
+        if (show) visible++;
+      }
+      if (countEl) countEl.textContent = String(visible);
+      if (emptyEl) emptyEl.hidden = visible !== 0;
+    };
+
+    root.querySelectorAll<HTMLElement>('[data-group]').forEach((group) => {
+      const key = group.dataset.group!;
+      const chips = Array.from(group.querySelectorAll<HTMLButtonElement>('.tt-chip'));
+      chips.forEach((chip) =>
+        chip.addEventListener('click', () => {
+          state[key] = chip.dataset.val || 'all';
+          chips.forEach((c) => {
+            const on = c === chip;
+            c.classList.toggle('is-active', on);
+            c.setAttribute('aria-pressed', String(on));
+          });
+          apply();
+        }),
+      );
+    });
+  }
+  document.addEventListener('astro:page-load', initTimetablePage);
+</script>

@@ -43,6 +43,14 @@
   /* chip lọc lịch học (trang chi nhánh) */
   .tt-chip { @apply inline-flex items-center rounded-full px-5 py-2.5 text-sm font-bold border-[1.5px] border-night-line text-cloud transition duration-200 ease-phive hover:border-gold hover:text-gold; }
   .tt-chip.is-active { @apply bg-gold text-night border-gold hover:text-night; }
+
+  /* Form đăng ký (S5) — input nền tối, focus viền gold */
+  .fc-input {
+    @apply w-full rounded-xl2 bg-night border-[1.5px] border-night-line text-white placeholder:text-mut px-4 py-3 text-[15px] transition duration-200 ease-phive;
+    @apply focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25;
+  }
+  .fc-input.fc-invalid { @apply border-brand focus:border-brand focus:ring-brand/25; }
+  .fc-err { @apply text-brand text-[13px] font-semibold mt-1.5; }
 }
 
 /* Page transition (Astro View Transitions) — fade mượt kiểu "app" */

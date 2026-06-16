@@ -51,6 +51,36 @@ export function branchSchema(b: Branch) {
   return node;
 }
 
+// Service schema cho trang chương trình (S5/T5.1) — dịch vụ lớp vận động trẻ em.
+interface ProgramLike { slug: string; name: string; summary: string; ages: string }
+export function programServiceSchema(p: ProgramLike) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE}/chuong-trinh/${p.slug}/#service`,
+    serviceType: p.name,
+    name: `${p.name} — lớp vận động trẻ em FitCity`,
+    description: p.summary,
+    provider: { '@id': `${SITE}/#organization` },
+    areaServed: ['Hà Nội', 'Thành phố Hồ Chí Minh'],
+    audience: { '@type': 'PeopleAudience', suggestedMinAge: 5, suggestedMaxAge: 16 },
+    url: `${SITE}/chuong-trinh/${p.slug}/`,
+  };
+}
+
+// FAQPage schema (S5/S6) — câu hỏi thường gặp, hiện rich result.
+export function faqSchema(items: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((it) => ({
+      '@type': 'Question',
+      name: it.q,
+      acceptedAnswer: { '@type': 'Answer', text: it.a },
+    })),
+  };
+}
+
 // BreadcrumbList (T4.8) — trỏ phân cấp Trang chủ › … › trang hiện tại.
 export function breadcrumbSchema(items: { name: string; path: string }[]) {
   return {

@@ -1,0 +1,206 @@
+---
+// Trang ĐĂNG KÝ HỌC THỬ (S5/T5.3 + T5.4) — form 1 cột, dark, nút gold, validate client-side.
+// Submit: nếu có PUBLIC_TRIAL_ENDPOINT (env) → POST JSON; nếu không → fallback mở mailto.
+// T5.4: panel "Đặt lịch tham quan" (gọi hotline / chỉ đường) ngay cạnh, không cần booking bên thứ 3.
+import Base from '../layouts/Base.astro';
+import branches from '../data/branches.json';
+import programs from '../data/programs.json';
+import { organizationSchema, breadcrumbSchema } from '../schema/jsonld';
+import { href } from '../lib/href';
+import SectionShell from '../components/SectionShell.astro';
+import RoundIcon from '../components/RoundIcon.astro';
+import Reveal from '../components/Reveal.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+const cities = [...new Set(branches.map((b) => b.city))];
+const AGES = ['5–8 tuổi', '9–12 tuổi', '13–16 tuổi'];
+
+const crumb = [
+  { name: 'Trang chủ', path: '/' },
+  { name: 'Đăng ký học thử', path: '/dang-ky/' },
+];
+const schema = [organizationSchema(), breadcrumbSchema(crumb)];
+
+// Endpoint nhận đăng ký (đặt ở .env PUBLIC_TRIAL_ENDPOINT khi khách cung cấp webhook/booking).
+const endpoint = import.meta.env.PUBLIC_TRIAL_ENDPOINT || '';
+---
+<Base
+  title="Đăng ký học thử miễn phí — Lớp vận động trẻ em | FitCity"
+  description="Đăng ký một buổi học thử miễn phí cho con tại FitCity: GymKid · PilatesKid · chỉnh tư thế. Để lại tên & số điện thoại, đội ngũ FitCity tư vấn lộ trình phù hợp."
+  schema={schema}
+>
+  <!-- HERO -->
+  <section class="bg-night overflow-hidden">
+    <div class="wrap pt-10 md:pt-14 pb-10 md:pb-14">
+      <Reveal><Breadcrumb items={crumb} tone="dark" class="mb-8" /></Reveal>
+      <Reveal as="span" class="eyebrow">Học thử miễn phí buổi đầu</Reveal>
+      <Reveal as="h1" delay={70} class="mt-3 huge-md text-gold">ĐĂNG KÝ HỌC THỬ</Reveal>
+      <Reveal as="p" delay={140} class="mt-5 max-w-[620px] text-lg md:text-xl text-cloud">
+        Để lại thông tin, đội ngũ FitCity sẽ gọi lại trong giờ làm việc để xếp lịch và đánh giá tư thế cho con — hoàn toàn miễn phí.
+      </Reveal>
+    </div>
+  </section>
+
+  <SectionShell tone="soft" pad="md">
+    <div class="grid lg:grid-cols-[1.3fr_0.7fr] gap-8 lg:gap-12 items-start">
+      <!-- FORM -->
+      <Reveal class="card-dark p-6 md:p-9">
+        <form data-trial-form data-endpoint={endpoint} novalidate class="space-y-5">
+          <div>
+            <label for="f-name" class="block text-sm font-bold text-white mb-2">Tên phụ huynh <span class="text-gold">*</span></label>
+            <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="VD: Nguyễn Văn A" class="fc-input" />
+            <p class="fc-err" data-err="name" hidden>Vui lòng nhập tên phụ huynh.</p>
+          </div>
+
+          <div>
+            <label for="f-phone" class="block text-sm font-bold text-white mb-2">Số điện thoại <span class="text-gold">*</span></label>
+            <input id="f-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="VD: 09xx xxx xxx" class="fc-input" />
+            <p class="fc-err" data-err="phone" hidden>Số điện thoại chưa hợp lệ (10–11 số).</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="f-branch" class="block text-sm font-bold text-white mb-2">Chi nhánh <span class="text-gold">*</span></label>
+              <select id="f-branch" name="branch" required class="fc-input">
+                <option value="" disabled selected>Chọn chi nhánh…</option>
+                {cities.map((city) => (
+                  <optgroup label={city}>
+                    {branches.filter((b) => b.city === city).map((b) => (
+                      <option value={b.slug}>{b.name.replace('FitCity ', '')}</option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+              <p class="fc-err" data-err="branch" hidden>Vui lòng chọn chi nhánh.</p>
+            </div>
+            <div>
+              <label for="f-program" class="block text-sm font-bold text-white mb-2">Chương trình</label>
+              <select id="f-program" name="program" class="fc-input">
+                <option value="">Chưa chắc — tư vấn giúp con</option>
+                {programs.map((p) => <option value={p.name}>{p.name}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="f-age" class="block text-sm font-bold text-white mb-2">Độ tuổi của con</label>
+            <select id="f-age" name="age" class="fc-input">
+              <option value="">Chọn độ tuổi…</option>
+              {AGES.map((a) => <option value={a}>{a}</option>)}
+            </select>
+          </div>
+
+          <div>
+            <label for="f-note" class="block text-sm font-bold text-white mb-2">Ghi chú (tuỳ chọn)</label>
+            <textarea id="f-note" name="note" rows="3" placeholder="VD: con hay gù lưng, muốn cải thiện tư thế…" class="fc-input resize-y"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full justify-center text-base py-4" data-submit>
+            Gửi đăng ký học thử →
+          </button>
+          <p class="text-xs text-mut text-center">Bằng việc gửi, bạn đồng ý để FitCity liên hệ tư vấn. Thông tin chỉ dùng cho mục đích này.</p>
+
+          <!-- Trạng thái thành công -->
+          <div data-trial-ok hidden class="rounded-xl2 border border-leaf/40 bg-leaf/10 p-6 text-center">
+            <div class="text-3xl">✅</div>
+            <h3 class="text-lg font-extrabold text-white mt-2">Đã nhận đăng ký!</h3>
+            <p class="text-cloud text-[15px] mt-1">Cảm ơn bạn — FitCity sẽ liên hệ sớm để xếp lịch học thử cho con.</p>
+          </div>
+        </form>
+      </Reveal>
+
+      <!-- T5.4: ĐẶT LỊCH THAM QUAN / liên hệ nhanh -->
+      <div class="space-y-4">
+        <Reveal class="card-dark p-7">
+          <RoundIcon color="gold" size="sm" glyph="📞" />
+          <h2 class="text-lg font-extrabold mt-4">Muốn tham quan trước?</h2>
+          <p class="text-cloud text-[15px] mt-2">Gọi hotline để đặt lịch ghé thăm cơ sở, gặp HLV và xem không gian tập trước khi đăng ký.</p>
+          <a href="tel:19000000" class="inline-block mt-4 font-bold text-gold hover:opacity-80 transition">☎ 1900 0000</a>
+        </Reveal>
+        <Reveal delay={90} class="card-dark p-7">
+          <RoundIcon color="leaf" size="sm" glyph="📍" />
+          <h2 class="text-lg font-extrabold mt-4">Tìm chi nhánh gần nhà</h2>
+          <p class="text-cloud text-[15px] mt-2">11 chi nhánh phủ khắp Hà Nội &amp; TP.HCM — xem địa chỉ, giờ học và chỉ đường.</p>
+          <a href={href('/chi-nhanh')} class="inline-block mt-4 font-bold text-gold hover:opacity-80 transition">Xem 11 chi nhánh →</a>
+        </Reveal>
+        <Reveal delay={180} class="card-dark p-7">
+          <RoundIcon color="brand" size="sm" glyph="🎁" />
+          <h2 class="text-lg font-extrabold mt-4">Buổi đầu miễn phí</h2>
+          <p class="text-cloud text-[15px] mt-2">Buổi học thử gồm đánh giá tư thế đầu khoá và tư vấn lộ trình — không mất phí, không ràng buộc.</p>
+        </Reveal>
+      </div>
+    </div>
+  </SectionShell>
+</Base>
+
+<script>
+  // Form đăng ký học thử (T5.3) — validate client-side + submit. Re-bind astro:page-load.
+  function initTrialForm() {
+    const form = document.querySelector<HTMLFormElement>('[data-trial-form]');
+    if (!form || (form as any).__bound) return;
+    (form as any).__bound = true;
+
+    const showErr = (key: string, on: boolean) => {
+      const el = form.querySelector<HTMLElement>(`[data-err="${key}"]`);
+      const field = form.querySelector<HTMLElement>(`[name="${key}"]`);
+      if (el) el.hidden = !on;
+      if (field) field.classList.toggle('fc-invalid', on);
+    };
+
+    const validate = () => {
+      const data = new FormData(form);
+      let ok = true;
+      const name = String(data.get('name') || '').trim();
+      const phone = String(data.get('phone') || '').replace(/[\s.\-]/g, '');
+      const branch = String(data.get('branch') || '');
+      const nameOk = name.length >= 2;
+      const phoneOk = /^0\d{9,10}$/.test(phone);
+      const branchOk = branch !== '';
+      showErr('name', !nameOk);
+      showErr('phone', !phoneOk);
+      showErr('branch', !branchOk);
+      ok = nameOk && phoneOk && branchOk;
+      return ok;
+    };
+
+    // Xoá lỗi khi user sửa
+    form.querySelectorAll<HTMLElement>('[name]').forEach((f) =>
+      f.addEventListener('input', () => f.classList.remove('fc-invalid')));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate()) {
+        form.querySelector<HTMLElement>('.fc-invalid')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+      const ok = form.querySelector<HTMLElement>('[data-trial-ok]')!;
+      const endpoint = form.dataset.endpoint || '';
+      const payload = Object.fromEntries(new FormData(form).entries());
+
+      btn.disabled = true;
+      btn.textContent = 'Đang gửi…';
+      try {
+        if (endpoint) {
+          await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+        } else {
+          // Fallback chưa có webhook: mở mailto để gửi nội dung đăng ký.
+          const body = Object.entries(payload).map(([k, v]) => `${k}: ${v}`).join('%0D%0A');
+          window.location.href = `mailto:contact@fitcity.vn?subject=${encodeURIComponent('Đăng ký học thử FitCity')}&body=${body}`;
+        }
+        form.querySelectorAll<HTMLElement>('input,select,textarea,[data-submit],.text-xs').forEach((el) => (el.style.display = 'none'));
+        ok.hidden = false;
+        ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch {
+        btn.disabled = false;
+        btn.textContent = 'Gửi lại →';
+        alert('Có lỗi khi gửi. Vui lòng gọi hotline 1900 0000 để được hỗ trợ.');
+      }
+    });
+  }
+  document.addEventListener('astro:page-load', initTrialForm);
+</script>
