@@ -39,6 +39,10 @@
 
   /* thẻ tối tái dùng */
   .card-dark { @apply bg-night-card border border-night-line rounded-xl2 transition duration-200 ease-phive; }
+
+  /* chip lọc lịch học (trang chi nhánh) */
+  .tt-chip { @apply inline-flex items-center rounded-full px-5 py-2.5 text-sm font-bold border-[1.5px] border-night-line text-cloud transition duration-200 ease-phive hover:border-gold hover:text-gold; }
+  .tt-chip.is-active { @apply bg-gold text-night border-gold hover:text-night; }
 }
 
 /* Page transition (Astro View Transitions) — fade mượt kiểu "app" */

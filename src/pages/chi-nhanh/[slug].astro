@@ -1,0 +1,257 @@
+---
+// Template chi nhánh ×11 (S4) — sinh từ branches.json, bám teardown Phive mục B.
+// Mỗi trang nội dung ĐỊA PHƯƠNG HOÁ riêng (branch-content.ts) chống trùng + LocalBusiness JSON-LD.
+import Base from '../../layouts/Base.astro';
+import branches from '../../data/branches.json';
+import { localeFor, timetableFor } from '../../lib/branch-content';
+import { branchSchema, organizationSchema, breadcrumbSchema } from '../../schema/jsonld';
+import { href } from '../../lib/href';
+import Button from '../../components/Button.astro';
+import SectionShell from '../../components/SectionShell.astro';
+import MediaFrame from '../../components/MediaFrame.astro';
+import RoundIcon from '../../components/RoundIcon.astro';
+import Reveal from '../../components/Reveal.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+
+export function getStaticPaths() {
+  return branches.map((b) => ({ params: { slug: b.slug }, props: { branch: b } }));
+}
+
+const { branch } = Astro.props;
+const loc = localeFor(branch.slug);
+const slots = timetableFor(branch.slug);
+
+// Related: 1 chi nhánh khác CÙNG thành phố (vòng quanh), fallback chi nhánh kế tiếp.
+const idx = branches.findIndex((b) => b.slug === branch.slug);
+const related =
+  branches.find((b) => b.city === branch.city && b.slug !== branch.slug) ??
+  branches[(idx + 1) % branches.length];
+
+// Bộ lọc lịch học theo chương trình.
+const PROGRAMS = ['GymKid', 'PilatesKid', 'Chỉnh tư thế'];
+const DAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+const progColor: Record<string, 'brand' | 'leaf' | 'sky'> = {
+  GymKid: 'brand',
+  PilatesKid: 'leaf',
+  'Chỉnh tư thế': 'sky',
+};
+
+// Bản đồ: tìm theo tên + quận (chưa có toạ độ thật trong branches.json).
+const mapQuery = encodeURIComponent(`${branch.name} ${branch.district} ${branch.city}`);
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+
+// 3 info card (teardown #4)
+const infoCards = [
+  {
+    icon: '📍', color: 'brand' as const, title: 'Địa chỉ',
+    lines: [branch.address, `${branch.district}, ${branch.city}`, loc.landmark],
+    cta: { label: 'Xem bản đồ →', href: mapUrl },
+  },
+  {
+    icon: '🕒', color: 'gold' as const, title: 'Giờ học',
+    lines: ['T2–T6: 16:00 – 20:00', 'T7 – CN: 08:00 – 18:00', 'Lịch chiều & cuối tuần linh hoạt'],
+  },
+  {
+    icon: '📞', color: 'leaf' as const, title: 'Liên hệ',
+    lines: [branch.phone, 'Tư vấn lộ trình & đặt lịch học thử'],
+    cta: { label: 'Gọi ngay →', href: `tel:${branch.phone.replace(/\s/g, '')}` },
+  },
+];
+
+const crumb = [
+  { name: 'Trang chủ', path: '/' },
+  { name: 'Chi nhánh', path: '/chi-nhanh/' },
+  { name: branch.name, path: `/chi-nhanh/${branch.slug}/` },
+];
+
+const schema = [
+  organizationSchema(),
+  branchSchema(branch),
+  breadcrumbSchema(crumb),
+];
+---
+<Base
+  title={`${branch.name} — Lớp vận động & chỉnh tư thế trẻ em | FitCity`}
+  description={`${branch.name} (${branch.district}, ${branch.city}): ${loc.intro} GymKid · PilatesKid · chỉnh tư thế cho trẻ 5–16 tuổi.`}
+  schema={schema}
+>
+  <!-- PROMO BANNER -->
+  <div class="bg-gold text-night text-center text-[13px] font-bold py-2 px-4">
+    🎁 Học thử miễn phí buổi đầu tại {branch.name} — <a href={href('#dang-ky')} class="underline underline-offset-2 hover:opacity-70 transition">đăng ký ngay</a>
+  </div>
+
+  <!-- HERO CLUB (teardown #3): tên + tag + intro + metric -->
+  <section class="bg-night overflow-hidden">
+    <div class="wrap pt-10 md:pt-14 pb-16 md:pb-24">
+      <Reveal><Breadcrumb items={crumb} tone="dark" class="mb-8" /></Reveal>
+      <Reveal as="span" class="eyebrow">{loc.tag}</Reveal>
+      <Reveal as="h1" delay={70} class="mt-3 huge-md text-gold">{branch.name}</Reveal>
+      <Reveal as="p" delay={140} class="mt-5 max-w-[640px] text-lg md:text-xl text-cloud">{loc.intro}</Reveal>
+      <Reveal delay={210} class="mt-7 flex flex-wrap items-center gap-3">
+        <span class="inline-flex items-center gap-2 rounded-full bg-night-card border border-night-line px-4 py-2 text-sm font-semibold text-white">
+          <span class="w-2 h-2 rounded-full bg-leaf animate-pulse"></span>{branch.metric}
+        </span>
+        <span class="inline-flex items-center gap-2 rounded-full bg-night-card border border-night-line px-4 py-2 text-sm font-semibold text-cloud">
+          🧑‍🏫 {loc.coachName}
+        </span>
+      </Reveal>
+      <Reveal delay={280} class="mt-8 flex flex-wrap gap-3">
+        <Button href="#dang-ky">Đăng ký học thử →</Button>
+        <Button href={mapUrl} variant="ghost" target="_blank" rel="noopener">Chỉ đường</Button>
+      </Reveal>
+    </div>
+  </section>
+
+  <!-- 3 INFO CARD (teardown #4) -->
+  <SectionShell tone="soft" pad="md">
+    <div class="grid md:grid-cols-3 gap-5">
+      {infoCards.map((c, i) => (
+        <Reveal delay={i * 90}>
+          <div class="card-dark h-full p-7 flex flex-col">
+            <RoundIcon color={c.color} size="sm" glyph={c.icon} />
+            <h2 class="text-lg font-extrabold mt-5">{c.title}</h2>
+            <div class="mt-2 space-y-1 text-[15px] text-cloud flex-1">
+              {c.lines.map((l) => <p>{l}</p>)}
+            </div>
+            {c.cta && (
+              <a href={c.cta.href} target={c.cta.href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="inline-block mt-4 font-bold text-gold text-[15px] hover:opacity-80 transition">{c.cta.label}</a>
+            )}
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </SectionShell>
+
+  <!-- ẢNH FEATURE FULL-WIDTH (teardown #5) -->
+  <SectionShell tone="night">
+    <Reveal>
+      <MediaFrame ratio="16/7" rounded="xl3" data-parallax="0.05" placeholder={`Không gian ${branch.name} — chờ ảnh Drive`}>
+        <span class="absolute left-6 bottom-6 z-10 inline-flex items-center gap-2 rounded-full bg-night/85 backdrop-blur px-4 py-2 text-sm font-bold text-white border border-night-line">
+          <span class="w-2 h-2 rounded-full bg-leaf animate-pulse"></span>{branch.name} — Đã khai trương
+        </span>
+      </MediaFrame>
+    </Reveal>
+  </SectionShell>
+
+  <!-- GIỚI THIỆU + GALLERY (teardown #6) -->
+  <SectionShell tone="night" pad="md">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+      <div>
+        <Reveal as="span" class="eyebrow">Về cơ sở</Reveal>
+        <Reveal as="h2" delay={70} class="mt-3 font-extrabold tracking-tight text-[clamp(26px,3.6vw,44px)] leading-[1.06]">
+          Vì sao phụ huynh chọn<br /><span class="text-gold">{branch.name}</span>
+        </Reveal>
+        {loc.about.map((p, i) => (
+          <Reveal as="p" delay={140 + i * 70} class="mt-5 text-[16px] md:text-lg text-cloud max-w-[560px]">{p}</Reveal>
+        ))}
+      </div>
+      <Reveal delay={120}>
+        <div class="grid grid-cols-2 gap-4">
+          {loc.highlights.map((h, i) => (
+            <div class={i === 0 ? 'col-span-2' : ''}>
+              <MediaFrame ratio={i === 0 ? '16/9' : '1/1'} placeholder={h} />
+              <span class="block text-[13px] font-semibold text-mut mt-2">{h}</span>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+    </div>
+  </SectionShell>
+
+  <!-- CLASSES FILTER + TIMETABLE riêng chi nhánh (teardown #8/#9) -->
+  <SectionShell id="lich-hoc" tone="soft" class="scroll-mt-20">
+    <div class="max-w-2xl">
+      <span class="eyebrow" data-reveal>Lịch học</span>
+      <h2 class="mt-3 font-extrabold tracking-tight text-[clamp(26px,3.6vw,44px)]" data-reveal>
+        Lịch lớp tại {branch.name}
+      </h2>
+      <p class="mt-4 text-lg text-cloud" data-reveal>Chọn chương trình để lọc khung giờ phù hợp với con. Lịch có thể điều chỉnh theo khoá — liên hệ để xác nhận chỗ.</p>
+    </div>
+
+    <!-- Filter -->
+    <div class="flex flex-wrap gap-2.5 mt-8" data-tt-filters data-reveal>
+      <button type="button" data-prog="all" aria-pressed="true" class="tt-chip is-active">Tất cả</button>
+      {PROGRAMS.map((p) => (
+        <button type="button" data-prog={p} aria-pressed="false" class="tt-chip">{p}</button>
+      ))}
+    </div>
+
+    <!-- Timetable grid -->
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-3" data-tt-grid>
+      {slots.map((s) => (
+        <div data-prog={s.program} class="card-dark p-5 flex items-center gap-4">
+          <RoundIcon color={progColor[s.program] ?? 'gold'} size="sm" glyph={s.day} class="!text-sm font-display" />
+          <div>
+            <div class="font-extrabold text-white">{s.time}</div>
+            <div class="text-sm text-gold font-semibold">{s.program}</div>
+            <div class="text-xs text-mut mt-0.5">{s.age} tuổi</div>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 text-sm text-mut" data-tt-empty hidden>Chưa có lớp nào khớp bộ lọc — thử chọn "Tất cả".</p>
+  </SectionShell>
+
+  <!-- RELATED branch card (teardown #7) -->
+  {related && (
+    <SectionShell tone="night" pad="md">
+      <span class="eyebrow" data-reveal>Chi nhánh gần bạn</span>
+      <a href={href(`/chi-nhanh/${related.slug}`)} class="card-dark group mt-5 grid md:grid-cols-[1fr_auto] items-center gap-6 p-7 hover:border-gold transition" data-reveal>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-gold">{related.city}</div>
+          <h3 class="text-2xl font-extrabold mt-1">{related.name}</h3>
+          <p class="text-cloud mt-1">{related.district} · {related.metric}</p>
+        </div>
+        <span class="font-bold text-gold text-[15px] group-hover:translate-x-1 transition-transform">Xem chi nhánh →</span>
+      </a>
+    </SectionShell>
+  )}
+
+  <!-- CLOSING KHỔNG LỒ (teardown #10) -->
+  <section id="dang-ky" class="scroll-mt-20 bg-gold text-night overflow-hidden">
+    <div class="wrap py-20 md:py-28 text-center flex flex-col items-center">
+      <span class="inline-block text-[13px] font-bold tracking-[0.18em] uppercase text-night/70" data-reveal>Sẵn sàng cho con</span>
+      <h2 class="huge-md text-night mt-4" data-reveal>ĐÃ SẴN SÀNG</h2>
+      <p class="mt-5 max-w-[620px] text-lg md:text-xl font-medium text-night/80" data-reveal style="--reveal-delay:120ms">
+        {branch.name} đã sẵn sàng đồng hành cùng con — đăng ký một buổi học thử miễn phí, đánh giá tư thế và nhận tư vấn lộ trình.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3" data-reveal style="--reveal-delay:200ms">
+        <a href={`tel:${branch.phone.replace(/\s/g, '')}`} class="btn btn-dark text-base px-8 py-4">Gọi {branch.phone}</a>
+        <a href={mapUrl} target="_blank" rel="noopener" class="btn btn-dark text-base px-8 py-4 !bg-transparent !text-night border-[1.5px] border-night/30 hover:border-night">Đặt lịch tham quan</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Bộ lọc lịch học theo chương trình (island JS nhẹ — re-bind qua astro:page-load).
+  function initTimetableFilter() {
+    const filters = document.querySelector('[data-tt-filters]');
+    const grid = document.querySelector('[data-tt-grid]');
+    const empty = document.querySelector('[data-tt-empty]') as HTMLElement | null;
+    if (!filters || !grid || (filters as any).__bound) return;
+    (filters as any).__bound = true;
+
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-prog]'));
+    const chips = Array.from(filters.querySelectorAll<HTMLButtonElement>('.tt-chip'));
+
+    const apply = (prog: string) => {
+      let visible = 0;
+      for (const c of cards) {
+        const show = prog === 'all' || c.dataset.prog === prog;
+        c.hidden = !show;
+        if (show) visible++;
+      }
+      if (empty) empty.hidden = visible !== 0;
+      for (const chip of chips) {
+        const on = chip.dataset.prog === prog;
+        chip.classList.toggle('is-active', on);
+        chip.setAttribute('aria-pressed', String(on));
+      }
+    };
+
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => apply(chip.dataset.prog || 'all')));
+  }
+  document.addEventListener('astro:page-load', initTimetableFilter);
+</script>
