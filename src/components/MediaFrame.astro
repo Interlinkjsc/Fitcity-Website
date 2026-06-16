@@ -9,14 +9,16 @@ interface Props {
   rounded?: 'xl2' | 'xl3' | 'none';
   placeholder?: string;
   class?: string;
+  [key: string]: any;   // forward attr lạ (vd data-parallax) xuống div gốc
 }
 const {
   src, video, poster, alt = '', ratio = '4/5',
   rounded = 'xl3', placeholder = 'Ảnh/Video — thay khi có asset thật', class: extra = '',
+  ...rest
 } = Astro.props;
 const roundCls = rounded === 'none' ? '' : rounded === 'xl2' ? 'rounded-xl2' : 'rounded-xl3';
 ---
-<div class={`relative overflow-hidden ${roundCls} bg-paper ${extra}`.trim()} style={`aspect-ratio:${ratio}`}>
+<div class={`relative overflow-hidden ${roundCls} bg-paper ${extra}`.trim()} style={`aspect-ratio:${ratio}`} {...rest}>
   {video ? (
     <video class="absolute inset-0 w-full h-full object-cover" autoplay loop muted playsinline poster={poster}>
       <source src={video} type="video/mp4" />

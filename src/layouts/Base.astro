@@ -67,7 +67,30 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
       els.forEach((el) => io.observe(el));
     }
 
-    document.addEventListener('astro:page-load', () => { initLenis(); bindReveal(); });
+    // Parallax nhẹ (T3.8): dịch nhẹ phần tử [data-parallax] theo scroll, ease Phive — 1 listener chung.
+    function bindParallax() {
+      if (reduce || (window as any).__fcParallax) return;
+      if (!document.querySelector('[data-parallax]')) return;
+      (window as any).__fcParallax = true;
+      let ticking = false;
+      const apply = () => {
+        const vh = window.innerHeight;
+        for (const el of document.querySelectorAll<HTMLElement>('[data-parallax]')) {
+          const r = el.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > vh) continue;
+          const amt = parseFloat(el.dataset.parallax || '0.06');
+          const offset = ((r.top + r.height / 2) - vh / 2) * -amt;
+          el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+        }
+        ticking = false;
+      };
+      const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      apply();
+    }
+
+    document.addEventListener('astro:page-load', () => { initLenis(); bindReveal(); bindParallax(); });
   </script>
 </body>
 </html>
