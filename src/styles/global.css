@@ -51,6 +51,23 @@
   }
   .fc-input.fc-invalid { @apply border-brand focus:border-brand focus:ring-brand/25; }
   .fc-err { @apply text-brand text-[13px] font-semibold mt-1.5; }
+
+  /* Prose cẩm nang blog (S7) — nền tối, chữ cloud, heading trắng, link gold. Render Markdown. */
+  .prose-fc { @apply text-cloud text-[16px] md:text-[17px] leading-[1.75]; }
+  .prose-fc > * + * { @apply mt-5; }
+  .prose-fc h2 { @apply font-extrabold tracking-tight text-white text-[clamp(24px,3.4vw,34px)] mt-12 mb-1 scroll-mt-24; }
+  .prose-fc h3 { @apply font-bold tracking-tight text-white text-[clamp(19px,2.4vw,24px)] mt-8 mb-1; }
+  .prose-fc p { @apply text-cloud; }
+  .prose-fc a { @apply text-gold font-semibold underline underline-offset-4 decoration-gold/40 hover:decoration-gold transition; }
+  .prose-fc strong { @apply text-white font-bold; }
+  .prose-fc ul { @apply space-y-2.5 pl-1; }
+  .prose-fc ol { @apply space-y-2.5 pl-5 list-decimal marker:text-gold marker:font-bold; }
+  .prose-fc ul > li { @apply relative pl-7; }
+  .prose-fc ul > li::before { content: ''; @apply absolute left-0 top-[0.62em] w-2.5 h-2.5 rounded-full bg-gold; }
+  .prose-fc blockquote { @apply border-l-[3px] border-gold pl-5 py-1 my-7 text-white/90 italic; }
+  .prose-fc code { @apply bg-night-card border border-night-line rounded px-1.5 py-0.5 text-[0.9em] text-gold not-italic; }
+  .prose-fc hr { @apply border-night-line my-10; }
+  .prose-fc h2 + p, .prose-fc h3 + p { @apply mt-3; }
 }
 
 /* Page transition (Astro View Transitions) — fade mượt kiểu "app" */

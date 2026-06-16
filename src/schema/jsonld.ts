@@ -94,6 +94,33 @@ export function faqSchema(items: { q: string; a: string }[]) {
   };
 }
 
+// Article schema (S7/T7.4) — bài cẩm nang blog, hỗ trợ rich result + E-E-A-T.
+interface ArticleLike {
+  slug: string;
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  image?: string;
+}
+export function articleSchema(a: ArticleLike) {
+  const node: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${SITE}/blog/${a.slug}/#article`,
+    headline: a.title,
+    description: a.description,
+    inLanguage: 'vi-VN',
+    datePublished: a.pubDate.toISOString(),
+    dateModified: (a.updatedDate ?? a.pubDate).toISOString(),
+    mainEntityOfPage: `${SITE}/blog/${a.slug}/`,
+    author: { '@id': `${SITE}/#organization` },
+    publisher: { '@id': `${SITE}/#organization` },
+  };
+  if (a.image) node.image = `${SITE}${a.image}`;
+  return node;
+}
+
 // BreadcrumbList (T4.8) — trỏ phân cấp Trang chủ › … › trang hiện tại.
 export function breadcrumbSchema(items: { name: string; path: string }[]) {
   return {
