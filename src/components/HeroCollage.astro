@@ -1,0 +1,51 @@
+---
+import Button from './Button.astro';
+import { href } from '../lib/href';
+// HeroCollage — hero nền đen: COLLAGE ảnh nhỏ trẻ tập rải rác quanh wordmark "FITCITY" khổng lồ giữa màn.
+// Ảnh chờ Drive → placeholder gradient tối, vị trí absolute + parallax nhẹ + reveal so le.
+// Mỗi tile: vị trí (top/left), kích thước, độ xoay, ratio, hệ số parallax, nhãn.
+const tiles = [
+  { pos: 'top-[8%] left-[3%]',    w: 'w-28 md:w-44',  ratio: '3/4', rot: '-rotate-6', par: '0.12', label: 'GymKid' },
+  { pos: 'top-[20%] right-[5%]',  w: 'w-32 md:w-52',  ratio: '4/3', rot: 'rotate-3',  par: '0.18', label: 'Bật nhảy' },
+  { pos: 'bottom-[12%] left-[7%]',w: 'w-32 md:w-48',  ratio: '4/3', rot: 'rotate-2',  par: '0.16', label: 'PilatesKid' },
+  { pos: 'bottom-[8%] right-[8%]',w: 'w-28 md:w-40',  ratio: '3/4', rot: '-rotate-3', par: '0.10', label: 'Tư thế' },
+  { pos: 'top-[42%] left-[-2%]',  w: 'w-24 md:w-32',  ratio: '1/1', rot: 'rotate-6',  par: '0.22', label: 'Khởi động' },
+  { pos: 'top-[46%] right-[-1%]', w: 'w-24 md:w-36',  ratio: '1/1', rot: '-rotate-6', par: '0.20', label: 'Nhóm nhỏ' },
+];
+---
+<section class="relative bg-night overflow-hidden">
+  <!-- vầng sáng gold mờ phía sau wordmark -->
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_520px_at_50%_42%,rgba(252,186,0,.10),transparent_62%)]"></div>
+
+  <div class="relative min-h-[88vh] md:min-h-[92vh] flex flex-col items-center justify-center text-center px-5 py-24">
+    <!-- ẢNH rải rác (placeholder chờ Drive) -->
+    {tiles.map((t, i) => (
+      <div
+        class={`absolute ${t.pos} ${t.w} ${t.rot} hidden sm:block`}
+        data-reveal
+        data-parallax={t.par}
+        style={`--reveal-delay:${i * 90}ms`}
+      >
+        <div class="relative overflow-hidden rounded-2xl border border-night-line shadow-[0_20px_50px_-20px_rgba(0,0,0,.7)]" style={`aspect-ratio:${t.ratio}`}>
+          <div class="absolute inset-0 grid place-items-center bg-[linear-gradient(135deg,#1a1a17,#101010)] text-mut text-[11px] font-semibold uppercase tracking-wider">{t.label}</div>
+        </div>
+      </div>
+    ))}
+
+    <!-- wordmark KHỔNG LỒ giữa màn -->
+    <div class="relative z-10 flex flex-col items-center">
+      <span class="eyebrow" data-reveal>Vận động &amp; chỉnh tư thế cho trẻ 5–16 tuổi</span>
+      <h1 class="huge text-gold mt-3" data-reveal style="--reveal-delay:80ms">FITCITY</h1>
+      <p class="mt-5 max-w-xl text-lg md:text-2xl font-medium text-cloud" data-reveal style="--reveal-delay:180ms">
+        Không chỉ là tập — <span class="text-gold">là con lớn lên trọn vẹn</span>.
+      </p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3" data-reveal style="--reveal-delay:260ms">
+        <Button href="/#dang-ky" class="text-base md:text-lg px-7 py-4">Đặt buổi học thử miễn phí →</Button>
+        <Button href="/#chuong-trinh" variant="ghost" class="text-base md:text-lg px-7 py-4">Khám phá chương trình</Button>
+      </div>
+    </div>
+
+    <!-- scroll cue -->
+    <a href={href('/#chuong-trinh')} aria-label="Cuộn xuống" class="absolute bottom-7 left-1/2 -translate-x-1/2 text-mut hover:text-gold transition animate-bounce">↓</a>
+  </div>
+</section>

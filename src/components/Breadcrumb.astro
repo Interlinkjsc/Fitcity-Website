@@ -1,0 +1,27 @@
+---
+// Breadcrumb (S4/S6) — điều hướng phân cấp, dùng chung cho trang con. JSON-LD sinh riêng ở page.
+import { href } from '../lib/href';
+interface Props {
+  items: { name: string; path?: string }[]; // item cuối thường không có path (trang hiện tại)
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+const { items, tone = 'light', class: extra = '' } = Astro.props;
+const txt = tone === 'dark' ? 'text-white/70' : 'text-ink-mut';
+const cur = tone === 'dark' ? 'text-white' : 'text-ink';
+const lnk = tone === 'dark' ? 'hover:text-white' : 'hover:text-brand';
+---
+<nav aria-label="Breadcrumb" class={`text-[13px] ${txt} ${extra}`.trim()}>
+  <ol class="flex flex-wrap items-center gap-1.5">
+    {items.map((it, i) => (
+      <li class="flex items-center gap-1.5">
+        {it.path && i < items.length - 1 ? (
+          <a href={href(it.path)} class={`${lnk} transition`}>{it.name}</a>
+        ) : (
+          <span class={`${cur} font-semibold`} aria-current="page">{it.name}</span>
+        )}
+        {i < items.length - 1 && <span aria-hidden="true" class="opacity-50">›</span>}
+      </li>
+    ))}
+  </ol>
+</nav>

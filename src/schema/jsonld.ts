@@ -18,6 +18,7 @@ interface Branch {
   slug: string; name: string; city: string; district: string;
   address: string; phone: string; hours: string;
   geo: { lat: number | null; lng: number | null };
+  images?: string[];
 }
 
 export function branchSchema(b: Branch) {
@@ -36,10 +37,30 @@ export function branchSchema(b: Branch) {
       addressRegion: b.city,
       addressCountry: 'VN',
     },
+    // Giờ học khung chung (T2–T6 chiều · T7–CN cả ngày) — đồng bộ với branches.json
+    openingHoursSpecification: [
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '16:00', closes: '20:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday', 'Sunday'], opens: '08:00', closes: '18:00' },
+    ],
     priceRange: '$$',
   };
+  if (b.images && b.images[0]) node.image = `${SITE}${b.images[0]}`;
   if (b.geo.lat && b.geo.lng) {
     node.geo = { '@type': 'GeoCoordinates', latitude: b.geo.lat, longitude: b.geo.lng };
   }
   return node;
+}
+
+// BreadcrumbList (T4.8) — trỏ phân cấp Trang chủ › … › trang hiện tại.
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: `${SITE}${it.path}`,
+    })),
+  };
 }

@@ -45,10 +45,10 @@ const props = defineProps({
 
 // gradient nhẹ khác nhau cho từng slide (chưa có ảnh thật) — tông cam/gold/leaf thương hiệu
 const GRADS = [
-  'linear-gradient(135deg,#ec6d34,#f08b24)',
-  'linear-gradient(135deg,#28b867,#1f9b56)',
-  'linear-gradient(135deg,#11202e,#3a4b5c)',
   'linear-gradient(135deg,#fcba00,#ec6d34)',
+  'linear-gradient(135deg,#28b867,#1f9b56)',
+  'linear-gradient(135deg,#ec6d34,#fcba00)',
+  'linear-gradient(135deg,#3aa0e8,#28b867)',
 ];
 
 const slides = computed(() =>
@@ -145,8 +145,8 @@ onBeforeUnmount(() => {
 .fc-link { display: inline-block; margin-top: 12px; font-weight: 700; color: #fff; border-bottom: 2px solid rgba(255,255,255,.6); }
 .fc-link:hover { border-color: #fff; }
 .fc-dots { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
-.fc-dot { width: 9px; height: 9px; border-radius: 999px; background: #d7dee5; transition: all .3s; }
-.fc-dot.active { width: 26px; background: #ec6d34; }
+.fc-dot { width: 9px; height: 9px; border-radius: 999px; background: #3a3a34; transition: all .3s; }
+.fc-dot.active { width: 26px; background: #fcba00; }
 @media (min-width: 768px) {
   .fc-slide { flex-basis: 64%; padding-right: 22px; }
 }

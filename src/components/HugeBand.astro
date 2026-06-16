@@ -1,0 +1,22 @@
+---
+// HugeBand — band typography KHỔNG LỒ full-bleed kiểu Phive (1 chữ chiếm gần hết màn).
+// tone 'gold' = block VÀNG chữ đen; 'night' = nền đen chữ gold. sub = dòng mô tả nhỏ phía dưới.
+interface Props {
+  word: string;
+  tone?: 'gold' | 'night';
+  sub?: string;
+  align?: 'left' | 'center';
+  class?: string;
+}
+const { word, tone = 'night', sub, align = 'center', class: extra = '' } = Astro.props;
+const toneCls = tone === 'gold' ? 'bg-gold text-night' : 'bg-night';
+const wordCls = tone === 'gold' ? 'text-night' : 'text-gold';
+const subCls = tone === 'gold' ? 'text-night/70' : 'text-mut';
+const alignCls = align === 'center' ? 'text-center items-center' : 'text-left items-start';
+---
+<section class={`overflow-hidden ${toneCls} py-20 md:py-32 ${extra}`.trim()}>
+  <div class={`wrap flex flex-col ${alignCls}`}>
+    <h2 class={`huge ${wordCls}`} data-reveal>{word}</h2>
+    {sub && <p class={`mt-6 max-w-2xl text-lg md:text-xl font-medium ${subCls}`} data-reveal style="--reveal-delay:120ms" set:html={sub} />}
+  </div>
+</section>

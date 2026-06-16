@@ -9,17 +9,20 @@ import SectionShell from '../components/SectionShell.astro';
 import EditorialHeading from '../components/EditorialHeading.astro';
 import MediaFrame from '../components/MediaFrame.astro';
 import Reveal from '../components/Reveal.astro';
+import RoundIcon from '../components/RoundIcon.astro';
+import HugeBand from '../components/HugeBand.astro';
+import HeroCollage from '../components/HeroCollage.astro';
 import BranchCarousel from '../components/BranchCarousel.vue';
-import RiveCanvas from '../components/RiveCanvas.vue';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
-const featured = branches[0]; // chi nhánh nổi bật (T3.1)
+const featured = branches[0]; // chi nhánh nổi bật
 
-// Amenities "Có gì ở FitCity" (teardown #6) — phần mở rộng ngoài 3 chương trình.
-const amenities = [
-  { icon: '📏', title: 'Đánh giá tư thế đầu khoá', desc: 'Đo cột sống – vai – chân vòng kiềng, báo cáo cho phụ huynh.' },
-  { icon: '🛟', title: 'Phòng tập an toàn cho trẻ', desc: 'Sàn giảm chấn, thiết bị đúng kích cỡ, HLV theo nhóm nhỏ.' },
-];
+// Chương trình → bộ icon TRÒN nhiều màu nghịch (gold/brand/leaf/sky) — tinh thần trẻ em.
+const progMeta: Record<string, { color: 'gold' | 'brand' | 'leaf' | 'sky'; glyph: string }> = {
+  gymkid: { color: 'brand', glyph: '🤸' },
+  pilateskid: { color: 'leaf', glyph: '🧘' },
+  'chinh-tu-the': { color: 'sky', glyph: '🧍' },
+};
 
 const socials = [
   { label: 'Facebook', icon: 'f', href: '#' },
@@ -32,54 +35,38 @@ const socials = [
   title="FitCity — Lớp vận động & chỉnh tư thế cho trẻ 5–16 tuổi | GymKid · PilatesKid"
   schema={organizationSchema()}
 >
-  <!-- PROMO BANNER (T2.5) -->
-  <div class="bg-ink text-white text-center text-[13px] font-semibold py-2 px-4">
-    🎁 Học thử miễn phí buổi đầu cho con — <a href={href('/#dang-ky')} class="underline decoration-gold underline-offset-2 hover:text-gold transition">đăng ký ngay</a>
+  <!-- PROMO BANNER — dải gold mảnh, chữ đen -->
+  <div class="bg-gold text-night text-center text-[13px] font-bold py-2 px-4">
+    🎁 Học thử miễn phí buổi đầu cho con — <a href={href('/#dang-ky')} class="underline underline-offset-2 hover:opacity-70 transition">đăng ký ngay</a>
   </div>
 
-  <!-- HERO full-bleed (T2.2): tagline KHỔNG LỒ + 1 CTA + Rive slot + carousel chi nhánh (T2.3/T2.4) -->
-  <section class="relative overflow-hidden bg-[radial-gradient(1200px_560px_at_82%_-12%,#fff1e9_0%,transparent_58%),radial-gradient(900px_500px_at_-5%_110%,#e7f8ef_0%,transparent_55%)]">
-    <div class="wrap pt-14 md:pt-20 pb-10 md:pb-14">
-      <div class="grid lg:grid-cols-[1.15fr_.85fr] gap-10 lg:gap-12 items-center">
-        <div>
-          <Reveal as="span" class="eyebrow">Vận động &amp; chỉnh tư thế cho trẻ 5–16 tuổi</Reveal>
-          <Reveal as="h1" delay={80} class="mt-4 font-extrabold tracking-tight text-[clamp(40px,6.4vw,82px)] leading-[1.03]">
-            Không chỉ là tập —<br /><span class="text-brand">là con lớn lên trọn vẹn</span>
-          </Reveal>
-          <Reveal as="p" delay={160} class="mt-6 text-lg md:text-xl text-ink-soft max-w-[560px]">
-            GymKid &amp; PilatesKid giúp con cao lớn, đúng tư thế và tự tin hơn — vận động khoa học, an toàn, <b>không xâm lấn</b>, có đo lường tiến bộ.
-          </Reveal>
-          <Reveal delay={240} class="mt-8">
-            <Button href="/#dang-ky" class="text-base md:text-lg px-7 py-4">Đặt buổi học thử miễn phí →</Button>
-          </Reveal>
-        </div>
+  <!-- HERO COLLAGE (nền đen, wordmark FITCITY khổng lồ + ảnh rải rác) -->
+  <HeroCollage />
 
-        <!-- Rive slot (T2.4): mascot/biểu tượng vận động — file .riv thật do designer thay sau -->
-        <Reveal delay={120} class="hidden lg:flex justify-center">
-          <RiveCanvas
-            client:visible
-            src={`${base}/rive/vehicles.riv`}
-            stateMachine="bumpy"
-            label="Mascot FitCity (Rive) — chạm để tương tác"
-          />
-        </Reveal>
-      </div>
-    </div>
+  <!-- CAROUSEL chi nhánh xoay -->
+  <SectionShell tone="soft" pad="md">
+    <Reveal as="span" class="eyebrow">Hệ thống chi nhánh</Reveal>
+    <Reveal as="h2" delay={70} class="mt-2 mb-8 font-extrabold tracking-tight text-[clamp(26px,3.4vw,42px)]">
+      Đã khai trương khắp Hà Nội &amp; TP.HCM
+    </Reveal>
+    <Reveal>
+      <BranchCarousel client:visible branches={branches} base={base} />
+    </Reveal>
+  </SectionShell>
 
-    <!-- Carousel chi nhánh xoay (kiểu "Phive Porto — It's open!") -->
-    <div class="wrap pb-16 md:pb-20">
-      <Reveal>
-        <BranchCarousel client:visible branches={branches} base={base} />
-      </Reveal>
-    </div>
-  </section>
+  <!-- BAND KHỔNG LỒ "KHOẺ" (gold block) -->
+  <HugeBand
+    word="KHOẺ"
+    tone="gold"
+    sub="Vận động khoa học, an toàn, không xâm lấn — nền tảng thể chất cho con từ 5 đến 16 tuổi."
+  />
 
-  <!-- T3.1 — FEATURE BLOCK chi nhánh nổi bật (teardown #3): ảnh lớn + "Tập mỗi ngày" + giờ học -->
-  <SectionShell tone="white">
-    <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+  <!-- FEATURE BLOCK chi nhánh nổi bật (teardown #3): ảnh lớn + "Tập mỗi ngày" + giờ học -->
+  <SectionShell tone="night">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
       <Reveal class="order-2 lg:order-1">
-        <MediaFrame ratio="4/5" data-parallax="0.06" placeholder={`Ảnh ${featured.name} — thay khi có asset`}>
-          <span class="absolute left-5 bottom-5 z-10 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-bold text-ink shadow-soft">
+        <MediaFrame ratio="4/5" data-parallax="0.06" placeholder={`Ảnh ${featured.name} — chờ Drive`}>
+          <span class="absolute left-5 bottom-5 z-10 inline-flex items-center gap-2 rounded-full bg-night/85 backdrop-blur px-4 py-2 text-sm font-bold text-white border border-night-line">
             <span class="w-2 h-2 rounded-full bg-leaf animate-pulse"></span>
             {featured.name} — Đã khai trương
           </span>
@@ -87,15 +74,15 @@ const socials = [
       </Reveal>
       <div class="order-1 lg:order-2">
         <Reveal as="span" class="eyebrow">Chi nhánh nổi bật</Reveal>
-        <Reveal as="h2" delay={70} class="mt-3 font-extrabold tracking-tight text-[clamp(28px,4.4vw,50px)] leading-[1.05]">
-          Tập mỗi ngày, ngay gần nhà bạn
+        <Reveal as="h2" delay={70} class="mt-3 font-extrabold tracking-tight text-[clamp(30px,4.6vw,56px)] leading-[1.04]">
+          Tập mỗi ngày,<br /><span class="text-gold">ngay gần nhà bạn</span>
         </Reveal>
-        <Reveal as="p" delay={140} class="mt-5 text-lg text-ink-soft max-w-[520px]">
+        <Reveal as="p" delay={140} class="mt-5 text-lg text-cloud max-w-[520px]">
           {featured.metric}. Lịch học buổi chiều &amp; cuối tuần, tiện đưa đón sau giờ học — đồng hành cùng con bởi {featured.coach}.
         </Reveal>
-        <Reveal delay={210} class="mt-6 flex items-center gap-3 text-ink font-semibold">
-          <span class="inline-grid place-items-center w-10 h-10 rounded-full bg-brand-soft text-brand text-lg">🕒</span>
-          <span class="text-[15px]">{featured.hours}</span>
+        <Reveal delay={210} class="mt-6 flex items-center gap-3 text-white font-semibold">
+          <RoundIcon color="gold" size="sm" glyph="🕒" />
+          <span class="text-[15px] text-cloud">{featured.hours}</span>
         </Reveal>
         <Reveal delay={280} class="mt-8 flex flex-wrap gap-3">
           <Button href={`/chi-nhanh/${featured.slug}`}>Khám phá chi nhánh →</Button>
@@ -105,108 +92,68 @@ const socials = [
     </div>
   </SectionShell>
 
-  <!-- T3.2 — DẢI CTA: "Cho con bắt đầu hôm nay" (teardown #4) + neo #dang-ky -->
-  <section id="dang-ky" class="scroll-mt-20 bg-brand text-white">
-    <div class="wrap py-14 md:py-20">
-      <div class="flex flex-col lg:flex-row items-center justify-between gap-7 text-center lg:text-left" data-reveal>
+  <!-- BAND "CAO LỚN" (nền đen, chữ gold) -->
+  <HugeBand
+    word="CAO LỚN"
+    tone="night"
+    sub="Bài tập bật nhảy &amp; kéo giãn kích thích tăng trưởng — theo dõi chiều cao theo từng khoá."
+  />
+
+  <!-- CHƯƠNG TRÌNH = BỘ ICON TRÒN MÀU (teardown #6/#7) -->
+  <SectionShell id="chuong-trinh" tone="night" class="scroll-mt-20">
+    <EditorialHeading
+      eyebrow="Có gì ở FitCity"
+      title="Ba hướng tập, một mục tiêu: con khoẻ &amp; đúng dáng"
+      lead="Mỗi chương trình thiết kế riêng theo độ tuổi, dẫn dắt bởi HLV 7+ năm kinh nghiệm vận động trẻ em."
+      class="mb-14"
+    />
+    <div class="grid md:grid-cols-3 gap-6">
+      {programs.map((p, i) => {
+        const m = progMeta[p.slug] ?? { color: 'gold' as const, glyph: '⭐' };
+        return (
+          <Reveal delay={i * 90}>
+            <a href={href(`/chuong-trinh/${p.slug}`)} class="card-dark block h-full p-7 hover:border-gold hover:-translate-y-1">
+              <RoundIcon color={m.color} glyph={m.glyph} />
+              <span class="block text-xs font-bold uppercase tracking-wider text-mut mt-5">{p.ages}</span>
+              <h3 class="text-xl font-extrabold mt-1">{p.name}</h3>
+              <p class="text-gold font-semibold text-sm mt-1">{p.tagline}</p>
+              <p class="text-cloud text-[15px] mt-3">{p.summary}</p>
+              <span class="inline-block mt-5 font-bold text-gold text-[15px]">Tìm hiểu →</span>
+            </a>
+          </Reveal>
+        );
+      })}
+    </div>
+  </SectionShell>
+
+  <!-- DẢI CTA "Cho con bắt đầu hôm nay" (teardown #4) — block VÀNG nguyên khối -->
+  <section id="dang-ky" class="scroll-mt-20 bg-gold text-night">
+    <div class="wrap py-16 md:py-24">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left" data-reveal>
         <div>
-          <h2 class="font-extrabold tracking-tight text-[clamp(28px,4.4vw,52px)] leading-[1.04]">
-            Cho con bắt đầu hôm nay
-          </h2>
-          <p class="mt-3 text-white/90 text-lg max-w-[560px]">
-            Đăng ký một buổi học thử miễn phí — đội ngũ FitCity sẽ đánh giá tư thế và tư vấn lộ trình phù hợp với con.
+          <h2 class="huge-md text-night">CHO CON<br />BẮT ĐẦU</h2>
+          <p class="mt-4 text-night/80 text-lg max-w-[560px] font-medium">
+            Đăng ký một buổi học thử miễn phí — đội ngũ FitCity đánh giá tư thế và tư vấn lộ trình phù hợp với con.
           </p>
         </div>
-        <a href="tel:19000000" class="btn bg-white text-brand shadow-[0_14px_34px_-12px_rgba(0,0,0,.4)] hover:-translate-y-0.5 text-base px-8 py-4 shrink-0">
-          Đăng ký học thử →
-        </a>
+        <a href="tel:19000000" class="btn btn-dark text-base px-8 py-4 shrink-0">Đăng ký học thử →</a>
       </div>
     </div>
   </section>
 
-  <!-- T3.3 — CLUB DIRECTORY: "Chọn chi nhánh" + grid 11 (teardown #5) -->
-  <SectionShell id="chi-nhanh" tone="paper" class="scroll-mt-20">
-    <EditorialHeading
-      eyebrow="Hệ thống 11 chi nhánh"
-      title="Luôn có một FitCity gần nhà bạn"
-      lead="Tiện đưa đón sau giờ học — phủ khắp Hà Nội và TP.HCM."
-      class="mb-10"
-    />
-    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-      {branches.map((b, i) => (
-        <Reveal delay={(i % 3) * 70}>
-          <a href={href(`/chi-nhanh/${b.slug}`)} class="card block h-full bg-white hover:border-brand hover:shadow-soft hover:-translate-y-0.5">
-            <div class="text-xs font-bold uppercase tracking-wider text-leaf">{b.city}</div>
-            <h3 class="text-[17px] font-bold mt-1">{b.name}</h3>
-            <p class="text-sm text-ink-mut">{b.district}</p>
-            <span class="inline-block mt-2.5 font-bold text-brand text-sm">Xem chi nhánh →</span>
-          </a>
-        </Reveal>
-      ))}
-    </div>
-    <div class="flex flex-wrap justify-center gap-3 mt-10" data-reveal>
-      <Button href="/chi-nhanh">Xem tất cả chi nhánh</Button>
-      <Button href="/lich-hoc" variant="ghost">Đặt lịch tham quan</Button>
-    </div>
-  </SectionShell>
+  <!-- BAND "TỰ TIN" (nền đen) + proof trước–sau -->
+  <HugeBand word="TỰ TIN" tone="night" />
 
-  <!-- T3.4 — "CÓ GÌ Ở FITCITY" (amenities-band Phive → chương trình, teardown #6) -->
-  <SectionShell id="chuong-trinh" tone="white" class="scroll-mt-20">
-    <EditorialHeading
-      eyebrow="Có gì ở FitCity"
-      title="Ba hướng tập, một mục tiêu: con khoẻ &amp; đúng dáng"
-      class="mb-10"
-    />
-    <div class="grid md:grid-cols-3 gap-5">
-      {programs.map((p, i) => (
-        <Reveal delay={i * 80}>
-          <a href={href(`/chuong-trinh/${p.slug}`)} class="card block h-full hover:shadow-soft hover:-translate-y-1">
-            <span class={`inline-block text-xs font-bold px-3 py-1.5 rounded-full mb-3.5 ${p.accent === 'brand' ? 'bg-brand-soft text-brand' : 'bg-leaf-soft text-leaf'}`}>{p.ages}</span>
-            <h3 class="text-xl font-bold">{p.name}</h3>
-            <p class="text-leaf font-semibold text-sm mt-1">{p.tagline}</p>
-            <p class="text-ink-soft text-[15px] mt-2.5">{p.summary}</p>
-            <span class="inline-block mt-4 font-bold text-brand text-[15px]">Tìm hiểu →</span>
-          </a>
-        </Reveal>
-      ))}
-    </div>
-    <div class="grid sm:grid-cols-2 gap-4 mt-4">
-      {amenities.map((a, i) => (
-        <Reveal delay={i * 80}>
-          <div class="flex items-start gap-4 rounded-xl2 border border-line bg-paper px-5 py-5 h-full">
-            <span class="text-2xl leading-none">{a.icon}</span>
-            <div>
-              <h3 class="font-bold">{a.title}</h3>
-              <p class="text-ink-soft text-[15px] mt-1">{a.desc}</p>
-            </div>
-          </div>
-        </Reveal>
-      ))}
-    </div>
-  </SectionShell>
-
-  <!-- T3.5 — EDITORIAL BAND typography KHỔNG LỒ (teardown #7) -->
-  <SectionShell tone="ink">
-    <div class="text-center">
-      <Reveal as="h2" class="font-extrabold tracking-tight text-[clamp(44px,9vw,120px)] leading-[0.98] text-white">
-        Khoẻ <span class="text-brand">·</span> Cao <span class="text-brand">·</span> Tự tin
-      </Reveal>
-      <Reveal as="p" delay={120} class="mt-7 text-lg md:text-xl text-[#9fb2c0] max-w-2xl mx-auto">
-        Những lớp học được thiết kế bởi đội ngũ HLV hơn 7 năm kinh nghiệm vận động trẻ em. Dù mục tiêu của con là cao lớn, hết gù lưng hay tự tin hơn — chúng tôi đồng hành để điều đó thành hiện thực.
-      </Reveal>
-    </div>
-  </SectionShell>
-
-  <!-- T3.6 — PROOF / "Theo dõi tiến bộ" (thay App section Phive, teardown #8) -->
-  <SectionShell tone="paper">
-    <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+  <!-- PROOF / "Theo dõi tiến bộ" (teardown #8) -->
+  <SectionShell tone="soft">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
       <div>
         <Reveal as="span" class="eyebrow">Theo dõi tiến bộ của con</Reveal>
-        <Reveal as="h2" delay={70} class="mt-3 font-extrabold tracking-tight text-[clamp(28px,4.4vw,50px)] leading-[1.05]">
-          Nhìn thấy thay đổi, không chỉ là cảm nhận
+        <Reveal as="h2" delay={70} class="mt-3 font-extrabold tracking-tight text-[clamp(28px,4.4vw,52px)] leading-[1.05]">
+          Nhìn thấy thay đổi,<br /><span class="text-gold">không chỉ là cảm nhận</span>
         </Reveal>
-        <Reveal as="p" delay={140} class="mt-5 text-lg text-ink-soft max-w-[520px]">
-          Mỗi khoá học, FitCity đánh giá tư thế đầu &amp; cuối kỳ — báo cáo trước–sau gửi phụ huynh: độ cong cột sống, cân bằng vai, tầm vận động. Tiến bộ được đo bằng số liệu, không nói suông.
+        <Reveal as="p" delay={140} class="mt-5 text-lg text-cloud max-w-[520px]">
+          Mỗi khoá học, FitCity đánh giá tư thế đầu &amp; cuối kỳ — báo cáo trước–sau gửi phụ huynh: độ cong cột sống, cân bằng vai, tầm vận động. Tiến bộ đo bằng số liệu, không nói suông.
         </Reveal>
         <Reveal delay={210} class="mt-8">
           <Button href="/chuong-trinh/chinh-tu-the" variant="ghost">Tìm hiểu cách đo →</Button>
@@ -214,15 +161,55 @@ const socials = [
       </div>
       <Reveal delay={120}>
         <div class="grid grid-cols-2 gap-4">
-          <MediaFrame ratio="3/4" placeholder="Tư thế — Trước" />
-          <MediaFrame ratio="3/4" class="mt-8" placeholder="Tư thế — Sau" />
+          <div>
+            <MediaFrame ratio="3/4" placeholder="Tư thế — Trước" />
+            <span class="block text-center text-xs font-bold uppercase tracking-wider text-mut mt-2">Trước</span>
+          </div>
+          <div class="mt-8">
+            <MediaFrame ratio="3/4" placeholder="Tư thế — Sau" />
+            <span class="block text-center text-xs font-bold uppercase tracking-wider text-gold mt-2">Sau</span>
+          </div>
         </div>
       </Reveal>
     </div>
   </SectionShell>
 
-  <!-- T3.7 — SOCIAL BAND (teardown #9). Footer ở Base layout (teardown #10). -->
-  <SectionShell tone="white" class="border-t border-line">
+  <!-- BAND "11 CHI NHÁNH" (gold block) -->
+  <HugeBand
+    word="11 CHI NHÁNH"
+    tone="gold"
+    sub="Phủ khắp Hà Nội &amp; TP.HCM — luôn có một FitCity gần nhà bạn."
+  />
+
+  <!-- CLUB DIRECTORY: grid 11 trên nền tối (teardown #5) -->
+  <SectionShell id="chi-nhanh" tone="night" class="scroll-mt-20">
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      {branches.map((b, i) => (
+        <Reveal delay={(i % 3) * 70}>
+          <a href={href(`/chi-nhanh/${b.slug}`)} class="card-dark block h-full p-6 hover:border-gold hover:-translate-y-0.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-gold">{b.city}</div>
+            <h3 class="text-[17px] font-bold mt-1">{b.name}</h3>
+            <p class="text-sm text-mut">{b.district}</p>
+            <span class="inline-block mt-3 font-bold text-cloud text-sm">Xem chi nhánh →</span>
+          </a>
+        </Reveal>
+      ))}
+    </div>
+    <div class="flex flex-wrap justify-center gap-3 mt-12" data-reveal>
+      <Button href="/chi-nhanh">Xem tất cả chi nhánh</Button>
+      <Button href="/lich-hoc" variant="ghost">Đặt lịch tham quan</Button>
+    </div>
+  </SectionShell>
+
+  <!-- BAND "LỚP HỌC" (nền đen) → lịch lớp -->
+  <HugeBand
+    word="LỚP HỌC"
+    tone="night"
+    sub='Lịch lớp buổi chiều &amp; cuối tuần — <a href="#" class="text-gold underline underline-offset-4">xem lịch học</a> chi tiết từng chi nhánh.'
+  />
+
+  <!-- SOCIAL BAND (teardown #9). Footer ở Base layout (teardown #10). -->
+  <SectionShell tone="soft">
     <div class="flex flex-col items-center text-center gap-6" data-reveal>
       <EditorialHeading
         eyebrow="Kết nối"
@@ -230,7 +217,7 @@ const socials = [
       />
       <div class="flex flex-wrap justify-center gap-3">
         {socials.map((s) => (
-          <a href={s.href} aria-label={s.label} class="inline-grid place-items-center w-12 h-12 rounded-full border-[1.5px] border-line text-ink font-bold text-lg transition duration-200 ease-phive hover:border-brand hover:text-brand hover:-translate-y-0.5">
+          <a href={s.href} aria-label={s.label} class="inline-grid place-items-center w-12 h-12 rounded-full border-[1.5px] border-night-line text-white font-bold text-lg transition duration-200 ease-phive hover:border-gold hover:text-gold hover:-translate-y-0.5">
             {s.icon}
           </a>
         ))}

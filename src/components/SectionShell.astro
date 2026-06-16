@@ -1,14 +1,22 @@
 ---
-// SectionShell (T1.6) — khung section chuẩn: padding lớn kiểu Phive + tone nền + wrap canh giữa.
+// SectionShell — khung section: padding lớn kiểu Phive (nhiều khoảng đen) + tone nền + wrap canh giữa.
+// tone: night (đen mặc định) · soft (than nhạt) · gold (block VÀNG nguyên khối chữ đen) · brand.
 interface Props {
   id?: string;
-  tone?: 'white' | 'paper' | 'ink';
+  tone?: 'night' | 'soft' | 'gold' | 'brand';
   full?: boolean;     // full-bleed: bỏ .wrap, để nội dung tự lo
+  pad?: 'md' | 'lg';  // lg = thở rộng hơn cho band khổng lồ
   class?: string;
 }
-const { id, tone = 'white', full = false, class: extra = '' } = Astro.props;
-const toneCls = tone === 'paper' ? 'bg-paper' : tone === 'ink' ? 'bg-ink text-[#c4d2dd]' : 'bg-white';
+const { id, tone = 'night', full = false, pad = 'lg', class: extra = '' } = Astro.props;
+const toneCls = {
+  night: 'bg-night text-white',
+  soft: 'bg-night-soft text-white',
+  gold: 'bg-gold text-night',
+  brand: 'bg-brand text-white',
+}[tone];
+const padCls = pad === 'lg' ? 'py-20 md:py-32' : 'py-14 md:py-20';
 ---
-<section id={id} class={`py-16 md:py-24 ${toneCls} ${extra}`.trim()}>
+<section id={id} class={`${padCls} ${toneCls} ${extra}`.trim()}>
   {full ? <slot /> : <div class="wrap"><slot /></div>}
 </section>
