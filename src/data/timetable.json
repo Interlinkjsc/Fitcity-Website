@@ -1,0 +1,10 @@
+[
+  { "day": "T2", "time": "17:30", "program": "GymKid", "age": "9–12", "branch": "Cầu Giấy" },
+  { "day": "T3", "time": "18:00", "program": "PilatesKid", "age": "13–16", "branch": "Quận 1" },
+  { "day": "T4", "time": "17:30", "program": "GymKid", "age": "5–8", "branch": "Thanh Xuân" },
+  { "day": "T5", "time": "18:00", "program": "PilatesKid", "age": "9–12", "branch": "Quận 7" },
+  { "day": "T6", "time": "17:30", "program": "Chỉnh tư thế", "age": "9–16", "branch": "Đống Đa" },
+  { "day": "T7", "time": "09:00", "program": "GymKid", "age": "5–8", "branch": "Bình Thạnh" },
+  { "day": "T7", "time": "10:30", "program": "PilatesKid", "age": "13–16", "branch": "Hà Đông" },
+  { "day": "CN", "time": "09:00", "program": "Chỉnh tư thế", "age": "9–12", "branch": "Quận 3" }
+]
