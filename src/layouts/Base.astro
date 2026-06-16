@@ -8,13 +8,19 @@ interface Props {
   title: string;
   description?: string;
   schema?: object | object[];
+  ogImage?: string;
+  noindex?: boolean;
 }
 const {
   title,
   description = 'FitCity — lớp vận động & chỉnh tư thế cho trẻ 5–16 tuổi. GymKid · PilatesKid. 11 chi nhánh Hà Nội & TP.HCM.',
   schema,
+  ogImage = '/og-cover.svg',
+  noindex = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// OG image tuyệt đối (social yêu cầu URL đầy đủ); ảnh thật thay sau khi có asset Drive.
+const ogImageUrl = new URL(ogImage, Astro.site).href;
 const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 ---
 <!doctype html>
@@ -25,10 +31,21 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {noindex
+    ? <meta name="robots" content="noindex, nofollow" />
+    : <meta name="robots" content="index, follow, max-image-preview:large" />}
+  <meta name="theme-color" content="#0d0d0b" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FitCity" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImageUrl} />
   <meta property="og:locale" content="vi_VN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <ViewTransitions />
   {schemas.map((s) => (

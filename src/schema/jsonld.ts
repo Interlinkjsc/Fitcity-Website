@@ -14,6 +14,19 @@ export function organizationSchema() {
   };
 }
 
+// WebSite schema (S6/T6.1) — định danh site cho Google (hỗ trợ sitelinks).
+export function websiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE}/#website`,
+    name: 'FitCity',
+    url: SITE,
+    inLanguage: 'vi-VN',
+    publisher: { '@id': `${SITE}/#organization` },
+  };
+}
+
 interface Branch {
   slug: string; name: string; city: string; district: string;
   address: string; phone: string; hours: string;

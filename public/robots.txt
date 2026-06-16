@@ -1,0 +1,6 @@
+# FitCity — robots
+User-agent: *
+Allow: /
+Disallow: /rive-demo
+
+Sitemap: https://fitcity.vn/sitemap-index.xml
