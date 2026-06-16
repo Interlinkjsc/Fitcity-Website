@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import branches from '../data/branches.json';
 import programs from '../data/programs.json';
 import { organizationSchema } from '../schema/jsonld';
+import { href } from '../lib/href';
 ---
 <Base
   title="FitCity — Lớp vận động & chỉnh tư thế cho trẻ 5–16 tuổi | GymKid · PilatesKid"
@@ -20,8 +21,8 @@ import { organizationSchema } from '../schema/jsonld';
           FitCity giúp con cao lớn, đúng tư thế và tự tin hơn qua GymKid &amp; PilatesKid — vận động khoa học, an toàn, <b>không xâm lấn</b>, có đo lường tiến bộ.
         </p>
         <div class="mt-7 flex flex-wrap gap-3.5">
-          <a href="/#dang-ky" class="btn btn-primary">Đặt buổi học thử miễn phí →</a>
-          <a href="/#chuong-trinh" class="btn btn-ghost">Xem chương trình</a>
+          <a href={href('/#dang-ky')} class="btn btn-primary">Đặt buổi học thử miễn phí →</a>
+          <a href={href('/#chuong-trinh')} class="btn btn-ghost">Xem chương trình</a>
         </div>
       </div>
       <div data-reveal class="aspect-[4/5] rounded-xl3 bg-gradient-to-b from-teal to-teal-dark shadow-soft grid place-items-center text-white/60 text-sm font-semibold">
@@ -39,7 +40,7 @@ import { organizationSchema } from '../schema/jsonld';
       </div>
       <div class="grid md:grid-cols-3 gap-5">
         {programs.map((p) => (
-          <a href={`/chuong-trinh/${p.slug}`} class="card hover:shadow-soft hover:-translate-y-1" data-reveal>
+          <a href={href(`/chuong-trinh/${p.slug}`)} class="card hover:shadow-soft hover:-translate-y-1" data-reveal>
             <span class={`inline-block text-xs font-bold px-3 py-1.5 rounded-full mb-3.5 ${p.accent === 'brand' ? 'bg-brand-soft text-brand' : 'bg-teal-soft text-teal'}`}>{p.ages}</span>
             <h3 class="text-xl font-bold">{p.name}</h3>
             <p class="text-teal font-semibold text-sm mt-1">{p.tagline}</p>
@@ -61,7 +62,7 @@ import { organizationSchema } from '../schema/jsonld';
       </div>
       <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
         {branches.map((b) => (
-          <a href={`/chi-nhanh/${b.slug}`} class="card hover:border-brand hover:shadow-soft" data-reveal>
+          <a href={href(`/chi-nhanh/${b.slug}`)} class="card hover:border-brand hover:shadow-soft" data-reveal>
             <div class="text-xs font-bold uppercase tracking-wider text-teal">{b.city}</div>
             <h3 class="text-[17px] font-bold mt-1">{b.name}</h3>
             <p class="text-sm text-ink-mut">{b.district}</p>

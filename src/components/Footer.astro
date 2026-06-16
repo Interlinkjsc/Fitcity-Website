@@ -1,11 +1,12 @@
 ---
 import branches from '../data/branches.json';
+import { href } from '../lib/href';
 ---
 <footer class="bg-ink text-[#c4d2dd] pt-14 pb-7">
   <div class="wrap">
     <div class="grid md:grid-cols-[1.4fr_1fr_1fr_1fr] gap-8">
       <div>
-        <a href="/" class="flex items-center gap-2.5 font-extrabold text-xl text-white">
+        <a href={href('/')} class="flex items-center gap-2.5 font-extrabold text-xl text-white">
           <span class="w-9 h-9 rounded-[10px] grid place-items-center text-white text-lg bg-gradient-to-br from-brand to-gold">🏃</span>
           Fit<span class="text-brand">City</span>
         </a>
@@ -13,15 +14,15 @@ import branches from '../data/branches.json';
       </div>
       <div>
         <h4 class="text-white text-sm uppercase tracking-wider mb-3.5">Chương trình</h4>
-        <a href="/chuong-trinh/gymkid" class="block py-1 text-sm hover:text-white">GymKid</a>
-        <a href="/chuong-trinh/pilateskid" class="block py-1 text-sm hover:text-white">PilatesKid</a>
-        <a href="/chuong-trinh/chinh-tu-the" class="block py-1 text-sm hover:text-white">Chỉnh tư thế</a>
-        <a href="/lich-hoc" class="block py-1 text-sm hover:text-white">Lịch lớp</a>
+        <a href={href('/chuong-trinh/gymkid')} class="block py-1 text-sm hover:text-white">GymKid</a>
+        <a href={href('/chuong-trinh/pilateskid')} class="block py-1 text-sm hover:text-white">PilatesKid</a>
+        <a href={href('/chuong-trinh/chinh-tu-the')} class="block py-1 text-sm hover:text-white">Chỉnh tư thế</a>
+        <a href={href('/lich-hoc')} class="block py-1 text-sm hover:text-white">Lịch lớp</a>
       </div>
       <div>
         <h4 class="text-white text-sm uppercase tracking-wider mb-3.5">Chi nhánh</h4>
         {branches.slice(0, 6).map((b) => (
-          <a href={`/chi-nhanh/${b.slug}`} class="block py-1 text-sm hover:text-white">{b.name}</a>
+          <a href={href(`/chi-nhanh/${b.slug}`)} class="block py-1 text-sm hover:text-white">{b.name}</a>
         ))}
       </div>
       <div>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import RiveCanvas from '../components/RiveCanvas.vue';
+import { href } from '../lib/href';
 ---
 <Base title="Rive demo (kỹ thuật) | FitCity" description="Chứng minh Astro chạy Rive — animation vector tương tác.">
   <section class="wrap py-16 text-center">
@@ -22,6 +23,6 @@ import RiveCanvas from '../components/RiveCanvas.vue';
     <p class="text-ink-mut text-sm mt-8">
       * Đây là file <code>.riv</code> mẫu. Bản thật sẽ thay bằng animation thương hiệu FitCity (mascot/hero) do designer dựng trên rive.app.
     </p>
-    <a href="/" class="btn btn-ghost mt-8">← Về trang chủ</a>
+    <a href={href('/')} class="btn btn-ghost mt-8">← Về trang chủ</a>
   </section>
 </Base>

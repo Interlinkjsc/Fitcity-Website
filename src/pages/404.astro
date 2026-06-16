@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import { href } from '../lib/href';
 ---
 <Base title="Không tìm thấy trang | FitCity">
   <section class="wrap py-28 text-center">
     <h1 class="text-5xl font-extrabold text-brand">404</h1>
-    <p class="mt-4 text-ink-soft">Trang không tồn tại. <a href="/" class="text-brand font-bold underline">Về trang chủ</a></p>
+    <p class="mt-4 text-ink-soft">Trang không tồn tại. <a href={href('/')} class="text-brand font-bold underline">Về trang chủ</a></p>
   </section>
 </Base>
