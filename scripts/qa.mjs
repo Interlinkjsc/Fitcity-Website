@@ -47,6 +47,13 @@ for (const f of htmls) {
   // title trống
   const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [, ''])[1].trim();
   if (!title) errors.push(`${rel}: thiếu <title>`);
+  // meta description (on-page SEO)
+  const desc = (html.match(/<meta\s+name=["']description["']\s+content=["']([\s\S]*?)["']/i) || [, ''])[1].trim();
+  if (!desc) errors.push(`${rel}: thiếu meta description`);
+  // chính xác MỘT <h1> mỗi trang (T6.6 on-page)
+  const h1n = (html.match(/<h1\b/gi) || []).length;
+  if (h1n === 0) warns.push(`${rel}: không có <h1>`);
+  else if (h1n > 1) errors.push(`${rel}: có ${h1n} <h1> (chỉ nên 1)`);
   // canonical
   if (!/rel=["']canonical["']/.test(html)) warns.push(`${rel}: thiếu <link rel="canonical">`);
   // ảnh thật thiếu alt
@@ -54,6 +61,9 @@ for (const f of htmls) {
     if (!/\balt=/.test(im)) errors.push(`${rel}: <img> thiếu alt`);
     else if (/\balt=["']["']/.test(im)) warns.push(`${rel}: <img> alt rỗng (cần mô tả có địa danh)`);
   }
+  // anchor chết: href="#" hoặc href="" (cảnh báo — link mạng XH chờ URL thật)
+  const deadHref = (html.match(/<a\b[^>]*\bhref=["'](#|)["'][^>]*>/gi) || []).length;
+  if (deadHref) warns.push(`${rel}: ${deadHref} <a> href rỗng/"#" (link tạm, cần URL thật)`);
 }
 
 // Tài nguyên bắt buộc

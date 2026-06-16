@@ -7,8 +7,9 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
-  /* NỀN ĐEN toàn trang + chữ trắng — Phive-faithful */
-  body { @apply font-sans text-white bg-night antialiased; }
+  /* NỀN ĐEN toàn trang + chữ trắng — Phive-faithful.
+     overflow-x-hidden = chặn scroll ngang khi chữ KHỔNG LỒ / tile collage tràn mép trên mobile. */
+  body { @apply font-sans text-white bg-night antialiased overflow-x-hidden; }
   h1, h2, h3 { @apply tracking-tight; }
   ::selection { background: #c3d500; color: #004125; }
 }
@@ -26,10 +27,10 @@
   /* CHỮ KHỔNG LỒ — linh hồn Phive: in hoa, đậm, line-height chặt, tràn gần hết bề ngang.
      .huge  = band 1 dòng tiếng Việt (clamp tới ~22vw). .huge-md = bản nhỏ hơn cho cụm nhiều dòng. */
   .huge {
-    @apply font-display uppercase font-normal text-[clamp(64px,18vw,260px)] leading-[0.86] tracking-[-0.01em];
+    @apply font-display uppercase font-normal text-[clamp(64px,18vw,260px)] leading-[0.86] tracking-[-0.01em] [text-wrap:balance];
   }
   .huge-md {
-    @apply font-display uppercase font-normal text-[clamp(44px,9vw,140px)] leading-[0.9] tracking-[-0.01em];
+    @apply font-display uppercase font-normal text-[clamp(44px,9vw,140px)] leading-[0.9] tracking-[-0.01em] [text-wrap:balance];
   }
   /* viền chữ rỗng (outline) cho biến tấu band */
   .text-outline {

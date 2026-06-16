@@ -1,10 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
 import { href } from '../lib/href';
+import Button from '../components/Button.astro';
+
+// Lối tắt thông dụng để 404 KHÔNG là ngõ cụt (S8).
+const quick = [
+  { label: 'Chương trình', to: '/#chuong-trinh' },
+  { label: 'Chi nhánh', to: '/chi-nhanh' },
+  { label: 'Lịch học', to: '/lich-hoc' },
+  { label: 'Đăng ký học thử', to: '/dang-ky' },
+];
 ---
 <Base title="Không tìm thấy trang | FitCity" noindex={true}>
-  <section class="wrap py-28 text-center">
-    <h1 class="huge-md text-lime">404</h1>
-    <p class="mt-4 text-cloud">Trang không tồn tại. <a href={href('/')} class="text-lime font-bold underline underline-offset-4">Về trang chủ</a></p>
+  <section class="wrap min-h-[70vh] flex flex-col items-center justify-center text-center py-24">
+    <span class="eyebrow">Lạc đường rồi</span>
+    <h1 class="huge text-lime mt-2">404</h1>
+    <p class="mt-4 text-lg text-cloud max-w-md">
+      Trang con đang tìm không tồn tại hoặc đã đổi địa chỉ. Quay về và bắt đầu lại nhé.
+    </p>
+    <div class="mt-9">
+      <Button href="/">← Về trang chủ</Button>
+    </div>
+    <div class="mt-10 flex flex-wrap justify-center gap-2.5">
+      {quick.map((q) => (
+        <a href={href(q.to)} class="tt-chip">{q.label}</a>
+      ))}
+    </div>
   </section>
 </Base>
