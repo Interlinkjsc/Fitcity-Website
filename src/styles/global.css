@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply font-sans text-ink bg-white antialiased; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+}
+
+@layer components {
+  .wrap { @apply max-w-content mx-auto px-5 md:px-6; }
+  .btn { @apply inline-flex items-center gap-2 font-bold rounded-full px-6 py-3.5 transition duration-200 ease-phive; }
+  .btn-primary { @apply bg-brand text-white shadow-[0_12px_30px_-10px_rgba(255,90,54,.6)] hover:-translate-y-0.5; }
+  .btn-ghost { @apply bg-white text-ink border-[1.5px] border-line hover:border-ink; }
+  .eyebrow { @apply inline-block text-[13px] font-bold tracking-[0.14em] uppercase text-teal; }
+  .card { @apply bg-white border border-line rounded-xl2 p-6 transition duration-200 ease-phive; }
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Scroll-reveal (GSAP gắn ở client) */
+[data-reveal] { opacity: 0; transform: translateY(24px); }
+.is-revealed [data-reveal], [data-reveal].is-revealed { opacity: 1; transform: none; transition: opacity .7s var(--ease, cubic-bezier(.22,1,.36,1)), transform .7s var(--ease, cubic-bezier(.22,1,.36,1)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+}
