@@ -1,0 +1,16 @@
+{
+  "name": "fitcity-admin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FitCity — dashboard ẩn cho khách tự up/đổi ảnh (Express + multer + sharp). Ghi đè ảnh /images/, KHÔNG cần rebuild site.",
+  "scripts": {
+    "start": "node server.js",
+    "smoke": "node smoke.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.2.0",
+    "sharp": "^0.33.5"
+  }
+}

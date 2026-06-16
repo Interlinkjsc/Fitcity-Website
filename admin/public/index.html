@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>FitCity — Quản lý ảnh</title>
+<style>
+  :root { --lime:#c3d500; --forest:#004125; --night:#0d0d0b; --card:#16160f; --line:#2a2a22; --mut:#8a8a7e; --cloud:#e7e7df; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--night); color:var(--cloud); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  a { color:var(--lime); }
+  .wrap { max-width:1100px; margin:0 auto; padding:28px 18px 80px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
+  h1 { font-size:26px; margin:0; letter-spacing:.5px; }
+  h1 b { color:var(--lime); }
+  .sub { color:var(--mut); margin:0 0 22px; font-size:13px; }
+  .btn { background:var(--lime); color:var(--forest); border:0; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; font-size:14px; }
+  .btn.ghost { background:transparent; color:var(--cloud); border:1px solid var(--line); }
+  .btn:disabled { opacity:.5; cursor:default; }
+  /* login */
+  #login { max-width:360px; margin:14vh auto 0; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:26px; }
+  #login input { width:100%; padding:12px; border-radius:10px; border:1px solid var(--line); background:#0f0f0a; color:var(--cloud); font-size:15px; margin:10px 0 14px; }
+  .err { color:#ec6d34; font-size:13px; min-height:18px; }
+  /* grid */
+  .group { margin:26px 0 10px; font-size:13px; text-transform:uppercase; letter-spacing:1px; color:var(--lime); border-bottom:1px solid var(--line); padding-bottom:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; }
+  .slot { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .drop { position:relative; aspect-ratio:4/3; background:linear-gradient(135deg,#1a1a14,#101010); display:grid; place-items:center; cursor:pointer; text-align:center; }
+  .drop.over { outline:2px dashed var(--lime); outline-offset:-6px; }
+  .drop img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .drop .hint { color:var(--mut); font-size:12px; padding:0 10px; }
+  .meta { padding:9px 11px; }
+  .meta .lbl { font-size:13px; font-weight:600; }
+  .meta .rt { font-size:11px; color:var(--mut); }
+  .meta .st { font-size:11px; min-height:15px; margin-top:3px; }
+  .st.ok { color:var(--lime); } .st.bad { color:#ec6d34; } .st.busy { color:var(--cloud); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<!-- LOGIN -->
+<div id="login">
+  <h1>Fit<b>City</b> · Quản lý ảnh</h1>
+  <p class="sub">Khu vực riêng. Nhập mật khẩu để tiếp tục.</p>
+  <input id="pw" type="password" placeholder="Mật khẩu" autocomplete="current-password" />
+  <button class="btn" id="loginBtn" style="width:100%">Đăng nhập</button>
+  <p class="err" id="loginErr"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div class="wrap hidden" id="dash">
+  <header>
+    <h1>Fit<b>City</b> · Quản lý ảnh</h1>
+    <button class="btn ghost" id="logoutBtn">Đăng xuất</button>
+  </header>
+  <p class="sub">Kéo-thả hoặc bấm vào ô để đổi ảnh. Chỉ nhận <b>jpg / png / webp</b>, tối đa <b>4MB</b>. Ảnh tự nén &amp; cập nhật ngay (không cần build lại).</p>
+  <div id="groups"></div>
+</div>
+
+<script>
+const ROUTE = location.pathname.replace(/\/+$/, '') || '';
+const $ = (s) => document.querySelector(s);
+
+async function api(path, opts) {
+  const r = await fetch(ROUTE + path, opts);
+  let body = {}; try { body = await r.json(); } catch {}
+  return { ok: r.ok, status: r.status, body };
+}
+
+async function doLogin() {
+  $('#loginErr').textContent = '';
+  const password = $('#pw').value;
+  const r = await api('/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ password }) });
+  if (r.ok) { showDash(); } else { $('#loginErr').textContent = (r.body && r.body.error) || 'Sai mật khẩu'; }
+}
+
+function thumb(url) { return url + '?v=' + Date.now(); }
+
+function renderSlots(slots) {
+  const groups = {};
+  for (const s of slots) (groups[s.group] ||= []).push(s);
+  const root = $('#groups'); root.innerHTML = '';
+  for (const [g, items] of Object.entries(groups)) {
+    const h = document.createElement('div'); h.className = 'group'; h.textContent = g; root.appendChild(h);
+    const grid = document.createElement('div'); grid.className = 'grid';
+    for (const s of items) grid.appendChild(slotCard(s));
+    root.appendChild(grid);
+  }
+}
+
+function slotCard(s) {
+  const el = document.createElement('div'); el.className = 'slot';
+  el.innerHTML = `
+    <div class="drop" data-id="${s.id}" style="aspect-ratio:${s.ratio.replace('/', ' / ')}">
+      <img class="hidden" alt="" />
+      <span class="hint">Kéo ảnh vào đây<br>hoặc bấm chọn</span>
+      <input type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+    </div>
+    <div class="meta">
+      <div class="lbl">${s.label}</div>
+      <div class="rt">${s.id} · tỉ lệ ${s.ratio}</div>
+      <div class="st"></div>
+    </div>`;
+  const drop = el.querySelector('.drop'), img = el.querySelector('img'), inp = el.querySelector('input'), st = el.querySelector('.st');
+  // ảnh hiện có (nếu đã từng up) — thử load, lỗi thì giữ placeholder
+  const probe = new Image();
+  probe.onload = () => { img.src = thumb('/' + s.file); img.classList.remove('hidden'); };
+  probe.src = thumb('/' + s.file);
+
+  const send = async (file) => {
+    if (!file) return;
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type)) { st.className='st bad'; st.textContent='Chỉ jpg/png/webp'; return; }
+    if (file.size > 4*1024*1024) { st.className='st bad'; st.textContent='Quá 4MB'; return; }
+    st.className='st busy'; st.textContent='Đang tải lên…';
+    const fd = new FormData(); fd.append('file', file);
+    const r = await api('/upload/' + s.id, { method:'POST', body: fd });
+    if (r.ok && r.body.ok) { st.className='st ok'; st.textContent='✓ Đã cập nhật'; img.src = r.body.url; img.classList.remove('hidden'); }
+    else { st.className='st bad'; st.textContent = (r.body && r.body.error) || ('Lỗi ' + r.status); }
+  };
+  drop.addEventListener('click', () => inp.click());
+  inp.addEventListener('change', () => send(inp.files[0]));
+  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); send(e.dataTransfer.files[0]); });
+  return el;
+}
+
+async function showDash() {
+  const r = await api('/slots');
+  if (!r.ok) { $('#login').classList.remove('hidden'); $('#dash').classList.add('hidden'); return; }
+  $('#login').classList.add('hidden'); $('#dash').classList.remove('hidden');
+  renderSlots(r.body.slots);
+}
+
+$('#loginBtn').addEventListener('click', doLogin);
+$('#pw').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+$('#logoutBtn').addEventListener('click', async () => { await api('/logout', { method:'POST' }); location.reload(); });
+
+// thử vào thẳng dashboard (nếu còn cookie)
+showDash();
+</script>
+</body>
+</html>
