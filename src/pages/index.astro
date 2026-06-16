@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import branches from '../data/branches.json';
+import programs from '../data/programs.json';
+import { organizationSchema } from '../schema/jsonld';
+---
+<Base
+  title="FitCity — Lớp vận động & chỉnh tư thế cho trẻ 5–16 tuổi | GymKid · PilatesKid"
+  schema={organizationSchema()}
+>
+  <!-- HERO (khuôn Phive: tagline lớn, ảnh nền sẽ thay ở S2) -->
+  <section class="relative overflow-hidden bg-[radial-gradient(1100px_480px_at_78%_-8%,#fff2ed_0%,transparent_60%)]">
+    <div class="wrap py-16 md:py-24 grid md:grid-cols-[1.05fr_.95fr] gap-12 items-center">
+      <div data-reveal>
+        <span class="eyebrow">Vận động & chỉnh tư thế cho trẻ 5–16 tuổi</span>
+        <h1 class="mt-4 font-extrabold text-[clamp(34px,5.2vw,60px)] leading-[1.08]">
+          Không chỉ là tập — <span class="text-brand">là con lớn lên trọn vẹn</span>
+        </h1>
+        <p class="mt-5 text-lg text-ink-soft max-w-[540px]">
+          FitCity giúp con cao lớn, đúng tư thế và tự tin hơn qua GymKid &amp; PilatesKid — vận động khoa học, an toàn, <b>không xâm lấn</b>, có đo lường tiến bộ.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3.5">
+          <a href="/#dang-ky" class="btn btn-primary">Đặt buổi học thử miễn phí →</a>
+          <a href="/#chuong-trinh" class="btn btn-ghost">Xem chương trình</a>
+        </div>
+      </div>
+      <div data-reveal class="aspect-[4/5] rounded-xl3 bg-gradient-to-b from-teal to-teal-dark shadow-soft grid place-items-center text-white/60 text-sm font-semibold">
+        [ Ảnh/Video nền chi nhánh — thay ở S2 ]
+      </div>
+    </div>
+  </section>
+
+  <!-- CHƯƠNG TRÌNH (amenities-band kiểu Phive) -->
+  <section id="chuong-trinh" class="py-16 bg-paper">
+    <div class="wrap">
+      <div class="max-w-2xl mx-auto text-center mb-10" data-reveal>
+        <span class="eyebrow">Chương trình</span>
+        <h2 class="text-[clamp(26px,3.6vw,40px)] font-extrabold mt-3">Hai chương trình, một mục tiêu: con khoẻ &amp; đúng dáng</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        {programs.map((p) => (
+          <a href={`/chuong-trinh/${p.slug}`} class="card hover:shadow-soft hover:-translate-y-1" data-reveal>
+            <span class={`inline-block text-xs font-bold px-3 py-1.5 rounded-full mb-3.5 ${p.accent === 'brand' ? 'bg-brand-soft text-brand' : 'bg-teal-soft text-teal'}`}>{p.ages}</span>
+            <h3 class="text-xl font-bold">{p.name}</h3>
+            <p class="text-teal font-semibold text-sm mt-1">{p.tagline}</p>
+            <p class="text-ink-soft text-[15px] mt-2.5">{p.summary}</p>
+            <span class="inline-block mt-4 font-bold text-brand text-[15px]">Tìm hiểu →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CLUB DIRECTORY (11 chi nhánh — kiểu "Choose your club" của Phive) -->
+  <section id="chi-nhanh" class="py-16">
+    <div class="wrap">
+      <div class="max-w-2xl mx-auto text-center mb-10" data-reveal>
+        <span class="eyebrow">Hệ thống 11 chi nhánh</span>
+        <h2 class="text-[clamp(26px,3.6vw,40px)] font-extrabold mt-3">Luôn có một FitCity gần nhà bạn</h2>
+        <p class="text-ink-soft mt-3">Tiện đưa đón sau giờ học — phủ khắp Hà Nội và TP.HCM.</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {branches.map((b) => (
+          <a href={`/chi-nhanh/${b.slug}`} class="card hover:border-brand hover:shadow-soft" data-reveal>
+            <div class="text-xs font-bold uppercase tracking-wider text-teal">{b.city}</div>
+            <h3 class="text-[17px] font-bold mt-1">{b.name}</h3>
+            <p class="text-sm text-ink-mut">{b.district}</p>
+            <span class="inline-block mt-2.5 font-bold text-brand text-sm">Xem chi nhánh →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- placeholder các section còn lại (S2 dựng đủ theo teardown) -->
+  <section class="py-16 bg-ink text-center text-[#8aa1b3]">
+    <div class="wrap" data-reveal>
+      <p class="text-sm">⏳ Hero video nền · editorial band · proof before/after · review · FAQ · form — sẽ dựng đủ ở Sprint S2 theo teardown Phive.</p>
+    </div>
+  </section>
+</Base>
