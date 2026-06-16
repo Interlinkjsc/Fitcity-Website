@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { ViewTransitions } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
@@ -29,6 +30,7 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   <meta property="og:description" content={description} />
   <meta property="og:locale" content="vi_VN" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <ViewTransitions />
   {schemas.map((s) => (
     <script type="application/ld+json" set:html={JSON.stringify(s)} />
   ))}
@@ -41,21 +43,31 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   <Footer />
 
   <script>
-    // Smooth scroll (Lenis) + scroll-reveal (GSAP) — khuôn motion kiểu Phive
+    // Smooth scroll (Lenis) + scroll-reveal — khuôn motion kiểu Phive.
+    // Lenis init 1 lần; reveal re-bind mỗi lần điều hướng (View Transitions: astro:page-load).
     import Lenis from 'lenis';
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce) {
+
+    function initLenis() {
+      if (reduce || (window as any).__lenis) return;
       const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+      (window as any).__lenis = lenis;
       const raf = (t: number) => { lenis.raf(t); requestAnimationFrame(raf); };
       requestAnimationFrame(raf);
+    }
 
+    function bindReveal() {
+      const els = document.querySelectorAll('[data-reveal]:not(.is-revealed)');
+      if (reduce) { els.forEach((el) => el.classList.add('is-revealed')); return; }
       const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) { e.target.classList.add('is-revealed'); io.unobserve(e.target); }
         });
       }, { threshold: 0.12 });
-      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+      els.forEach((el) => io.observe(el));
     }
+
+    document.addEventListener('astro:page-load', () => { initLenis(); bindReveal(); });
   </script>
 </body>
 </html>

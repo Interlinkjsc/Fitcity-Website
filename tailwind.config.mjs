@@ -4,13 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Bảng màu FitCity — tối giản kiểu Phive nhưng sáng/tươi cho trẻ
-        ink: { DEFAULT: '#11202e', soft: '#3a4b5c', mut: '#6b7b8c' },
-        brand: { DEFAULT: '#ff5a36', dark: '#e8431f', soft: '#fff2ed' }, // coral năng lượng
-        teal: { DEFAULT: '#0ea5a4', dark: '#0b7a86', soft: '#e8faf8' },   // "phát triển"
-        gold: '#f4b740',
+        // Bảng màu THẬT FitCity (bóc từ fitcity.vn 2026-06-16) — tối giản kiểu Phive, tươi cho trẻ
+        ink: { DEFAULT: '#11202e', soft: '#3a4b5c', mut: '#808080' },
+        brand: { DEFAULT: '#ec6d34', dark: '#d8551f', light: '#f08b24', soft: '#fff1e9' }, // cam chủ đạo
+        gold: { DEFAULT: '#fcba00', soft: '#fff6db' },                                     // vàng-gold
+        leaf: { DEFAULT: '#28b867', dark: '#1f9b56', soft: '#e7f8ef' },                    // xanh lá: sức khoẻ/phát triển
         line: '#e6edf2',
-        paper: '#f5f8fa',
+        paper: '#f3f4f5',
       },
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],

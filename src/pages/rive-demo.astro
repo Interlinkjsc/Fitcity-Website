@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import RiveCanvas from '../components/RiveCanvas.vue';
 import { href } from '../lib/href';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
 <Base title="Rive demo (kỹ thuật) | FitCity" description="Chứng minh Astro chạy Rive — animation vector tương tác.">
   <section class="wrap py-16 text-center">
@@ -14,7 +15,7 @@ import { href } from '../lib/href';
     <div class="mt-10 flex justify-center" data-reveal>
       <RiveCanvas
         client:visible
-        src="/rive/vehicles.riv"
+        src={`${base}/rive/vehicles.riv`}
         stateMachine="bumpy"
         label="Xe Rive tương tác — chạm để nhún"
       />

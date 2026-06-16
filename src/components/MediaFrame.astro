@@ -1,0 +1,32 @@
+---
+// MediaFrame (T1.6) — khung ảnh/video bo góc, ratio cấu hình. Khi chưa có asset thật → placeholder gradient.
+interface Props {
+  src?: string;        // ảnh tĩnh
+  video?: string;      // video nền (mp4) — autoplay/loop/muted
+  poster?: string;
+  alt?: string;
+  ratio?: string;      // vd '4/5', '16/9'
+  rounded?: 'xl2' | 'xl3' | 'none';
+  placeholder?: string;
+  class?: string;
+}
+const {
+  src, video, poster, alt = '', ratio = '4/5',
+  rounded = 'xl3', placeholder = 'Ảnh/Video — thay khi có asset thật', class: extra = '',
+} = Astro.props;
+const roundCls = rounded === 'none' ? '' : rounded === 'xl2' ? 'rounded-xl2' : 'rounded-xl3';
+---
+<div class={`relative overflow-hidden ${roundCls} bg-paper ${extra}`.trim()} style={`aspect-ratio:${ratio}`}>
+  {video ? (
+    <video class="absolute inset-0 w-full h-full object-cover" autoplay loop muted playsinline poster={poster}>
+      <source src={video} type="video/mp4" />
+    </video>
+  ) : src ? (
+    <img src={src} alt={alt} loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover" />
+  ) : (
+    <div class="absolute inset-0 grid place-items-center bg-gradient-to-br from-brand-soft via-paper to-leaf-soft text-ink-mut text-sm font-semibold text-center px-6">
+      {placeholder}
+    </div>
+  )}
+  <slot />
+</div>

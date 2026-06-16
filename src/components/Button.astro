@@ -1,0 +1,25 @@
+---
+// Button nguyên thủy — tái dùng toàn site (T1.6). Render <a> nếu có href, ngược lại <button>.
+import { href as base } from '../lib/href';
+
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'ghost';
+  class?: string;
+  type?: 'button' | 'submit';
+  [key: string]: any;
+}
+const {
+  href: to,
+  variant = 'primary',
+  class: extra = '',
+  type = 'button',
+  ...rest
+} = Astro.props;
+const cls = `btn btn-${variant} ${extra}`.trim();
+---
+{to ? (
+  <a href={base(to)} class={cls} {...rest}><slot /></a>
+) : (
+  <button type={type} class={cls} {...rest}><slot /></button>
+)}

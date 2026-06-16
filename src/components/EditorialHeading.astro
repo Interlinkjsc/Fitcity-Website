@@ -1,0 +1,23 @@
+---
+// EditorialHeading (T1.6) — cụm tiêu đề editorial kiểu Phive: eyebrow + heading lớn + lead.
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  align?: 'left' | 'center';
+  size?: 'md' | 'lg' | 'xl';   // xl = band typography KHỔNG LỒ
+  class?: string;
+}
+const { eyebrow, title, lead, align = 'center', size = 'md', class: extra = '' } = Astro.props;
+const alignCls = align === 'center' ? 'text-center mx-auto' : 'text-left';
+const sizeCls = {
+  md: 'text-[clamp(26px,3.6vw,40px)]',
+  lg: 'text-[clamp(30px,4.6vw,52px)]',
+  xl: 'text-[clamp(40px,7vw,84px)] leading-[1.02]',
+}[size];
+---
+<div class={`max-w-2xl ${alignCls} ${extra}`.trim()}>
+  {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+  <h2 class={`font-extrabold tracking-tight ${eyebrow ? 'mt-3' : ''} ${sizeCls}`} set:html={title} />
+  {lead && <p class="text-ink-soft mt-3.5 text-lg">{lead}</p>}
+</div>

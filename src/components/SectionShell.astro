@@ -1,0 +1,14 @@
+---
+// SectionShell (T1.6) — khung section chuẩn: padding lớn kiểu Phive + tone nền + wrap canh giữa.
+interface Props {
+  id?: string;
+  tone?: 'white' | 'paper' | 'ink';
+  full?: boolean;     // full-bleed: bỏ .wrap, để nội dung tự lo
+  class?: string;
+}
+const { id, tone = 'white', full = false, class: extra = '' } = Astro.props;
+const toneCls = tone === 'paper' ? 'bg-paper' : tone === 'ink' ? 'bg-ink text-[#c4d2dd]' : 'bg-white';
+---
+<section id={id} class={`py-16 md:py-24 ${toneCls} ${extra}`.trim()}>
+  {full ? <slot /> : <div class="wrap"><slot /></div>}
+</section>

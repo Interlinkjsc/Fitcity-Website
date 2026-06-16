@@ -4,79 +4,115 @@ import branches from '../data/branches.json';
 import programs from '../data/programs.json';
 import { organizationSchema } from '../schema/jsonld';
 import { href } from '../lib/href';
+import Button from '../components/Button.astro';
+import EditorialHeading from '../components/EditorialHeading.astro';
+import Reveal from '../components/Reveal.astro';
+import BranchCarousel from '../components/BranchCarousel.vue';
+import RiveCanvas from '../components/RiveCanvas.vue';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
 <Base
   title="FitCity — Lớp vận động & chỉnh tư thế cho trẻ 5–16 tuổi | GymKid · PilatesKid"
   schema={organizationSchema()}
 >
-  <!-- HERO (khuôn Phive: tagline lớn, ảnh nền sẽ thay ở S2) -->
-  <section class="relative overflow-hidden bg-[radial-gradient(1100px_480px_at_78%_-8%,#fff2ed_0%,transparent_60%)]">
-    <div class="wrap py-16 md:py-24 grid md:grid-cols-[1.05fr_.95fr] gap-12 items-center">
-      <div data-reveal>
-        <span class="eyebrow">Vận động & chỉnh tư thế cho trẻ 5–16 tuổi</span>
-        <h1 class="mt-4 font-extrabold text-[clamp(34px,5.2vw,60px)] leading-[1.08]">
-          Không chỉ là tập — <span class="text-brand">là con lớn lên trọn vẹn</span>
-        </h1>
-        <p class="mt-5 text-lg text-ink-soft max-w-[540px]">
-          FitCity giúp con cao lớn, đúng tư thế và tự tin hơn qua GymKid &amp; PilatesKid — vận động khoa học, an toàn, <b>không xâm lấn</b>, có đo lường tiến bộ.
-        </p>
-        <div class="mt-7 flex flex-wrap gap-3.5">
-          <a href={href('/#dang-ky')} class="btn btn-primary">Đặt buổi học thử miễn phí →</a>
-          <a href={href('/#chuong-trinh')} class="btn btn-ghost">Xem chương trình</a>
+  <!-- PROMO BANNER (T2.5) -->
+  <div class="bg-ink text-white text-center text-[13px] font-semibold py-2 px-4">
+    🎁 Học thử miễn phí buổi đầu cho con — <a href={href('/#dang-ky')} class="underline decoration-gold underline-offset-2 hover:text-gold transition">đăng ký ngay</a>
+  </div>
+
+  <!-- HERO full-bleed (T2.2): tagline KHỔNG LỒ + 1 CTA + Rive slot + carousel chi nhánh (T2.3/T2.4) -->
+  <section class="relative overflow-hidden bg-[radial-gradient(1200px_560px_at_82%_-12%,#fff1e9_0%,transparent_58%),radial-gradient(900px_500px_at_-5%_110%,#e7f8ef_0%,transparent_55%)]">
+    <div class="wrap pt-14 md:pt-20 pb-10 md:pb-14">
+      <div class="grid lg:grid-cols-[1.15fr_.85fr] gap-10 lg:gap-12 items-center">
+        <div>
+          <Reveal as="span" class="eyebrow">Vận động &amp; chỉnh tư thế cho trẻ 5–16 tuổi</Reveal>
+          <Reveal as="h1" delay={80} class="mt-4 font-extrabold tracking-tight text-[clamp(40px,6.4vw,82px)] leading-[1.03]">
+            Không chỉ là tập —<br /><span class="text-brand">là con lớn lên trọn vẹn</span>
+          </Reveal>
+          <Reveal as="p" delay={160} class="mt-6 text-lg md:text-xl text-ink-soft max-w-[560px]">
+            GymKid &amp; PilatesKid giúp con cao lớn, đúng tư thế và tự tin hơn — vận động khoa học, an toàn, <b>không xâm lấn</b>, có đo lường tiến bộ.
+          </Reveal>
+          <Reveal delay={240} class="mt-8">
+            <Button href="/#dang-ky" class="text-base md:text-lg px-7 py-4">Đặt buổi học thử miễn phí →</Button>
+          </Reveal>
         </div>
+
+        <!-- Rive slot (T2.4): mascot/biểu tượng vận động — file .riv thật do designer thay sau -->
+        <Reveal delay={120} class="hidden lg:flex justify-center">
+          <RiveCanvas
+            client:visible
+            src={`${base}/rive/vehicles.riv`}
+            stateMachine="bumpy"
+            label="Mascot FitCity (Rive) — chạm để tương tác"
+          />
+        </Reveal>
       </div>
-      <div data-reveal class="aspect-[4/5] rounded-xl3 bg-gradient-to-b from-teal to-teal-dark shadow-soft grid place-items-center text-white/60 text-sm font-semibold">
-        [ Ảnh/Video nền chi nhánh — thay ở S2 ]
-      </div>
+    </div>
+
+    <!-- Carousel chi nhánh xoay (kiểu "Phive Porto — It's open!") -->
+    <div class="wrap pb-16 md:pb-20">
+      <Reveal>
+        <BranchCarousel client:visible branches={branches} base={base} />
+      </Reveal>
     </div>
   </section>
 
   <!-- CHƯƠNG TRÌNH (amenities-band kiểu Phive) -->
-  <section id="chuong-trinh" class="py-16 bg-paper">
+  <section id="chuong-trinh" class="scroll-mt-24 py-16 md:py-24 bg-paper">
     <div class="wrap">
-      <div class="max-w-2xl mx-auto text-center mb-10" data-reveal>
-        <span class="eyebrow">Chương trình</span>
-        <h2 class="text-[clamp(26px,3.6vw,40px)] font-extrabold mt-3">Hai chương trình, một mục tiêu: con khoẻ &amp; đúng dáng</h2>
-      </div>
+      <EditorialHeading
+        eyebrow="Chương trình"
+        title="Ba hướng tập, một mục tiêu: con khoẻ &amp; đúng dáng"
+        class="mb-10"
+      />
       <div class="grid md:grid-cols-3 gap-5">
-        {programs.map((p) => (
-          <a href={href(`/chuong-trinh/${p.slug}`)} class="card hover:shadow-soft hover:-translate-y-1" data-reveal>
-            <span class={`inline-block text-xs font-bold px-3 py-1.5 rounded-full mb-3.5 ${p.accent === 'brand' ? 'bg-brand-soft text-brand' : 'bg-teal-soft text-teal'}`}>{p.ages}</span>
-            <h3 class="text-xl font-bold">{p.name}</h3>
-            <p class="text-teal font-semibold text-sm mt-1">{p.tagline}</p>
-            <p class="text-ink-soft text-[15px] mt-2.5">{p.summary}</p>
-            <span class="inline-block mt-4 font-bold text-brand text-[15px]">Tìm hiểu →</span>
-          </a>
+        {programs.map((p, i) => (
+          <Reveal delay={i * 80}>
+            <a href={href(`/chuong-trinh/${p.slug}`)} class="card block h-full hover:shadow-soft hover:-translate-y-1">
+              <span class={`inline-block text-xs font-bold px-3 py-1.5 rounded-full mb-3.5 ${p.accent === 'brand' ? 'bg-brand-soft text-brand' : 'bg-leaf-soft text-leaf'}`}>{p.ages}</span>
+              <h3 class="text-xl font-bold">{p.name}</h3>
+              <p class="text-leaf font-semibold text-sm mt-1">{p.tagline}</p>
+              <p class="text-ink-soft text-[15px] mt-2.5">{p.summary}</p>
+              <span class="inline-block mt-4 font-bold text-brand text-[15px]">Tìm hiểu →</span>
+            </a>
+          </Reveal>
         ))}
       </div>
     </div>
   </section>
 
   <!-- CLUB DIRECTORY (11 chi nhánh — kiểu "Choose your club" của Phive) -->
-  <section id="chi-nhanh" class="py-16">
+  <section id="chi-nhanh" class="scroll-mt-24 py-16 md:py-24">
     <div class="wrap">
-      <div class="max-w-2xl mx-auto text-center mb-10" data-reveal>
-        <span class="eyebrow">Hệ thống 11 chi nhánh</span>
-        <h2 class="text-[clamp(26px,3.6vw,40px)] font-extrabold mt-3">Luôn có một FitCity gần nhà bạn</h2>
-        <p class="text-ink-soft mt-3">Tiện đưa đón sau giờ học — phủ khắp Hà Nội và TP.HCM.</p>
-      </div>
+      <EditorialHeading
+        eyebrow="Hệ thống 11 chi nhánh"
+        title="Luôn có một FitCity gần nhà bạn"
+        lead="Tiện đưa đón sau giờ học — phủ khắp Hà Nội và TP.HCM."
+        class="mb-10"
+      />
       <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-        {branches.map((b) => (
-          <a href={href(`/chi-nhanh/${b.slug}`)} class="card hover:border-brand hover:shadow-soft" data-reveal>
-            <div class="text-xs font-bold uppercase tracking-wider text-teal">{b.city}</div>
-            <h3 class="text-[17px] font-bold mt-1">{b.name}</h3>
-            <p class="text-sm text-ink-mut">{b.district}</p>
-            <span class="inline-block mt-2.5 font-bold text-brand text-sm">Xem chi nhánh →</span>
-          </a>
+        {branches.map((b, i) => (
+          <Reveal delay={(i % 3) * 70}>
+            <a href={href(`/chi-nhanh/${b.slug}`)} class="card block h-full hover:border-brand hover:shadow-soft">
+              <div class="text-xs font-bold uppercase tracking-wider text-leaf">{b.city}</div>
+              <h3 class="text-[17px] font-bold mt-1">{b.name}</h3>
+              <p class="text-sm text-ink-mut">{b.district}</p>
+              <span class="inline-block mt-2.5 font-bold text-brand text-sm">Xem chi nhánh →</span>
+            </a>
+          </Reveal>
         ))}
+      </div>
+      <div class="text-center mt-9">
+        <Button href="/lich-hoc" variant="ghost">Xem lịch lớp tất cả chi nhánh</Button>
       </div>
     </div>
   </section>
 
-  <!-- placeholder các section còn lại (S2 dựng đủ theo teardown) -->
+  <!-- placeholder các section còn lại (S3 dựng đủ theo teardown) -->
   <section class="py-16 bg-ink text-center text-[#8aa1b3]">
     <div class="wrap" data-reveal>
-      <p class="text-sm">⏳ Hero video nền · editorial band · proof before/after · review · FAQ · form — sẽ dựng đủ ở Sprint S2 theo teardown Phive.</p>
+      <p class="text-sm">⏳ Feature block chi nhánh nổi bật · editorial band KHỔNG LỒ · proof before/after · social · form — dựng ở Sprint S3 theo teardown Phive.</p>
     </div>
   </section>
 </Base>

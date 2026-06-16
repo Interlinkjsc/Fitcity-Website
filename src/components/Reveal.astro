@@ -1,0 +1,11 @@
+---
+// Reveal-wrapper (T1.6) — bọc nội dung để GSAP/IO gắn scroll-reveal. delay theo bậc (stagger).
+interface Props {
+  as?: string;
+  delay?: number; // ms
+  class?: string;
+}
+const { as: Tag = 'div', delay = 0, class: extra = '' } = Astro.props;
+const style = delay ? `--reveal-delay:${delay}ms` : undefined;
+---
+<Tag data-reveal class={extra} style={style}><slot /></Tag>
