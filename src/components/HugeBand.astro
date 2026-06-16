@@ -1,17 +1,17 @@
 ---
 // HugeBand — band typography KHỔNG LỒ full-bleed kiểu Phive (1 chữ chiếm gần hết màn).
-// tone 'gold' = block VÀNG chữ đen; 'night' = nền đen chữ gold. sub = dòng mô tả nhỏ phía dưới.
+// tone 'lime' = block LIME chữ forest; 'night' = nền đen chữ lime. sub = dòng mô tả nhỏ phía dưới.
 interface Props {
   word: string;
-  tone?: 'gold' | 'night';
+  tone?: 'lime' | 'night';
   sub?: string;
   align?: 'left' | 'center';
   class?: string;
 }
 const { word, tone = 'night', sub, align = 'center', class: extra = '' } = Astro.props;
-const toneCls = tone === 'gold' ? 'bg-gold text-night' : 'bg-night';
-const wordCls = tone === 'gold' ? 'text-night' : 'text-gold';
-const subCls = tone === 'gold' ? 'text-night/70' : 'text-mut';
+const toneCls = tone === 'lime' ? 'bg-lime text-forest' : 'bg-night';
+const wordCls = tone === 'lime' ? 'text-forest' : 'text-lime';
+const subCls = tone === 'lime' ? 'text-forest/75' : 'text-mut';
 const alignCls = align === 'center' ? 'text-center items-center' : 'text-left items-start';
 ---
 <section class={`overflow-hidden ${toneCls} py-20 md:py-32 ${extra}`.trim()}>

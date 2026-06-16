@@ -1,15 +1,15 @@
 ---
 // RoundIcon — huy hiệu TRÒN nhiều màu nghịch kiểu Phive (amenity badges) — hợp trẻ em.
-// color: gold | brand | leaf | sky. Nội dung = emoji/glyph qua slot hoặc prop `glyph`.
+// color: lime | brand | leaf | sky. Nội dung = emoji/glyph qua slot hoặc prop `glyph`.
 interface Props {
-  color?: 'gold' | 'brand' | 'leaf' | 'sky';
+  color?: 'lime' | 'brand' | 'leaf' | 'sky';
   glyph?: string;
   size?: 'sm' | 'md' | 'lg';
   class?: string;
 }
-const { color = 'gold', glyph, size = 'md', class: extra = '' } = Astro.props;
+const { color = 'lime', glyph, size = 'md', class: extra = '' } = Astro.props;
 const bg = {
-  gold: 'bg-gold text-night',
+  lime: 'bg-lime text-forest',
   brand: 'bg-brand text-white',
   leaf: 'bg-leaf text-white',
   sky: 'bg-sky text-white',

@@ -1,9 +1,9 @@
 ---
 // SectionShell — khung section: padding lớn kiểu Phive (nhiều khoảng đen) + tone nền + wrap canh giữa.
-// tone: night (đen mặc định) · soft (than nhạt) · gold (block VÀNG nguyên khối chữ đen) · brand.
+// tone: night (đen mặc định) · soft (than nhạt) · lime (block VÀNG nguyên khối chữ đen) · brand.
 interface Props {
   id?: string;
-  tone?: 'night' | 'soft' | 'gold' | 'brand';
+  tone?: 'night' | 'soft' | 'lime' | 'brand';
   full?: boolean;     // full-bleed: bỏ .wrap, để nội dung tự lo
   pad?: 'md' | 'lg';  // lg = thở rộng hơn cho band khổng lồ
   class?: string;
@@ -12,7 +12,7 @@ const { id, tone = 'night', full = false, pad = 'lg', class: extra = '' } = Astr
 const toneCls = {
   night: 'bg-night text-white',
   soft: 'bg-night-soft text-white',
-  gold: 'bg-gold text-night',
+  lime: 'bg-lime text-forest',
   brand: 'bg-brand text-white',
 }[tone];
 const padCls = pad === 'lg' ? 'py-20 md:py-32' : 'py-14 md:py-20';

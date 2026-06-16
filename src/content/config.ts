@@ -16,7 +16,7 @@ const blog = defineCollection({
     pillar: z.boolean().default(false),
     // emoji thay hero khi chưa có ảnh thật (giữ tông icon tròn).
     heroEmoji: z.string().default('📝'),
-    heroColor: z.enum(['gold', 'brand', 'leaf', 'sky']).default('gold'),
+    heroColor: z.enum(['lime', 'brand', 'leaf', 'sky']).default('lime'),
     readMins: z.number().default(5),
     // FAQ in-page → FAQPage schema (rich result).
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),

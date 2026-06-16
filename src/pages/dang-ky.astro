@@ -1,5 +1,5 @@
 ---
-// Trang ĐĂNG KÝ HỌC THỬ (S5/T5.3 + T5.4) — form 1 cột, dark, nút gold, validate client-side.
+// Trang ĐĂNG KÝ HỌC THỬ (S5/T5.3 + T5.4) — form 1 cột, dark, nút lime, validate client-side.
 // Submit: nếu có PUBLIC_TRIAL_ENDPOINT (env) → POST JSON; nếu không → fallback mở mailto.
 // T5.4: panel "Đặt lịch tham quan" (gọi hotline / chỉ đường) ngay cạnh, không cần booking bên thứ 3.
 import Base from '../layouts/Base.astro';
@@ -34,7 +34,7 @@ const endpoint = import.meta.env.PUBLIC_TRIAL_ENDPOINT || '';
     <div class="wrap pt-10 md:pt-14 pb-10 md:pb-14">
       <Reveal><Breadcrumb items={crumb} tone="dark" class="mb-8" /></Reveal>
       <Reveal as="span" class="eyebrow">Học thử miễn phí buổi đầu</Reveal>
-      <Reveal as="h1" delay={70} class="mt-3 huge-md text-gold">ĐĂNG KÝ HỌC THỬ</Reveal>
+      <Reveal as="h1" delay={70} class="mt-3 huge-md text-lime">ĐĂNG KÝ HỌC THỬ</Reveal>
       <Reveal as="p" delay={140} class="mt-5 max-w-[620px] text-lg md:text-xl text-cloud">
         Để lại thông tin, đội ngũ FitCity sẽ gọi lại trong giờ làm việc để xếp lịch và đánh giá tư thế cho con — hoàn toàn miễn phí.
       </Reveal>
@@ -47,20 +47,20 @@ const endpoint = import.meta.env.PUBLIC_TRIAL_ENDPOINT || '';
       <Reveal class="card-dark p-6 md:p-9">
         <form data-trial-form data-endpoint={endpoint} novalidate class="space-y-5">
           <div>
-            <label for="f-name" class="block text-sm font-bold text-white mb-2">Tên phụ huynh <span class="text-gold">*</span></label>
+            <label for="f-name" class="block text-sm font-bold text-white mb-2">Tên phụ huynh <span class="text-lime">*</span></label>
             <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="VD: Nguyễn Văn A" class="fc-input" />
             <p class="fc-err" data-err="name" hidden>Vui lòng nhập tên phụ huynh.</p>
           </div>
 
           <div>
-            <label for="f-phone" class="block text-sm font-bold text-white mb-2">Số điện thoại <span class="text-gold">*</span></label>
+            <label for="f-phone" class="block text-sm font-bold text-white mb-2">Số điện thoại <span class="text-lime">*</span></label>
             <input id="f-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="VD: 09xx xxx xxx" class="fc-input" />
             <p class="fc-err" data-err="phone" hidden>Số điện thoại chưa hợp lệ (10–11 số).</p>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
-              <label for="f-branch" class="block text-sm font-bold text-white mb-2">Chi nhánh <span class="text-gold">*</span></label>
+              <label for="f-branch" class="block text-sm font-bold text-white mb-2">Chi nhánh <span class="text-lime">*</span></label>
               <select id="f-branch" name="branch" required class="fc-input">
                 <option value="" disabled selected>Chọn chi nhánh…</option>
                 {cities.map((city) => (
@@ -112,16 +112,16 @@ const endpoint = import.meta.env.PUBLIC_TRIAL_ENDPOINT || '';
       <!-- T5.4: ĐẶT LỊCH THAM QUAN / liên hệ nhanh -->
       <div class="space-y-4">
         <Reveal class="card-dark p-7">
-          <RoundIcon color="gold" size="sm" glyph="📞" />
+          <RoundIcon color="lime" size="sm" glyph="📞" />
           <h2 class="text-lg font-extrabold mt-4">Muốn tham quan trước?</h2>
           <p class="text-cloud text-[15px] mt-2">Gọi hotline để đặt lịch ghé thăm cơ sở, gặp HLV và xem không gian tập trước khi đăng ký.</p>
-          <a href="tel:19000000" class="inline-block mt-4 font-bold text-gold hover:opacity-80 transition">☎ 1900 0000</a>
+          <a href="tel:19000000" class="inline-block mt-4 font-bold text-lime hover:opacity-80 transition">☎ 1900 0000</a>
         </Reveal>
         <Reveal delay={90} class="card-dark p-7">
           <RoundIcon color="leaf" size="sm" glyph="📍" />
           <h2 class="text-lg font-extrabold mt-4">Tìm chi nhánh gần nhà</h2>
           <p class="text-cloud text-[15px] mt-2">11 chi nhánh phủ khắp Hà Nội &amp; TP.HCM — xem địa chỉ, giờ học và chỉ đường.</p>
-          <a href={href('/chi-nhanh')} class="inline-block mt-4 font-bold text-gold hover:opacity-80 transition">Xem 11 chi nhánh →</a>
+          <a href={href('/chi-nhanh')} class="inline-block mt-4 font-bold text-lime hover:opacity-80 transition">Xem 11 chi nhánh →</a>
         </Reveal>
         <Reveal delay={180} class="card-dark p-7">
           <RoundIcon color="brand" size="sm" glyph="🎁" />

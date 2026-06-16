@@ -2,7 +2,7 @@
 // Mỗi slug: hero (claim súc tích) + ai phù hợp + lợi ích (icon tròn) + lộ trình theo giai đoạn
 // + đo lường trước–sau + FAQ. Không bịa số liệu doanh nghiệp; nói về phương pháp vận động trẻ em.
 
-export type Accent = 'gold' | 'brand' | 'leaf' | 'sky';
+export type Accent = 'lime' | 'brand' | 'leaf' | 'sky';
 
 export interface Benefit { glyph: string; color: Accent; title: string; desc: string }
 export interface Phase { label: string; title: string; desc: string }
@@ -31,7 +31,7 @@ export const PROGRAM_LOCALE: Record<string, ProgramLocale> = {
     ],
     benefits: [
       { glyph: '📈', color: 'brand', title: 'Kích thích tăng trưởng', desc: 'Bài bật nhảy & kéo giãn tác động lên sụn tăng trưởng, hỗ trợ phát triển chiều cao đúng giai đoạn.' },
-      { glyph: '💪', color: 'gold', title: 'Tăng thể lực toàn diện', desc: 'Sức bền, sức mạnh và sự nhanh nhẹn cải thiện theo từng tuần, con khoẻ hơn rõ rệt.' },
+      { glyph: '💪', color: 'lime', title: 'Tăng thể lực toàn diện', desc: 'Sức bền, sức mạnh và sự nhanh nhẹn cải thiện theo từng tuần, con khoẻ hơn rõ rệt.' },
       { glyph: '🤸', color: 'leaf', title: 'Phối hợp & linh hoạt', desc: 'Phát triển khả năng giữ thăng bằng, phối hợp tay–chân–mắt — nền tảng cho mọi môn thể thao.' },
       { glyph: '🛡️', color: 'sky', title: 'An toàn theo độ tuổi', desc: 'Tải trọng và động tác hiệu chỉnh theo lứa tuổi, HLV theo sát từng con, không ép sức.' },
     ],
@@ -67,7 +67,7 @@ export const PROGRAM_LOCALE: Record<string, ProgramLocale> = {
     ],
     benefits: [
       { glyph: '🧘', color: 'leaf', title: 'Cơ lõi khoẻ', desc: 'Kích hoạt nhóm cơ trung tâm giữ cột sống thẳng — gốc rễ của một dáng người vững và đẹp.' },
-      { glyph: '🦴', color: 'gold', title: 'Cột sống linh hoạt', desc: 'Bài kéo giãn nhẹ nhàng tăng tầm vận động đốt sống, giảm căng cứng do ngồi học lâu.' },
+      { glyph: '🦴', color: 'lime', title: 'Cột sống linh hoạt', desc: 'Bài kéo giãn nhẹ nhàng tăng tầm vận động đốt sống, giảm căng cứng do ngồi học lâu.' },
       { glyph: '⚖️', color: 'sky', title: 'Thăng bằng & kiểm soát', desc: 'Con học cách cảm nhận và điều khiển cơ thể chính xác, phối hợp hơi thở với chuyển động.' },
       { glyph: '🌿', color: 'brand', title: 'Nhẹ nhàng, không xâm lấn', desc: 'Cường độ vừa sức, không va chạm, phù hợp cả với trẻ ít vận động hay nhạy cảm.' },
     ],
@@ -103,7 +103,7 @@ export const PROGRAM_LOCALE: Record<string, ProgramLocale> = {
     ],
     benefits: [
       { glyph: '🧍', color: 'sky', title: 'Đánh giá tư thế bài bản', desc: 'Phân tích cột sống, vai, cổ và xương chậu đầu khoá để xác định đúng vấn đề của con.' },
-      { glyph: '🎯', color: 'gold', title: 'Lộ trình cá nhân hoá', desc: 'Bài tập chọn riêng theo dạng sai lệch của con — không áp dụng rập khuôn.' },
+      { glyph: '🎯', color: 'lime', title: 'Lộ trình cá nhân hoá', desc: 'Bài tập chọn riêng theo dạng sai lệch của con — không áp dụng rập khuôn.' },
       { glyph: '🌱', color: 'leaf', title: 'Không xâm lấn', desc: 'Hoàn toàn bằng vận động trị liệu và kéo giãn, không nẹp, không can thiệp gây đau.' },
       { glyph: '📊', color: 'brand', title: 'Theo dõi theo tuần', desc: 'Ghi nhận cải thiện độ cong, cân bằng vai qua từng tuần — minh bạch với phụ huynh.' },
     ],
@@ -131,7 +131,7 @@ export const PROGRAM_LOCALE: Record<string, ProgramLocale> = {
 };
 
 const FALLBACK: ProgramLocale = {
-  accent: 'gold',
+  accent: 'lime',
   heroLead: 'Chương trình vận động thiết kế riêng cho trẻ 5–16 tuổi, an toàn và có HLV theo sát.',
   forWho: ['Con cần môi trường vận động an toàn, vui và hiệu quả'],
   benefits: [],

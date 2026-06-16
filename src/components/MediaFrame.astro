@@ -17,6 +17,7 @@ const {
   ...rest
 } = Astro.props;
 const roundCls = rounded === 'none' ? '' : rounded === 'xl2' ? 'rounded-xl2' : 'rounded-xl3';
+const isPlaceholder = !src && !video;
 ---
 <div class={`relative overflow-hidden ${roundCls} bg-night-card ${extra}`.trim()} style={`aspect-ratio:${ratio}`} {...rest}>
   {video ? (
@@ -26,8 +27,22 @@ const roundCls = rounded === 'none' ? '' : rounded === 'xl2' ? 'rounded-xl2' : '
   ) : src ? (
     <img src={src} alt={alt} loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover" />
   ) : (
-    <div class="absolute inset-0 grid place-items-center bg-[linear-gradient(135deg,#1a1a17,#141414)] text-mut text-xs font-semibold text-center px-5 tracking-wide uppercase">
-      {placeholder}
+    // Placeholder chờ asset Drive — KHUNG có viền + nhãn + tỉ lệ (KHÔNG để void đen).
+    <div
+      role="img"
+      aria-label={`Khung ảnh chờ: ${placeholder}`}
+      class="absolute inset-0 grid place-items-center bg-[linear-gradient(135deg,#1c1c18,#121210)] px-5"
+    >
+      <div class="pointer-events-none absolute inset-2.5 rounded-xl2 border border-dashed border-night-line/80"></div>
+      <div class="relative flex flex-col items-center gap-2.5 text-center">
+        <svg viewBox="0 0 24 24" fill="none" class="w-7 h-7 text-mut/70" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="8.5" cy="9.5" r="1.6" fill="currentColor"/>
+          <path d="M4 17l4.5-4.5 3.5 3 3-2.5L20 17" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="text-[11px] md:text-xs font-semibold uppercase tracking-wide text-cloud/80 max-w-[88%] leading-snug">{placeholder}</span>
+        <span class="text-[10px] font-bold tracking-widest text-lime/80 border border-night-line rounded px-1.5 py-0.5">{ratio}</span>
+      </div>
     </div>
   )}
   <slot />

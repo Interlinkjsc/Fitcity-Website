@@ -17,8 +17,8 @@ import BranchCarousel from '../components/BranchCarousel.vue';
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const featured = branches[0]; // chi nhánh nổi bật
 
-// Chương trình → bộ icon TRÒN nhiều màu nghịch (gold/brand/leaf/sky) — tinh thần trẻ em.
-const progMeta: Record<string, { color: 'gold' | 'brand' | 'leaf' | 'sky'; glyph: string }> = {
+// Chương trình → bộ icon TRÒN nhiều màu nghịch (lime/brand/leaf/sky) — tinh thần trẻ em.
+const progMeta: Record<string, { color: 'lime' | 'brand' | 'leaf' | 'sky'; glyph: string }> = {
   gymkid: { color: 'brand', glyph: '🤸' },
   pilateskid: { color: 'leaf', glyph: '🧘' },
   'chinh-tu-the': { color: 'sky', glyph: '🧍' },
@@ -35,8 +35,8 @@ const socials = [
   title="FitCity — Lớp vận động & chỉnh tư thế cho trẻ 5–16 tuổi | GymKid · PilatesKid"
   schema={[organizationSchema(), websiteSchema()]}
 >
-  <!-- PROMO BANNER — dải gold mảnh, chữ đen -->
-  <div class="bg-gold text-night text-center text-[13px] font-bold py-2 px-4">
+  <!-- PROMO BANNER — dải lime mảnh, chữ đen -->
+  <div class="bg-lime text-forest text-center text-[13px] font-bold py-2 px-4">
     🎁 Học thử miễn phí buổi đầu cho con — <a href={href('/dang-ky')} class="underline underline-offset-2 hover:opacity-70 transition">đăng ký ngay</a>
   </div>
 
@@ -54,10 +54,10 @@ const socials = [
     </Reveal>
   </SectionShell>
 
-  <!-- BAND KHỔNG LỒ "KHOẺ" (gold block) -->
+  <!-- BAND KHỔNG LỒ "KHOẺ" (lime block) -->
   <HugeBand
     word="KHOẺ"
-    tone="gold"
+    tone="lime"
     sub="Vận động khoa học, an toàn, không xâm lấn — nền tảng thể chất cho con từ 5 đến 16 tuổi."
   />
 
@@ -75,13 +75,13 @@ const socials = [
       <div class="order-1 lg:order-2">
         <Reveal as="span" class="eyebrow">Chi nhánh nổi bật</Reveal>
         <Reveal as="h2" delay={70} class="mt-3 font-extrabold tracking-tight text-[clamp(30px,4.6vw,56px)] leading-[1.04]">
-          Tập mỗi ngày,<br /><span class="text-gold">ngay gần nhà bạn</span>
+          Tập mỗi ngày,<br /><span class="text-lime">ngay gần nhà bạn</span>
         </Reveal>
         <Reveal as="p" delay={140} class="mt-5 text-lg text-cloud max-w-[520px]">
           {featured.metric}. Lịch học buổi chiều &amp; cuối tuần, tiện đưa đón sau giờ học — đồng hành cùng con bởi {featured.coach}.
         </Reveal>
         <Reveal delay={210} class="mt-6 flex items-center gap-3 text-white font-semibold">
-          <RoundIcon color="gold" size="sm" glyph="🕒" />
+          <RoundIcon color="lime" size="sm" glyph="🕒" />
           <span class="text-[15px] text-cloud">{featured.hours}</span>
         </Reveal>
         <Reveal delay={280} class="mt-8 flex flex-wrap gap-3">
@@ -92,7 +92,7 @@ const socials = [
     </div>
   </SectionShell>
 
-  <!-- BAND "CAO LỚN" (nền đen, chữ gold) -->
+  <!-- BAND "CAO LỚN" (nền đen, chữ lime) -->
   <HugeBand
     word="CAO LỚN"
     tone="night"
@@ -109,16 +109,16 @@ const socials = [
     />
     <div class="grid md:grid-cols-3 gap-6">
       {programs.map((p, i) => {
-        const m = progMeta[p.slug] ?? { color: 'gold' as const, glyph: '⭐' };
+        const m = progMeta[p.slug] ?? { color: 'lime' as const, glyph: '⭐' };
         return (
           <Reveal delay={i * 90}>
-            <a href={href(`/chuong-trinh/${p.slug}`)} class="card-dark block h-full p-7 hover:border-gold hover:-translate-y-1">
+            <a href={href(`/chuong-trinh/${p.slug}`)} class="card-dark block h-full p-7 hover:border-lime hover:-translate-y-1">
               <RoundIcon color={m.color} glyph={m.glyph} />
               <span class="block text-xs font-bold uppercase tracking-wider text-mut mt-5">{p.ages}</span>
               <h3 class="text-xl font-extrabold mt-1">{p.name}</h3>
-              <p class="text-gold font-semibold text-sm mt-1">{p.tagline}</p>
+              <p class="text-lime font-semibold text-sm mt-1">{p.tagline}</p>
               <p class="text-cloud text-[15px] mt-3">{p.summary}</p>
-              <span class="inline-block mt-5 font-bold text-gold text-[15px]">Tìm hiểu →</span>
+              <span class="inline-block mt-5 font-bold text-lime text-[15px]">Tìm hiểu →</span>
             </a>
           </Reveal>
         );
@@ -127,12 +127,12 @@ const socials = [
   </SectionShell>
 
   <!-- DẢI CTA "Cho con bắt đầu hôm nay" (teardown #4) — block VÀNG nguyên khối -->
-  <section id="dang-ky" class="scroll-mt-20 bg-gold text-night">
+  <section id="dang-ky" class="scroll-mt-20 bg-lime text-forest">
     <div class="wrap py-16 md:py-24">
       <div class="flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left" data-reveal>
         <div>
-          <h2 class="huge-md text-night">CHO CON<br />BẮT ĐẦU</h2>
-          <p class="mt-4 text-night/80 text-lg max-w-[560px] font-medium">
+          <h2 class="huge-md text-forest">CHO CON<br />BẮT ĐẦU</h2>
+          <p class="mt-4 text-forest/80 text-lg max-w-[560px] font-medium">
             Đăng ký một buổi học thử miễn phí — đội ngũ FitCity đánh giá tư thế và tư vấn lộ trình phù hợp với con.
           </p>
         </div>
@@ -142,7 +142,11 @@ const socials = [
   </section>
 
   <!-- BAND "TỰ TIN" (nền đen) + proof trước–sau -->
-  <HugeBand word="TỰ TIN" tone="night" />
+  <HugeBand
+    word="TỰ TIN"
+    tone="night"
+    sub="Dáng đứng thẳng, vai mở, bước đi vững — con tự tin hơn mỗi ngày khi cơ thể vận động đúng cách."
+  />
 
   <!-- PROOF / "Theo dõi tiến bộ" (teardown #8) -->
   <SectionShell tone="soft">
@@ -150,7 +154,7 @@ const socials = [
       <div>
         <Reveal as="span" class="eyebrow">Theo dõi tiến bộ của con</Reveal>
         <Reveal as="h2" delay={70} class="mt-3 font-extrabold tracking-tight text-[clamp(28px,4.4vw,52px)] leading-[1.05]">
-          Nhìn thấy thay đổi,<br /><span class="text-gold">không chỉ là cảm nhận</span>
+          Nhìn thấy thay đổi,<br /><span class="text-lime">không chỉ là cảm nhận</span>
         </Reveal>
         <Reveal as="p" delay={140} class="mt-5 text-lg text-cloud max-w-[520px]">
           Mỗi khoá học, FitCity đánh giá tư thế đầu &amp; cuối kỳ — báo cáo trước–sau gửi phụ huynh: độ cong cột sống, cân bằng vai, tầm vận động. Tiến bộ đo bằng số liệu, không nói suông.
@@ -167,17 +171,17 @@ const socials = [
           </div>
           <div class="mt-8">
             <MediaFrame ratio="3/4" placeholder="Tư thế — Sau" />
-            <span class="block text-center text-xs font-bold uppercase tracking-wider text-gold mt-2">Sau</span>
+            <span class="block text-center text-xs font-bold uppercase tracking-wider text-lime mt-2">Sau</span>
           </div>
         </div>
       </Reveal>
     </div>
   </SectionShell>
 
-  <!-- BAND "11 CHI NHÁNH" (gold block) -->
+  <!-- BAND "11 CHI NHÁNH" (lime block) -->
   <HugeBand
     word="11 CHI NHÁNH"
-    tone="gold"
+    tone="lime"
     sub="Phủ khắp Hà Nội &amp; TP.HCM — luôn có một FitCity gần nhà bạn."
   />
 
@@ -186,8 +190,8 @@ const socials = [
     <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
       {branches.map((b, i) => (
         <Reveal delay={(i % 3) * 70}>
-          <a href={href(`/chi-nhanh/${b.slug}`)} class="card-dark block h-full p-6 hover:border-gold hover:-translate-y-0.5">
-            <div class="text-xs font-bold uppercase tracking-wider text-gold">{b.city}</div>
+          <a href={href(`/chi-nhanh/${b.slug}`)} class="card-dark block h-full p-6 hover:border-lime hover:-translate-y-0.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-lime">{b.city}</div>
             <h3 class="text-[17px] font-bold mt-1">{b.name}</h3>
             <p class="text-sm text-mut">{b.district}</p>
             <span class="inline-block mt-3 font-bold text-cloud text-sm">Xem chi nhánh →</span>
@@ -205,7 +209,7 @@ const socials = [
   <HugeBand
     word="LỚP HỌC"
     tone="night"
-    sub={`Lịch lớp buổi chiều &amp; cuối tuần — <a href="${href('/lich-hoc')}" class="text-gold underline underline-offset-4">xem lịch học</a> chi tiết từng chi nhánh.`}
+    sub={`Lịch lớp buổi chiều &amp; cuối tuần — <a href="${href('/lich-hoc')}" class="text-lime underline underline-offset-4">xem lịch học</a> chi tiết từng chi nhánh.`}
   />
 
   <!-- SOCIAL BAND (teardown #9). Footer ở Base layout (teardown #10). -->
@@ -217,7 +221,7 @@ const socials = [
       />
       <div class="flex flex-wrap justify-center gap-3">
         {socials.map((s) => (
-          <a href={s.href} aria-label={s.label} class="inline-grid place-items-center w-12 h-12 rounded-full border-[1.5px] border-night-line text-white font-bold text-lg transition duration-200 ease-phive hover:border-gold hover:text-gold hover:-translate-y-0.5">
+          <a href={s.href} aria-label={s.label} class="inline-grid place-items-center w-12 h-12 rounded-full border-[1.5px] border-night-line text-white font-bold text-lg transition duration-200 ease-phive hover:border-lime hover:text-lime hover:-translate-y-0.5">
             {s.icon}
           </a>
         ))}

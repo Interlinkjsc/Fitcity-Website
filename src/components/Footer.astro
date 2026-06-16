@@ -7,31 +7,31 @@ import { href } from '../lib/href';
     <div class="grid md:grid-cols-[1.4fr_1fr_1fr_1fr] gap-8">
       <div>
         <a href={href('/')} class="flex items-center gap-2.5 font-display text-2xl uppercase tracking-wide text-white">
-          <span class="w-9 h-9 rounded-full grid place-items-center text-night text-base bg-gold font-sans font-extrabold">F</span>
-          Fit<span class="text-gold">City</span>
+          <span class="w-9 h-9 rounded-full grid place-items-center text-forest text-base bg-lime font-sans font-extrabold">F</span>
+          Fit<span class="text-lime">City</span>
         </a>
         <p class="mt-4 max-w-[300px] text-sm text-mut">Hệ thống lớp vận động & chỉnh tư thế cho trẻ 5–16 tuổi. Cao lớn, đúng tư thế, tự tin hơn mỗi ngày.</p>
-        <a href={href('/blog')} class="inline-block mt-4 text-sm font-bold text-gold hover:opacity-80 transition">Đọc cẩm nang phụ huynh →</a>
+        <a href={href('/blog')} class="inline-block mt-4 text-sm font-bold text-lime hover:opacity-80 transition">Đọc cẩm nang phụ huynh →</a>
       </div>
       <div>
         <h4 class="text-white text-sm uppercase tracking-wider mb-3.5">Chương trình</h4>
-        <a href={href('/chuong-trinh/gymkid')} class="block py-1 text-sm text-mut hover:text-gold transition">GymKid</a>
-        <a href={href('/chuong-trinh/pilateskid')} class="block py-1 text-sm text-mut hover:text-gold transition">PilatesKid</a>
-        <a href={href('/chuong-trinh/chinh-tu-the')} class="block py-1 text-sm text-mut hover:text-gold transition">Chỉnh tư thế</a>
-        <a href={href('/lich-hoc')} class="block py-1 text-sm text-mut hover:text-gold transition">Lịch lớp</a>
+        <a href={href('/chuong-trinh/gymkid')} class="block py-1 text-sm text-mut hover:text-lime transition">GymKid</a>
+        <a href={href('/chuong-trinh/pilateskid')} class="block py-1 text-sm text-mut hover:text-lime transition">PilatesKid</a>
+        <a href={href('/chuong-trinh/chinh-tu-the')} class="block py-1 text-sm text-mut hover:text-lime transition">Chỉnh tư thế</a>
+        <a href={href('/lich-hoc')} class="block py-1 text-sm text-mut hover:text-lime transition">Lịch lớp</a>
       </div>
       <div>
         <h4 class="text-white text-sm uppercase tracking-wider mb-3.5">Chi nhánh</h4>
         {branches.slice(0, 6).map((b) => (
-          <a href={href(`/chi-nhanh/${b.slug}`)} class="block py-1 text-sm text-mut hover:text-gold transition">{b.name}</a>
+          <a href={href(`/chi-nhanh/${b.slug}`)} class="block py-1 text-sm text-mut hover:text-lime transition">{b.name}</a>
         ))}
       </div>
       <div>
         <h4 class="text-white text-sm uppercase tracking-wider mb-3.5">Liên hệ</h4>
-        <a href="tel:1900" class="block py-1 text-sm text-mut hover:text-gold transition">☎ 1900 xxxx</a>
-        <a href="mailto:contact@fitcity.vn" class="block py-1 text-sm text-mut hover:text-gold transition">contact@fitcity.vn</a>
-        <a href="#" class="block py-1 text-sm text-mut hover:text-gold transition">Facebook</a>
-        <a href="#" class="block py-1 text-sm text-mut hover:text-gold transition">Zalo</a>
+        <a href="tel:1900" class="block py-1 text-sm text-mut hover:text-lime transition">☎ 1900 xxxx</a>
+        <a href="mailto:contact@fitcity.vn" class="block py-1 text-sm text-mut hover:text-lime transition">contact@fitcity.vn</a>
+        <a href="#" class="block py-1 text-sm text-mut hover:text-lime transition">Facebook</a>
+        <a href="#" class="block py-1 text-sm text-mut hover:text-lime transition">Zalo</a>
       </div>
     </div>
     <div class="border-t border-night-line mt-10 pt-6 flex flex-wrap justify-between gap-2.5 text-[13px] text-mut">

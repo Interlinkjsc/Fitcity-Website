@@ -48,7 +48,7 @@ const infoCards = [
     cta: { label: 'Xem bản đồ →', href: mapUrl },
   },
   {
-    icon: '🕒', color: 'gold' as const, title: 'Giờ học',
+    icon: '🕒', color: 'lime' as const, title: 'Giờ học',
     lines: ['T2–T6: 16:00 – 20:00', 'T7 – CN: 08:00 – 18:00', 'Lịch chiều & cuối tuần linh hoạt'],
   },
   {
@@ -76,7 +76,7 @@ const schema = [
   schema={schema}
 >
   <!-- PROMO BANNER -->
-  <div class="bg-gold text-night text-center text-[13px] font-bold py-2 px-4">
+  <div class="bg-lime text-forest text-center text-[13px] font-bold py-2 px-4">
     🎁 Học thử miễn phí buổi đầu tại {branch.name} — <a href={href('#dang-ky')} class="underline underline-offset-2 hover:opacity-70 transition">đăng ký ngay</a>
   </div>
 
@@ -85,7 +85,7 @@ const schema = [
     <div class="wrap pt-10 md:pt-14 pb-16 md:pb-24">
       <Reveal><Breadcrumb items={crumb} tone="dark" class="mb-8" /></Reveal>
       <Reveal as="span" class="eyebrow">{loc.tag}</Reveal>
-      <Reveal as="h1" delay={70} class="mt-3 huge-md text-gold">{branch.name}</Reveal>
+      <Reveal as="h1" delay={70} class="mt-3 huge-md text-lime">{branch.name}</Reveal>
       <Reveal as="p" delay={140} class="mt-5 max-w-[640px] text-lg md:text-xl text-cloud">{loc.intro}</Reveal>
       <Reveal delay={210} class="mt-7 flex flex-wrap items-center gap-3">
         <span class="inline-flex items-center gap-2 rounded-full bg-night-card border border-night-line px-4 py-2 text-sm font-semibold text-white">
@@ -114,7 +114,7 @@ const schema = [
               {c.lines.map((l) => <p>{l}</p>)}
             </div>
             {c.cta && (
-              <a href={c.cta.href} target={c.cta.href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="inline-block mt-4 font-bold text-gold text-[15px] hover:opacity-80 transition">{c.cta.label}</a>
+              <a href={c.cta.href} target={c.cta.href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="inline-block mt-4 font-bold text-lime text-[15px] hover:opacity-80 transition">{c.cta.label}</a>
             )}
           </div>
         </Reveal>
@@ -139,7 +139,7 @@ const schema = [
       <div>
         <Reveal as="span" class="eyebrow">Về cơ sở</Reveal>
         <Reveal as="h2" delay={70} class="mt-3 font-extrabold tracking-tight text-[clamp(26px,3.6vw,44px)] leading-[1.06]">
-          Vì sao phụ huynh chọn<br /><span class="text-gold">{branch.name}</span>
+          Vì sao phụ huynh chọn<br /><span class="text-lime">{branch.name}</span>
         </Reveal>
         {loc.about.map((p, i) => (
           <Reveal as="p" delay={140 + i * 70} class="mt-5 text-[16px] md:text-lg text-cloud max-w-[560px]">{p}</Reveal>
@@ -180,10 +180,10 @@ const schema = [
     <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-3" data-tt-grid>
       {slots.map((s) => (
         <div data-prog={s.program} class="card-dark p-5 flex items-center gap-4">
-          <RoundIcon color={progColor[s.program] ?? 'gold'} size="sm" glyph={s.day} class="!text-sm font-display" />
+          <RoundIcon color={progColor[s.program] ?? 'lime'} size="sm" glyph={s.day} class="!text-sm font-display" />
           <div>
             <div class="font-extrabold text-white">{s.time}</div>
-            <div class="text-sm text-gold font-semibold">{s.program}</div>
+            <div class="text-sm text-lime font-semibold">{s.program}</div>
             <div class="text-xs text-mut mt-0.5">{s.age} tuổi</div>
           </div>
         </div>
@@ -196,28 +196,28 @@ const schema = [
   {related && (
     <SectionShell tone="night" pad="md">
       <span class="eyebrow" data-reveal>Chi nhánh gần bạn</span>
-      <a href={href(`/chi-nhanh/${related.slug}`)} class="card-dark group mt-5 grid md:grid-cols-[1fr_auto] items-center gap-6 p-7 hover:border-gold transition" data-reveal>
+      <a href={href(`/chi-nhanh/${related.slug}`)} class="card-dark group mt-5 grid md:grid-cols-[1fr_auto] items-center gap-6 p-7 hover:border-lime transition" data-reveal>
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-gold">{related.city}</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-lime">{related.city}</div>
           <h3 class="text-2xl font-extrabold mt-1">{related.name}</h3>
           <p class="text-cloud mt-1">{related.district} · {related.metric}</p>
         </div>
-        <span class="font-bold text-gold text-[15px] group-hover:translate-x-1 transition-transform">Xem chi nhánh →</span>
+        <span class="font-bold text-lime text-[15px] group-hover:translate-x-1 transition-transform">Xem chi nhánh →</span>
       </a>
     </SectionShell>
   )}
 
   <!-- CLOSING KHỔNG LỒ (teardown #10) -->
-  <section id="dang-ky" class="scroll-mt-20 bg-gold text-night overflow-hidden">
+  <section id="dang-ky" class="scroll-mt-20 bg-lime text-forest overflow-hidden">
     <div class="wrap py-20 md:py-28 text-center flex flex-col items-center">
-      <span class="inline-block text-[13px] font-bold tracking-[0.18em] uppercase text-night/70" data-reveal>Sẵn sàng cho con</span>
-      <h2 class="huge-md text-night mt-4" data-reveal>ĐÃ SẴN SÀNG</h2>
-      <p class="mt-5 max-w-[620px] text-lg md:text-xl font-medium text-night/80" data-reveal style="--reveal-delay:120ms">
+      <span class="inline-block text-[13px] font-bold tracking-[0.18em] uppercase text-forest/70" data-reveal>Sẵn sàng cho con</span>
+      <h2 class="huge-md text-forest mt-4" data-reveal>ĐÃ SẴN SÀNG</h2>
+      <p class="mt-5 max-w-[620px] text-lg md:text-xl font-medium text-forest/80" data-reveal style="--reveal-delay:120ms">
         {branch.name} đã sẵn sàng đồng hành cùng con — đăng ký một buổi học thử miễn phí, đánh giá tư thế và nhận tư vấn lộ trình.
       </p>
       <div class="mt-8 flex flex-wrap justify-center gap-3" data-reveal style="--reveal-delay:200ms">
         <a href={`tel:${branch.phone.replace(/\s/g, '')}`} class="btn btn-dark text-base px-8 py-4">Gọi {branch.phone}</a>
-        <a href={mapUrl} target="_blank" rel="noopener" class="btn btn-dark text-base px-8 py-4 !bg-transparent !text-night border-[1.5px] border-night/30 hover:border-night">Đặt lịch tham quan</a>
+        <a href={mapUrl} target="_blank" rel="noopener" class="btn btn-dark text-base px-8 py-4 !bg-transparent !text-forest border-[1.5px] border-forest/30 hover:border-forest">Đặt lịch tham quan</a>
       </div>
     </div>
   </section>

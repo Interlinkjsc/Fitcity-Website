@@ -8,7 +8,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "qa": "node scripts/qa.mjs",
+    "build:qa": "astro build && node scripts/qa.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.2.1",

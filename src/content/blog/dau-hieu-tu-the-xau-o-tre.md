@@ -5,7 +5,7 @@ pubDate: 2026-06-16
 category: "Cẩm nang phụ huynh"
 tags: ["dấu hiệu tư thế", "checklist", "phụ huynh", "tư thế trẻ em"]
 heroEmoji: "🔎"
-heroColor: "gold"
+heroColor: "lime"
 readMins: 5
 relatedPrograms: ["chinh-tu-the"]
 relatedBranches: ["dong-da", "quan-1"]

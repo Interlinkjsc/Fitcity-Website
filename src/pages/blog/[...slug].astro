@@ -54,7 +54,7 @@ if (d.faq.length > 0) schema.push(faqSchema(d.faq));
 ---
 <Base title={`${d.title} | FitCity`} description={d.description} schema={schema}>
   <!-- PROMO BANNER -->
-  <div class="bg-gold text-night text-center text-[13px] font-bold py-2 px-4">
+  <div class="bg-lime text-forest text-center text-[13px] font-bold py-2 px-4">
     🎁 Học thử miễn phí buổi đầu cho con — <a href={href('/dang-ky')} class="underline underline-offset-2 hover:opacity-70 transition">đăng ký ngay</a>
   </div>
 
@@ -66,7 +66,7 @@ if (d.faq.length > 0) schema.push(faqSchema(d.faq));
         <RoundIcon color={d.heroColor} size="md" glyph={d.heroEmoji} />
         <span class="eyebrow">{d.category}</span>
       </Reveal>
-      <Reveal as="h1" delay={70} class="font-display uppercase font-normal text-[clamp(34px,6vw,76px)] leading-[0.95] tracking-[-0.01em] text-gold max-w-[15ch]">
+      <Reveal as="h1" delay={70} class="font-display uppercase font-normal text-[clamp(34px,6vw,76px)] leading-[0.95] tracking-[-0.01em] text-lime max-w-[15ch]">
         {d.title}
       </Reveal>
       <Reveal as="p" delay={140} class="mt-6 max-w-[680px] text-lg text-cloud">{d.description}</Reveal>
@@ -104,19 +104,19 @@ if (d.faq.length > 0) schema.push(faqSchema(d.faq));
       <div class="grid md:grid-cols-2 gap-5 mt-10">
         {relPrograms.map((p, i) => (
           <Reveal delay={i * 80}>
-            <a href={href(`/chuong-trinh/${p.slug}`)} class="card-dark group block h-full p-7 hover:border-gold hover:-translate-y-1">
+            <a href={href(`/chuong-trinh/${p.slug}`)} class="card-dark group block h-full p-7 hover:border-lime hover:-translate-y-1">
               <span class="block text-xs font-bold uppercase tracking-wider text-mut">Chương trình · {p.ages}</span>
               <h3 class="text-xl font-extrabold mt-1">{p.name}</h3>
-              <p class="text-gold font-semibold text-sm mt-1">{p.tagline}</p>
+              <p class="text-lime font-semibold text-sm mt-1">{p.tagline}</p>
               <p class="text-cloud text-[15px] mt-3">{p.summary}</p>
-              <span class="inline-block mt-5 font-bold text-gold text-[15px] group-hover:translate-x-1 transition-transform">Tìm hiểu →</span>
+              <span class="inline-block mt-5 font-bold text-lime text-[15px] group-hover:translate-x-1 transition-transform">Tìm hiểu →</span>
             </a>
           </Reveal>
         ))}
         {relBranches.map((b, i) => (
           <Reveal delay={(relPrograms.length + i) * 80}>
-            <a href={href(`/chi-nhanh/${b.slug}`)} class="card-dark group block h-full p-7 hover:border-gold hover:-translate-y-1">
-              <span class="block text-xs font-bold uppercase tracking-wider text-gold">{b.city}</span>
+            <a href={href(`/chi-nhanh/${b.slug}`)} class="card-dark group block h-full p-7 hover:border-lime hover:-translate-y-1">
+              <span class="block text-xs font-bold uppercase tracking-wider text-lime">{b.city}</span>
               <h3 class="text-xl font-extrabold mt-1">{b.name}</h3>
               <p class="text-sm text-mut mt-1">{b.district}</p>
               <span class="inline-block mt-5 font-bold text-cloud text-[15px] group-hover:translate-x-1 transition-transform">Xem chi nhánh →</span>
@@ -139,11 +139,11 @@ if (d.faq.length > 0) schema.push(faqSchema(d.faq));
       <div class="grid sm:grid-cols-3 gap-5 mt-8">
         {moreReads.map((p, i) => (
           <Reveal delay={i * 80}>
-            <a href={href(`/blog/${p.slug}`)} class="card-dark group flex flex-col h-full p-6 hover:border-gold hover:-translate-y-1">
+            <a href={href(`/blog/${p.slug}`)} class="card-dark group flex flex-col h-full p-6 hover:border-lime hover:-translate-y-1">
               <RoundIcon color={p.data.heroColor} size="sm" glyph={p.data.heroEmoji} />
-              <span class="block text-xs font-bold uppercase tracking-wider text-gold mt-4">{p.data.category}</span>
+              <span class="block text-xs font-bold uppercase tracking-wider text-lime mt-4">{p.data.category}</span>
               <h3 class="text-[17px] font-bold mt-1.5 leading-snug flex-1">{p.data.title}</h3>
-              <span class="inline-block mt-4 font-bold text-gold text-sm group-hover:translate-x-1 transition-transform">Đọc →</span>
+              <span class="inline-block mt-4 font-bold text-lime text-sm group-hover:translate-x-1 transition-transform">Đọc →</span>
             </a>
           </Reveal>
         ))}
@@ -151,17 +151,17 @@ if (d.faq.length > 0) schema.push(faqSchema(d.faq));
     </SectionShell>
   )}
 
-  <!-- CLOSING KHỔNG LỒ (block gold) -->
-  <section class="bg-gold text-night overflow-hidden">
+  <!-- CLOSING KHỔNG LỒ (block lime) -->
+  <section class="bg-lime text-forest overflow-hidden">
     <div class="wrap py-20 md:py-28 text-center flex flex-col items-center">
-      <span class="inline-block text-[13px] font-bold tracking-[0.18em] uppercase text-night/70" data-reveal>Cho con bắt đầu</span>
-      <h2 class="huge-md text-night mt-4" data-reveal>HỌC THỬ MIỄN PHÍ</h2>
-      <p class="mt-5 max-w-[620px] text-lg md:text-xl font-medium text-night/80" data-reveal style="--reveal-delay:120ms">
+      <span class="inline-block text-[13px] font-bold tracking-[0.18em] uppercase text-forest/70" data-reveal>Cho con bắt đầu</span>
+      <h2 class="huge-md text-forest mt-4" data-reveal>HỌC THỬ MIỄN PHÍ</h2>
+      <p class="mt-5 max-w-[620px] text-lg md:text-xl font-medium text-forest/80" data-reveal style="--reveal-delay:120ms">
         Đăng ký một buổi học thử — đội ngũ FitCity đánh giá tư thế và tư vấn lộ trình phù hợp với con.
       </p>
       <div class="mt-8 flex flex-wrap justify-center gap-3" data-reveal style="--reveal-delay:200ms">
         <a href={href('/dang-ky')} class="btn btn-dark text-base px-8 py-4">Đăng ký học thử →</a>
-        <a href={href('/blog')} class="btn btn-dark text-base px-8 py-4 !bg-transparent !text-night border-[1.5px] border-night/30 hover:border-night">Về trang cẩm nang</a>
+        <a href={href('/blog')} class="btn btn-dark text-base px-8 py-4 !bg-transparent !text-forest border-[1.5px] border-forest/30 hover:border-forest">Về trang cẩm nang</a>
       </div>
     </div>
   </section>

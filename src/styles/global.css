@@ -10,18 +10,18 @@
   /* NỀN ĐEN toàn trang + chữ trắng — Phive-faithful */
   body { @apply font-sans text-white bg-night antialiased; }
   h1, h2, h3 { @apply tracking-tight; }
-  ::selection { background: #fcba00; color: #0d0d0b; }
+  ::selection { background: #c3d500; color: #004125; }
 }
 
 @layer components {
   .wrap { @apply max-w-content mx-auto px-5 md:px-7; }
 
   .btn { @apply inline-flex items-center gap-2 font-bold rounded-full px-6 py-3.5 transition duration-200 ease-phive; }
-  .btn-primary { @apply bg-gold text-night shadow-glow hover:-translate-y-0.5 hover:bg-gold-soft; }
-  .btn-ghost { @apply bg-transparent text-white border-[1.5px] border-night-line hover:border-gold hover:text-gold; }
+  .btn-primary { @apply bg-lime text-forest shadow-glow hover:-translate-y-0.5 hover:bg-lime-soft; }
+  .btn-ghost { @apply bg-transparent text-white border-[1.5px] border-night-line hover:border-lime hover:text-lime; }
   .btn-dark { @apply bg-night text-white hover:-translate-y-0.5; }
 
-  .eyebrow { @apply inline-block text-[13px] font-bold tracking-[0.18em] uppercase text-gold; }
+  .eyebrow { @apply inline-block text-[13px] font-bold tracking-[0.18em] uppercase text-lime; }
 
   /* CHỮ KHỔNG LỒ — linh hồn Phive: in hoa, đậm, line-height chặt, tràn gần hết bề ngang.
      .huge  = band 1 dòng tiếng Việt (clamp tới ~22vw). .huge-md = bản nhỏ hơn cho cụm nhiều dòng. */
@@ -34,38 +34,38 @@
   /* viền chữ rỗng (outline) cho biến tấu band */
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 2px #fcba00;
+    -webkit-text-stroke: 2px #c3d500;
   }
 
   /* thẻ tối tái dùng */
   .card-dark { @apply bg-night-card border border-night-line rounded-xl2 transition duration-200 ease-phive; }
 
   /* chip lọc lịch học (trang chi nhánh) */
-  .tt-chip { @apply inline-flex items-center rounded-full px-5 py-2.5 text-sm font-bold border-[1.5px] border-night-line text-cloud transition duration-200 ease-phive hover:border-gold hover:text-gold; }
-  .tt-chip.is-active { @apply bg-gold text-night border-gold hover:text-night; }
+  .tt-chip { @apply inline-flex items-center rounded-full px-5 py-2.5 text-sm font-bold border-[1.5px] border-night-line text-cloud transition duration-200 ease-phive hover:border-lime hover:text-lime; }
+  .tt-chip.is-active { @apply bg-lime text-forest border-lime hover:text-forest; }
 
-  /* Form đăng ký (S5) — input nền tối, focus viền gold */
+  /* Form đăng ký (S5) — input nền tối, focus viền lime */
   .fc-input {
     @apply w-full rounded-xl2 bg-night border-[1.5px] border-night-line text-white placeholder:text-mut px-4 py-3 text-[15px] transition duration-200 ease-phive;
-    @apply focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25;
+    @apply focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/25;
   }
   .fc-input.fc-invalid { @apply border-brand focus:border-brand focus:ring-brand/25; }
   .fc-err { @apply text-brand text-[13px] font-semibold mt-1.5; }
 
-  /* Prose cẩm nang blog (S7) — nền tối, chữ cloud, heading trắng, link gold. Render Markdown. */
+  /* Prose cẩm nang blog (S7) — nền tối, chữ cloud, heading trắng, link lime. Render Markdown. */
   .prose-fc { @apply text-cloud text-[16px] md:text-[17px] leading-[1.75]; }
   .prose-fc > * + * { @apply mt-5; }
   .prose-fc h2 { @apply font-extrabold tracking-tight text-white text-[clamp(24px,3.4vw,34px)] mt-12 mb-1 scroll-mt-24; }
   .prose-fc h3 { @apply font-bold tracking-tight text-white text-[clamp(19px,2.4vw,24px)] mt-8 mb-1; }
   .prose-fc p { @apply text-cloud; }
-  .prose-fc a { @apply text-gold font-semibold underline underline-offset-4 decoration-gold/40 hover:decoration-gold transition; }
+  .prose-fc a { @apply text-lime font-semibold underline underline-offset-4 decoration-lime/40 hover:decoration-lime transition; }
   .prose-fc strong { @apply text-white font-bold; }
   .prose-fc ul { @apply space-y-2.5 pl-1; }
-  .prose-fc ol { @apply space-y-2.5 pl-5 list-decimal marker:text-gold marker:font-bold; }
+  .prose-fc ol { @apply space-y-2.5 pl-5 list-decimal marker:text-lime marker:font-bold; }
   .prose-fc ul > li { @apply relative pl-7; }
-  .prose-fc ul > li::before { content: ''; @apply absolute left-0 top-[0.62em] w-2.5 h-2.5 rounded-full bg-gold; }
-  .prose-fc blockquote { @apply border-l-[3px] border-gold pl-5 py-1 my-7 text-white/90 italic; }
-  .prose-fc code { @apply bg-night-card border border-night-line rounded px-1.5 py-0.5 text-[0.9em] text-gold not-italic; }
+  .prose-fc ul > li::before { content: ''; @apply absolute left-0 top-[0.62em] w-2.5 h-2.5 rounded-full bg-lime; }
+  .prose-fc blockquote { @apply border-l-[3px] border-lime pl-5 py-1 my-7 text-white/90 italic; }
+  .prose-fc code { @apply bg-night-card border border-night-line rounded px-1.5 py-0.5 text-[0.9em] text-lime not-italic; }
   .prose-fc hr { @apply border-night-line my-10; }
   .prose-fc h2 + p, .prose-fc h3 + p { @apply mt-3; }
 }
