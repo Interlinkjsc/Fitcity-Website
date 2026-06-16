@@ -1,0 +1,26 @@
+{
+  "name": "fitcity-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FitCity.vn — lớp vận động & chỉnh tư thế cho trẻ 5-16 tuổi (GymKid/PilatesKid). Astro + Tailwind, khuôn Phive.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "@astrojs/vue": "^4.5.3",
+    "astro": "^4.16.18",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@astrojs/tailwind": "^5.1.4",
+    "@rive-app/canvas": "^2.23.5",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.18",
+    "tailwindcss": "^3.4.17"
+  }
+}
