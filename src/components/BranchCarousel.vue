@@ -70,6 +70,9 @@ let timer = null;
 const offset = computed(() => -index.value * slideW.value + dragDX);
 
 function mediaStyle(i) {
+  const img = slides.value[i]?.img;
+  // Ảnh hero chi nhánh THẬT (slot) phủ lên gradient — gradient là nền fallback khi ảnh chưa có.
+  if (img) return { backgroundImage: `url("${img}"), ${GRADS[i % GRADS.length]}` };
   return { backgroundImage: GRADS[i % GRADS.length] };
 }
 

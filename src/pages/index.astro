@@ -13,9 +13,16 @@ import RoundIcon from '../components/RoundIcon.astro';
 import HugeBand from '../components/HugeBand.astro';
 import HeroCollage from '../components/HeroCollage.astro';
 import BranchCarousel from '../components/BranchCarousel.vue';
+import { slotImg } from '../lib/images';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const featured = branches[0]; // chi nhánh nổi bật
+// Ảnh slot (dashboard ghi đè được) — undefined → MediaFrame hiện placeholder.
+const featuredImg = slotImg('images/home/featured.webp');
+const poseBeforeImg = slotImg('images/home/pose-before.webp');
+const poseAfterImg = slotImg('images/home/pose-after.webp');
+// Carousel: gắn ảnh hero chi nhánh (fallback gradient trong component).
+const carouselBranches = branches.map((b) => ({ ...b, img: slotImg(`images/branches/${b.slug}-hero.webp`) }));
 
 // Chương trình → bộ icon TRÒN nhiều màu nghịch (lime/brand/leaf/sky) — tinh thần trẻ em.
 const progMeta: Record<string, { color: 'lime' | 'brand' | 'leaf' | 'sky'; glyph: string }> = {
@@ -50,7 +57,7 @@ const socials = [
       Đã khai trương khắp Hà Nội &amp; TP.HCM
     </Reveal>
     <Reveal>
-      <BranchCarousel client:visible branches={branches} base={base} />
+      <BranchCarousel client:visible branches={carouselBranches} base={base} />
     </Reveal>
   </SectionShell>
 
@@ -65,7 +72,7 @@ const socials = [
   <SectionShell tone="night">
     <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
       <Reveal class="order-2 lg:order-1">
-        <MediaFrame ratio="4/5" data-parallax="0.06" placeholder={`Ảnh ${featured.name} — chờ Drive`}>
+        <MediaFrame ratio="4/5" src={featuredImg} alt={`Không gian phòng tập ${featured.name}`} data-parallax="0.06" placeholder={`Ảnh ${featured.name} — chờ Drive`}>
           <span class="absolute left-5 bottom-5 z-10 inline-flex items-center gap-2 rounded-full bg-night/85 backdrop-blur px-4 py-2 text-sm font-bold text-white border border-night-line">
             <span class="w-2 h-2 rounded-full bg-leaf animate-pulse"></span>
             {featured.name} — Đã khai trương
@@ -166,11 +173,11 @@ const socials = [
       <Reveal delay={120}>
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <MediaFrame ratio="3/4" placeholder="Tư thế — Trước" />
+            <MediaFrame ratio="3/4" src={poseBeforeImg} alt="Tư thế của trẻ trước khi tập tại FitCity" placeholder="Tư thế — Trước" />
             <span class="block text-center text-xs font-bold uppercase tracking-wider text-mut mt-2">Trước</span>
           </div>
           <div class="mt-8">
-            <MediaFrame ratio="3/4" placeholder="Tư thế — Sau" />
+            <MediaFrame ratio="3/4" src={poseAfterImg} alt="Tư thế của trẻ sau quá trình tập tại FitCity" placeholder="Tư thế — Sau" />
             <span class="block text-center text-xs font-bold uppercase tracking-wider text-lime mt-2">Sau</span>
           </div>
         </div>

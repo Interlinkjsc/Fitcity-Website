@@ -13,6 +13,7 @@ import MediaFrame from '../../components/MediaFrame.astro';
 import RoundIcon from '../../components/RoundIcon.astro';
 import Reveal from '../../components/Reveal.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import { slotImg } from '../../lib/images';
 
 export function getStaticPaths() {
   return programs.map((p) => ({ params: { program: p.slug }, props: { program: p } }));
@@ -20,6 +21,11 @@ export function getStaticPaths() {
 
 const { program } = Astro.props;
 const loc = programLocale(program.slug);
+
+// Ảnh slot chương trình (dashboard ghi đè được) — undefined → MediaFrame hiện placeholder.
+const classImg = slotImg(`images/programs/${program.slug}.webp`);
+const beforeImg = slotImg(`images/programs/${program.slug}-before.webp`);
+const afterImg = slotImg(`images/programs/${program.slug}-after.webp`);
 
 // Các chương trình KHÁC (điều hướng chéo).
 const others = programs.filter((p) => p.slug !== program.slug);
@@ -79,7 +85,7 @@ const schema = [
         </ul>
       </div>
       <Reveal delay={120}>
-        <MediaFrame ratio="4/5" data-parallax="0.05" placeholder={`Lớp ${program.name} — chờ ảnh Drive`} />
+        <MediaFrame ratio="4/5" src={classImg} alt={`Lớp ${program.name} tại FitCity`} data-parallax="0.05" placeholder={`Lớp ${program.name} — chờ ảnh Drive`} />
       </Reveal>
     </div>
   </SectionShell>
@@ -159,11 +165,11 @@ const schema = [
       <Reveal delay={120}>
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <MediaFrame ratio="3/4" placeholder={loc.measure.before} />
+            <MediaFrame ratio="3/4" src={beforeImg} alt={`${program.name} — ${loc.measure.before}`} placeholder={loc.measure.before} />
             <span class="block text-center text-xs font-bold uppercase tracking-wider text-mut mt-2">{loc.measure.before}</span>
           </div>
           <div class="mt-8">
-            <MediaFrame ratio="3/4" placeholder={loc.measure.after} />
+            <MediaFrame ratio="3/4" src={afterImg} alt={`${program.name} — ${loc.measure.after}`} placeholder={loc.measure.after} />
             <span class="block text-center text-xs font-bold uppercase tracking-wider text-lime mt-2">{loc.measure.after}</span>
           </div>
         </div>
