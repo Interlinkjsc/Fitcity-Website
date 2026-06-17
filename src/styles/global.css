@@ -17,25 +17,38 @@
 @layer components {
   .wrap { @apply max-w-content mx-auto px-5 md:px-7; }
 
-  .btn { @apply inline-flex items-center gap-2 font-bold rounded-full px-6 py-3.5 transition duration-200 ease-phive; }
+  /* line-height 1.3 + py đủ chỗ cho dấu tiếng Việt (ă/ử/ọ…) — tránh cắt mép trên nút (BUG-2). */
+  .btn { @apply inline-flex items-center gap-2 font-bold leading-[1.3] rounded-full px-6 py-4 transition duration-200 ease-phive; }
   .btn-primary { @apply bg-lime text-forest shadow-glow hover:-translate-y-0.5 hover:bg-lime-soft; }
   .btn-ghost { @apply bg-transparent text-white border-[1.5px] border-night-line hover:border-lime hover:text-lime; }
   .btn-dark { @apply bg-night text-white hover:-translate-y-0.5; }
 
   .eyebrow { @apply inline-block text-[13px] font-bold tracking-[0.18em] uppercase text-lime; }
 
-  /* CHỮ KHỔNG LỒ — linh hồn Phive: in hoa, đậm, line-height chặt, tràn gần hết bề ngang.
-     .huge  = band 1 dòng tiếng Việt (clamp tới ~22vw). .huge-md = bản nhỏ hơn cho cụm nhiều dòng. */
+  /* CHỮ KHỔNG LỒ — linh hồn Phive: in hoa, đậm, tràn gần hết bề ngang.
+     ⚠️ line-height tiếng Việt: Anton + dấu chồng tầng (mark TRÊN + dấu nặng DƯỚI) cần ≥1.0 cho ĐA DÒNG,
+     nếu k thì dấu dòng dưới đè đáy dòng trên (BUG-1). padding-block chừa chỗ mark khỏi bị overflow-hidden cắt.
+     .huge  = band khổng lồ (clamp tới ~18vw). .huge-md = bản nhỏ hơn cho cụm nhiều dòng. */
   .huge {
-    @apply font-display uppercase font-normal text-[clamp(64px,18vw,260px)] leading-[0.86] tracking-[-0.01em] [text-wrap:balance];
+    @apply font-display uppercase font-normal text-[clamp(64px,18vw,260px)] leading-[1.0] tracking-[-0.01em] [text-wrap:balance];
+    padding-block: 0.06em;
   }
   .huge-md {
-    @apply font-display uppercase font-normal text-[clamp(44px,9vw,140px)] leading-[0.9] tracking-[-0.01em] [text-wrap:balance];
+    @apply font-display uppercase font-normal text-[clamp(44px,9vw,140px)] leading-[1.02] tracking-[-0.01em] [text-wrap:balance];
+    padding-block: 0.06em;
   }
   /* viền chữ rỗng (outline) cho biến tấu band */
   .text-outline {
     color: transparent;
     -webkit-text-stroke: 2px #c3d500;
+  }
+
+  /* wavy-line trang trí cam (#ec6d34) — dùng trên BLOCK FOREST (đúng ảnh 2 Bill gửi). */
+  .wavy {
+    height: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='14' viewBox='0 0 80 14'%3E%3Cpath d='M0 7 Q10 0 20 7 T40 7 T60 7 T80 7' fill='none' stroke='%23ec6d34' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: center;
   }
 
   /* thẻ tối tái dùng */

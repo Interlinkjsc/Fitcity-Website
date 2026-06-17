@@ -1,22 +1,24 @@
 ---
 // HugeBand — band typography KHỔNG LỒ full-bleed kiểu Phive (1 chữ chiếm gần hết màn).
-// tone 'lime' = block LIME chữ forest; 'night' = nền đen chữ lime. sub = dòng mô tả nhỏ phía dưới.
+// tone 'lime' = block LIME chữ forest; 'night' = nền đen chữ lime; 'forest' = nền xanh rêu chữ CAM + wavy-line (ảnh 2).
+// sub = dòng mô tả nhỏ phía dưới.
 interface Props {
   word: string;
-  tone?: 'lime' | 'night';
+  tone?: 'lime' | 'night' | 'forest';
   sub?: string;
   align?: 'left' | 'center';
   class?: string;
 }
 const { word, tone = 'night', sub, align = 'center', class: extra = '' } = Astro.props;
-const toneCls = tone === 'lime' ? 'bg-lime text-forest' : 'bg-night';
-const wordCls = tone === 'lime' ? 'text-forest' : 'text-lime';
-const subCls = tone === 'lime' ? 'text-forest/75' : 'text-mut';
+const toneCls = { lime: 'bg-lime', night: 'bg-night', forest: 'bg-forest' }[tone];
+const wordCls = { lime: 'text-forest', night: 'text-lime', forest: 'text-brand' }[tone];
+const subCls = { lime: 'text-forest/75', night: 'text-mut', forest: 'text-white/80' }[tone];
 const alignCls = align === 'center' ? 'text-center items-center' : 'text-left items-start';
 ---
 <section class={`overflow-hidden ${toneCls} py-20 md:py-32 ${extra}`.trim()}>
   <div class={`wrap flex flex-col ${alignCls}`}>
     <h2 class={`huge ${wordCls}`} data-reveal>{word}</h2>
-    {sub && <p class={`mt-6 max-w-2xl text-lg md:text-xl font-medium ${subCls}`} data-reveal style="--reveal-delay:120ms" set:html={sub} />}
+    {tone === 'forest' && <div class="wavy w-40 max-w-full mt-5" data-reveal style="--reveal-delay:90ms" aria-hidden="true"></div>}
+    {sub && <p class={`mt-8 max-w-2xl text-lg md:text-xl font-medium ${subCls}`} data-reveal style="--reveal-delay:120ms" set:html={sub} />}
   </div>
 </section>

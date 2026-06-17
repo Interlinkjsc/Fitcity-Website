@@ -42,7 +42,7 @@ const schema = [organizationSchema(), breadcrumbSchema(crumb)];
   </section>
 
   {byCity.map((group, gi) => (
-    <SectionShell tone={gi % 2 === 0 ? 'soft' : 'night'} pad="md">
+    <SectionShell tone={gi % 2 === 0 ? 'soft' : 'forest'} pad="md">
       <div class="flex items-end justify-between gap-4 mb-8">
         <h2 class="font-extrabold tracking-tight text-[clamp(24px,3.4vw,40px)]" data-reveal>
           {group.city} <span class="text-mut text-base font-bold align-middle">· {group.list.length} chi nhánh</span>
