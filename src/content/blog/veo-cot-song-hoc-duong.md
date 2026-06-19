@@ -4,7 +4,7 @@ description: "Vẹo cột sống (scoliosis) ở trẻ thường khởi phát tu
 pubDate: 2026-06-12
 category: "Chỉnh tư thế"
 tags: ["vẹo cột sống", "scoliosis", "cột sống", "tầm soát"]
-heroEmoji: "🩻"
+heroIcon: xray
 heroColor: "sky"
 readMins: 6
 relatedPrograms: ["chinh-tu-the"]

@@ -9,6 +9,7 @@ import { organizationSchema, breadcrumbSchema } from '../schema/jsonld';
 import { href } from '../lib/href';
 import SectionShell from '../components/SectionShell.astro';
 import RoundIcon from '../components/RoundIcon.astro';
+import Icon from '../components/Icon.astro';
 import Reveal from '../components/Reveal.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 
@@ -102,7 +103,7 @@ const endpoint = import.meta.env.PUBLIC_TRIAL_ENDPOINT || '';
 
           <!-- Trạng thái thành công -->
           <div data-trial-ok hidden class="rounded-xl2 border border-leaf/40 bg-leaf/10 p-6 text-center">
-            <div class="text-3xl">✅</div>
+            <div class="inline-grid place-items-center w-12 h-12 rounded-full bg-leaf text-white"><Icon name="check" class="w-6 h-6" /></div>
             <h3 class="text-lg font-extrabold text-white mt-2">Đã nhận đăng ký!</h3>
             <p class="text-cloud text-[15px] mt-1">Cảm ơn bạn — FitCity sẽ liên hệ sớm để xếp lịch học thử cho con.</p>
           </div>
@@ -112,19 +113,19 @@ const endpoint = import.meta.env.PUBLIC_TRIAL_ENDPOINT || '';
       <!-- T5.4: ĐẶT LỊCH THAM QUAN / liên hệ nhanh -->
       <div class="space-y-4">
         <Reveal class="card-dark p-7">
-          <RoundIcon color="lime" size="sm" glyph="📞" />
+          <RoundIcon color="lime" size="sm"><Icon name="phone" /></RoundIcon>
           <h2 class="text-lg font-extrabold mt-4">Muốn tham quan trước?</h2>
           <p class="text-cloud text-[15px] mt-2">Gọi hotline để đặt lịch ghé thăm cơ sở, gặp HLV và xem không gian tập trước khi đăng ký.</p>
-          <a href="tel:0904554333" class="inline-block mt-4 font-bold text-lime hover:opacity-80 transition">☎ 090.4554.333</a>
+          <a href="tel:0904554333" class="inline-block mt-4 font-bold text-lime hover:opacity-80 transition">090.4554.333</a>
         </Reveal>
         <Reveal delay={90} class="card-dark p-7">
-          <RoundIcon color="leaf" size="sm" glyph="📍" />
+          <RoundIcon color="leaf" size="sm"><Icon name="pin" /></RoundIcon>
           <h2 class="text-lg font-extrabold mt-4">Tìm cơ sở gần nhà</h2>
           <p class="text-cloud text-[15px] mt-2">11 cơ sở phủ khắp Hà Nội &amp; TP.HCM — xem địa chỉ, giờ học và chỉ đường.</p>
           <a href={href('/chi-nhanh')} class="inline-block mt-4 font-bold text-lime hover:opacity-80 transition">Xem 11 cơ sở →</a>
         </Reveal>
         <Reveal delay={180} class="card-dark p-7">
-          <RoundIcon color="brand" size="sm" glyph="🎁" />
+          <RoundIcon color="brand" size="sm"><Icon name="gift" /></RoundIcon>
           <h2 class="text-lg font-extrabold mt-4">Buổi đầu miễn phí</h2>
           <p class="text-cloud text-[15px] mt-2">Buổi học thử gồm đánh giá tư thế đầu khoá và tư vấn lộ trình — không mất phí, không ràng buộc.</p>
         </Reveal>

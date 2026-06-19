@@ -13,6 +13,7 @@ import RoundIcon from '../components/RoundIcon.astro';
 import HugeBand from '../components/HugeBand.astro';
 import HeroCollage from '../components/HeroCollage.astro';
 import BranchCarousel from '../components/BranchCarousel.vue';
+import Icon from '../components/Icon.astro';
 import { slotImg } from '../lib/images';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
@@ -58,7 +59,7 @@ const BRAND_SVG: Record<string, string> = {
 >
   <!-- PROMO BANNER — dải lime mảnh, chữ đen -->
   <div class="bg-lime text-forest text-center text-[13px] font-bold py-2 px-4">
-    🎁 Học thử miễn phí buổi đầu cho con — <a href={href('/dang-ky')} class="underline underline-offset-2 hover:opacity-70 transition">đăng ký ngay</a>
+    <Icon name="gift" class="inline-block align-[-3px] mr-1" /> Học thử miễn phí buổi đầu cho con — <a href={href('/dang-ky')} class="underline underline-offset-2 hover:opacity-70 transition">đăng ký ngay</a>
   </div>
 
   <!-- HERO COLLAGE (nền đen, wordmark FITCITY khổng lồ + ảnh rải rác) -->
@@ -102,7 +103,7 @@ const BRAND_SVG: Record<string, string> = {
           {featured.metric}. Lịch học buổi chiều &amp; cuối tuần, tiện đưa đón sau giờ học — đồng hành cùng con bởi {featured.coach}.
         </Reveal>
         <Reveal delay={210} class="mt-6 flex items-center gap-3 text-white font-semibold">
-          <RoundIcon color="lime" size="sm" glyph="🕒" />
+          <RoundIcon color="lime" size="sm"><Icon name="clock" /></RoundIcon>
           <span class="text-[15px] text-cloud">{featured.hours}</span>
         </Reveal>
         <Reveal delay={280} class="mt-8 flex flex-wrap gap-3">
@@ -137,7 +138,7 @@ const BRAND_SVG: Record<string, string> = {
               rounded="none"
               src={progImg[p.slug]}
               alt={`Lớp ${p.name} tại FitCity`}
-              placeholder={`Ảnh lớp ${p.name} — chờ ảnh thật`}
+              placeholder={p.slug === 'boxingkid' ? 'Ảnh đang cập nhật' : `Ảnh lớp ${p.name} — chờ ảnh thật`}
               class="!bg-night-card"
             />
             <div class="p-7">

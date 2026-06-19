@@ -14,8 +14,8 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     // pillar = trang trụ (pillar page) gom cluster; others = bài vệ tinh.
     pillar: z.boolean().default(false),
-    // emoji thay hero khi chưa có ảnh thật (giữ tông icon tròn).
-    heroEmoji: z.string().default('📝'),
+    // icon (IconName) thay hero khi chưa có ảnh thật (giữ tông icon tròn).
+    heroIcon: z.string().default('target'),
     heroColor: z.enum(['lime', 'brand', 'leaf', 'sky']).default('lime'),
     readMins: z.number().default(5),
     // FAQ in-page → FAQPage schema (rich result).

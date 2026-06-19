@@ -4,7 +4,7 @@ description: "GymKid thiên về thể lực, sức mạnh và vận động nă
 pubDate: 2026-06-16
 category: "Cẩm nang phụ huynh"
 tags: ["gymkid", "pilateskid", "so sánh", "chọn lớp"]
-heroEmoji: "⚖️"
+heroIcon: balance
 heroColor: "brand"
 readMins: 6
 relatedPrograms: ["gymkid", "pilateskid", "chinh-tu-the"]

@@ -4,7 +4,7 @@ description: "Lầm tưởng 'tập tạ sớm làm trẻ lùn' khiến nhiều 
 pubDate: 2026-06-14
 category: "Vận động & chiều cao"
 tags: ["tập gym trẻ em", "chiều cao", "đĩa tăng trưởng", "lầm tưởng"]
-heroEmoji: "💪"
+heroIcon: strength
 heroColor: "brand"
 readMins: 6
 relatedPrograms: ["gymkid", "chinh-tu-the"]

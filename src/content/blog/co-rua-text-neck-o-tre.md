@@ -4,7 +4,7 @@ description: "Mỗi 2cm đầu đưa ra trước, cột sống cổ gánh thêm 
 pubDate: 2026-06-13
 category: "Chỉnh tư thế"
 tags: ["cổ rùa", "text neck", "cột sống cổ", "màn hình"]
-heroEmoji: "🐢"
+heroIcon: turtle
 heroColor: "leaf"
 readMins: 5
 relatedPrograms: ["chinh-tu-the", "pilateskid"]

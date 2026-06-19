@@ -4,7 +4,7 @@ description: "Gù lưng tư thế ở trẻ đến từ ngồi học sai và cơ
 pubDate: 2026-06-11
 category: "Chỉnh tư thế"
 tags: ["gù lưng", "kyphosis", "cơ lưng", "tư thế ngồi học"]
-heroEmoji: "🙇"
+heroIcon: bow
 heroColor: "brand"
 readMins: 6
 relatedPrograms: ["chinh-tu-the", "pilateskid"]

@@ -4,7 +4,7 @@ description: "Pilates không 'kéo dài xương', nhưng cải thiện tư thế
 pubDate: 2026-06-15
 category: "Vận động & chiều cao"
 tags: ["pilates trẻ em", "chiều cao", "cột sống", "core"]
-heroEmoji: "🧘"
+heroIcon: lotus
 heroColor: "leaf"
 readMins: 5
 relatedPrograms: ["pilateskid", "chinh-tu-the"]

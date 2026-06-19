@@ -5,7 +5,7 @@ pubDate: 2026-06-10
 category: "Chỉnh tư thế"
 tags: ["chỉnh tư thế", "cột sống", "tư thế trẻ em", "vận động"]
 pillar: true
-heroEmoji: "🧍"
+heroIcon: posture
 heroColor: "sky"
 readMins: 9
 relatedPrograms: ["chinh-tu-the", "gymkid", "pilateskid"]

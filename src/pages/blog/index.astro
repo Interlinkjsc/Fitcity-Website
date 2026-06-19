@@ -8,6 +8,7 @@ import { href } from '../../lib/href';
 import Button from '../../components/Button.astro';
 import SectionShell from '../../components/SectionShell.astro';
 import RoundIcon from '../../components/RoundIcon.astro';
+import Icon from '../../components/Icon.astro';
 import Reveal from '../../components/Reveal.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 
@@ -45,7 +46,7 @@ const blogSchema = {
 >
   <!-- PROMO BANNER -->
   <div class="bg-lime text-forest text-center text-[13px] font-bold py-2 px-4">
-    🎁 Học thử miễn phí buổi đầu cho con — <a href={href('/dang-ky')} class="underline underline-offset-2 hover:opacity-70 transition">đăng ký ngay</a>
+    <Icon name="gift" class="inline-block align-[-3px] mr-1" /> Học thử miễn phí buổi đầu cho con — <a href={href('/dang-ky')} class="underline underline-offset-2 hover:opacity-70 transition">đăng ký ngay</a>
   </div>
 
   <!-- HERO — title KHỔNG LỒ -->
@@ -66,7 +67,7 @@ const blogSchema = {
       <Reveal>
         <a href={href(`/blog/${pillar.slug}`)} class="card-dark group block p-7 md:p-10 hover:border-lime hover:-translate-y-1">
           <div class="flex flex-col md:flex-row gap-7 md:gap-10 md:items-center">
-            <RoundIcon color={pillar.data.heroColor} size="lg" glyph={pillar.data.heroEmoji} />
+            <RoundIcon color={pillar.data.heroColor} size="lg"><Icon name={pillar.data.heroIcon as any} /></RoundIcon>
             <div>
               <span class="inline-block text-xs font-bold uppercase tracking-wider text-lime">Bài trụ · {pillar.data.category}</span>
               <h2 class="mt-2 font-extrabold tracking-tight text-[clamp(24px,3.4vw,38px)] leading-[1.08]">{pillar.data.title}</h2>
@@ -91,7 +92,7 @@ const blogSchema = {
       {rest.map((p, i) => (
         <Reveal delay={(i % 3) * 80}>
           <a href={href(`/blog/${p.slug}`)} class="card-dark group flex flex-col h-full p-7 hover:border-lime hover:-translate-y-1">
-            <RoundIcon color={p.data.heroColor} size="sm" glyph={p.data.heroEmoji} />
+            <RoundIcon color={p.data.heroColor} size="sm"><Icon name={p.data.heroIcon as any} /></RoundIcon>
             <span class="block text-xs font-bold uppercase tracking-wider text-lime mt-5">{p.data.category}</span>
             <h3 class="text-lg font-extrabold mt-1.5 leading-snug">{p.data.title}</h3>
             <p class="text-cloud text-[15px] mt-3 flex-1">{p.data.description}</p>

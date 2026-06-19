@@ -4,7 +4,7 @@ description: "Tư thế xấu phát triển âm thầm. 5 dấu hiệu dễ quan
 pubDate: 2026-06-16
 category: "Cẩm nang phụ huynh"
 tags: ["dấu hiệu tư thế", "checklist", "phụ huynh", "tư thế trẻ em"]
-heroEmoji: "🔎"
+heroIcon: search
 heroColor: "lime"
 readMins: 5
 relatedPrograms: ["chinh-tu-the"]

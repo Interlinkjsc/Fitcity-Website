@@ -10,6 +10,7 @@ import Button from '../../components/Button.astro';
 import SectionShell from '../../components/SectionShell.astro';
 import MediaFrame from '../../components/MediaFrame.astro';
 import RoundIcon from '../../components/RoundIcon.astro';
+import Icon from '../../components/Icon.astro';
 import Reveal from '../../components/Reveal.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { slotImg } from '../../lib/images';
@@ -48,16 +49,16 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 // 3 info card (teardown #4)
 const infoCards = [
   {
-    icon: '📍', color: 'brand' as const, title: 'Địa chỉ',
+    icon: 'pin' as const, color: 'brand' as const, title: 'Địa chỉ',
     lines: [branch.address, `${branch.district}, ${branch.city}`, loc.landmark],
     cta: { label: 'Xem bản đồ →', href: mapUrl },
   },
   {
-    icon: '🕒', color: 'lime' as const, title: 'Giờ học',
+    icon: 'clock' as const, color: 'lime' as const, title: 'Giờ học',
     lines: ['T2–T6: 16:00 – 20:00', 'T7 – CN: 08:00 – 18:00', 'Lịch chiều & cuối tuần linh hoạt'],
   },
   {
-    icon: '📞', color: 'leaf' as const, title: 'Liên hệ',
+    icon: 'phone' as const, color: 'leaf' as const, title: 'Liên hệ',
     lines: [branch.phone, 'Tư vấn lộ trình & đặt lịch học thử'],
     cta: { label: 'Gọi ngay →', href: `tel:${branch.phone.replace(/\s/g, '')}` },
   },
@@ -82,7 +83,7 @@ const schema = [
 >
   <!-- PROMO BANNER -->
   <div class="bg-lime text-forest text-center text-[13px] font-bold py-2 px-4">
-    🎁 Học thử miễn phí buổi đầu tại {branch.name} — <a href={href('#dang-ky')} class="underline underline-offset-2 hover:opacity-70 transition">đăng ký ngay</a>
+    <Icon name="gift" class="inline-block align-[-3px] mr-1" /> Học thử miễn phí buổi đầu tại {branch.name} — <a href={href('#dang-ky')} class="underline underline-offset-2 hover:opacity-70 transition">đăng ký ngay</a>
   </div>
 
   <!-- HERO CLUB (teardown #3): tên + tag + intro + metric -->
@@ -97,7 +98,7 @@ const schema = [
           <span class="w-2 h-2 rounded-full bg-leaf animate-pulse"></span>{branch.metric}
         </span>
         <span class="inline-flex items-center gap-2 rounded-full bg-night-card border border-night-line px-4 py-2 text-sm font-semibold text-cloud">
-          🧑‍🏫 {loc.coachName}
+          <Icon name="target" class="w-3.5 h-3.5 opacity-60" />{loc.coachName}
         </span>
       </Reveal>
       <Reveal delay={280} class="mt-8 flex flex-wrap gap-3">
@@ -113,7 +114,7 @@ const schema = [
       {infoCards.map((c, i) => (
         <Reveal delay={i * 90}>
           <div class="card-dark h-full p-7 flex flex-col">
-            <RoundIcon color={c.color} size="sm" glyph={c.icon} />
+            <RoundIcon color={c.color} size="sm"><Icon name={c.icon} /></RoundIcon>
             <h2 class="text-lg font-extrabold mt-5">{c.title}</h2>
             <div class="mt-2 space-y-1 text-[15px] text-cloud flex-1">
               {c.lines.map((l) => <p>{l}</p>)}
