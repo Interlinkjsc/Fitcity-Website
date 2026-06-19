@@ -16,6 +16,7 @@ import Reveal from '../../components/Reveal.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { slotImg } from '../../lib/images';
 
+export const prerender = true;
 export function getStaticPaths() {
   return programs.map((p) => ({ params: { program: p.slug }, props: { program: p } }));
 }

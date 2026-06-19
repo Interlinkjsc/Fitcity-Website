@@ -14,6 +14,7 @@ import Icon from '../../components/Icon.astro';
 import Reveal from '../../components/Reveal.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 
+export const prerender = true;
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));

@@ -15,6 +15,7 @@ import Reveal from '../../components/Reveal.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { slotImg } from '../../lib/images';
 
+export const prerender = true;
 export function getStaticPaths() {
   return branches.map((b) => ({ params: { slug: b.slug }, props: { branch: b } }));
 }

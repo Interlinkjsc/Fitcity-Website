@@ -13,6 +13,7 @@
     "build:qa": "astro build && node scripts/qa.mjs"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^11.2.0",
     "@astrojs/sitemap": "3.2.1",
     "@astrojs/vue": "^4.5.3",
     "astro": "^4.16.18",
