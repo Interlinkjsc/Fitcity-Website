@@ -1,0 +1,28 @@
+{
+  // FitCity — Cloudflare Pages SSR worker config
+  // database_id: điền sau khi chạy `wrangler d1 create fitcity` (T3.6 provision)
+  "name": "fitcity-web",
+  "compatibility_date": "2024-09-23",
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": "./dist",
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "fitcity",
+      // Placeholder — thay bằng id thật sau khi provision (T3.6)
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "fitcity-media"
+    }
+  ],
+
+  "vars": {
+    "SITE_ENV": "production"
+  }
+}

@@ -10,3 +10,6 @@ dist/
 .DS_Store
 *.log
 npm-debug.log*
+# wrangler local state & secrets
+.dev.vars
+.wrangler/
