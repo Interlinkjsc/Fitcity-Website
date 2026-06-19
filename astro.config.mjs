@@ -40,7 +40,7 @@ export default defineConfig({
     // S6/T6.2 — sitemap auto. Loại trang noindex (rive-demo kỹ thuật); 404 Astro tự loại.
     // URL trong sitemap luôn theo `site` (fitcity.vn) — không dính PREVIEW_BASE.
     sitemap({
-      filter: (page) => !/\/rive-demo\/?$/.test(page),
+      filter: (page) => !/\/(rive-demo|gallery-demo)\/?$/.test(page),
     }),
   ],
   markdown: { rehypePlugins: [rehypeBasePrefix] },

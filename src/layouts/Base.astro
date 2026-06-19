@@ -10,6 +10,8 @@ interface Props {
   schema?: object | object[];
   ogImage?: string;
   noindex?: boolean;
+  logoKey?: string;       // settings.logo_key → Nav (R2 logo qua /media/), thiếu → fallback slot tĩnh
+  logoDarkKey?: string;   // settings.logo_dark_key → Footer
 }
 const {
   title,
@@ -17,6 +19,8 @@ const {
   schema,
   ogImage = '/og-cover.svg',
   noindex = false,
+  logoKey,
+  logoDarkKey,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // OG image tuyệt đối (social yêu cầu URL đầy đủ); ảnh thật thay sau khi có asset Drive.
@@ -56,11 +60,11 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   ))}
 </head>
 <body>
-  <Nav />
+  <Nav logoKey={logoKey} />
   <main>
     <slot />
   </main>
-  <Footer />
+  <Footer logoDarkKey={logoDarkKey} />
 
   <script>
     // Smooth scroll (Lenis) + scroll-reveal — khuôn motion kiểu Phive.

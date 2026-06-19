@@ -109,3 +109,55 @@ npm run dev  # :4321
 - `slotImg()` trong SSR pages hiện trả `undefined` (placeholder) — T3.3 thay bằng `image_key` R2 lookup
 - Media upload + gallery grid cho từng chi nhánh
 - Logo CMS qua R2
+
+## T3.3 DONE (2026-06-20) — R2 media layer + gallery
+
+### Cơ chế R2 (ảnh sống trong R2, không repo)
+- Binding `MEDIA` (R2 bucket `fitcity-media`) đã khai ở `wrangler.jsonc` (T3.1). Bảng `media` (D1) = index gallery, `key` = R2 object key.
+- Ảnh thật phục vụ qua route SSR `/media/<key>` — KHÔNG nằm trong dist/repo.
+
+**T3.3a — Media data layer (`src/lib/db.ts`)**
+- Type `Media` (khớp cột bảng media: key/filename/alt/width/height/bytes/grp/uploaded_at).
+- Hàm: `listMedia(db, group?)`, `getMedia(db, key)`, `addMedia(db, {key,...})` (UPSERT idempotent ON CONFLICT(key)), `deleteMedia(db, key)` (chỉ xoá index row; object R2 do admin T3.5 lo).
+
+**T3.3b — Route serve ảnh `src/pages/media/[...key].ts`**
+- `prerender = false`. Đọc `locals.runtime.env.MEDIA.get(key)` → trả ArrayBuffer + Content-Type (metadata R2 hoặc đoán theo đuôi) + `cache-control: public, max-age=31536000, immutable` + etag. 404 nếu không có; 500 nếu thiếu binding.
+- ⚠️ Dùng `obj.arrayBuffer()` thay vì stream `obj.body`: stream R2 KHÔNG serialize qua `platformProxy` (astro dev) → DevalueError "Cannot stringify non-POJOs". Buffer chạy đúng cả dev local lẫn CF Worker; ảnh nhỏ nên OK.
+- Helper `src/lib/media.ts`: `mediaUrl(key)` → `/media/<key>`; `contentTypeFor(ext)`; `imageKeyUrl(image_key)` (xem T3.3d).
+
+**T3.3c — Component gallery + picker (`src/components/Gallery.astro`)**
+- Props: `db`, `group?` (lọc nhóm), `picker?`, `name?`, `selected?`. Render grid thumbnail từ `listMedia()`, ảnh qua `mediaUrl(key)`.
+- Chế độ `picker=true` = MediaPicker (dùng lại admin T3.5): click ảnh → cập nhật `<input hidden name>` + bắn `CustomEvent('media:pick', {detail:{key,alt}})`.
+- Trang demo `src/pages/gallery-demo.astro` (noindex, loại khỏi sitemap): gallery tất cả + theo nhóm + picker.
+
+**T3.3d — Nối ảnh vào content**
+- ⚠️ Convention: `image_key` (branches/programs/settings) = **R2 object key** (vd `branches/cau-giay-hero.webp`, KHÔNG prefix `images/`).
+- Seed cũ T3.2 lỡ nhét path slot `images/branches/<slug>-hero.webp` (file tĩnh public/, không phải R2). `imageKeyUrl()` CHỈ trả `/media/<key>` khi key là R2 key thật; giá trị legacy `images/...` → undefined → page fallback `slotImg()` (file tĩnh, không vỡ). KHÔNG bịa ảnh.
+- `chi-nhanh/[slug]` + `chuong-trinh/[program]`: hero = `imageKeyUrl(image_key) ?? slotImg(...)`.
+- Logo CMS: `settings.logo_key`/`logo_dark_key` → Base → Nav/Footer (prop `logoKey`/`logoDarkKey`, dùng `mediaUrl`, giữ fallback slot F-badge). `index.astro` đọc settings và truyền xuống (mẫu luồng; các trang khác thêm sau khi cần).
+
+**T3.3e — Seed media local + verify**
+- `scripts/seed-media-local.mjs` (DEV ONLY): put 5 ảnh test vào R2 local (`wrangler r2 object put fitcity-media/<key> --local`) + media rows + settings logo + set image_key demo (cau-giay, gymkid, pilateskid). KHÔNG migrate toàn bộ (việc của T3.6 provision).
+
+### Verify (astro dev + platformProxy, R2/D1 local miniflare)
+- `/media/logo/logo.webp` → 200, `image/webp`, 10606 bytes (đúng file), cache+etag ✓
+- `/media/programs/gymkid.webp` → 200, 36438 bytes ✓ · `/media/nope.webp` → 404 ✓
+- `/gallery-demo` → 200, render 5 ảnh /media + picker ✓
+- `/chi-nhanh/cau-giay` → hero `/media/branches/cau-giay-hero.webp` (R2) ✓
+- `/chuong-trinh/gymkid` → `/media/programs/gymkid.webp` (R2) ✓
+- `/` → Nav `/media/logo/logo.webp` + Footer `/media/logo/logo-dark.webp` (logo từ settings R2) ✓
+- `/chi-nhanh/hoang-cau` (legacy image_key) → hero static `/images/...`, 0 ảnh /media (KHÔNG regression, không trỏ R2 404) ✓
+- `npm run build` PASS (zero TS errors).
+
+### Lệnh dev local
+```bash
+npx wrangler d1 migrations apply fitcity --local   # bảng media (T3.1)
+node scripts/seed-media-local.mjs                  # seed ảnh R2 local + media rows
+npm run dev                                         # :4321 (platformProxy đọc R2/D1 local)
+curl http://localhost:4321/media/logo/logo.webp -o /tmp/x.webp && file /tmp/x.webp
+```
+
+### Còn lại cho T3.4 (blog)
+- Bảng `posts` đã tạo (T3.1). Cần: data layer posts (list/get) + trang `/blog` list + `/blog/[slug]` detail SSR đọc D1 (hiện blog vẫn prerender từ markdown content collection — sẽ chuyển sang D1).
+- Ảnh hero blog: dùng `hero_key` (R2) qua `mediaUrl()` + Gallery/MediaPicker đã có.
+- T3.6 provision: migrate TOÀN BỘ `public/images/**` → R2 + set image_key/logo_key đúng R2 key (thay giá trị legacy `images/...`).

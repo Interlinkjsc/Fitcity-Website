@@ -2,8 +2,11 @@
 import { href } from '../lib/href';
 import Button from './Button.astro';
 import { slotImg } from '../lib/images';
-// Logo wordmark THẬT (slot images/brand/logo.webp) — dashboard ghi đè được; thiếu → fallback F-badge.
-const logo = slotImg('images/brand/logo.webp');
+import { mediaUrl } from '../lib/media';
+// Logo wordmark: ưu tiên settings.logo_key (R2 qua /media/), fallback slot tĩnh, thiếu → F-badge.
+interface Props { logoKey?: string }
+const { logoKey } = Astro.props;
+const logo = logoKey ? mediaUrl(logoKey) : slotImg('images/brand/logo.webp');
 // Menu: Trang chủ · Chương trình · Lịch lớp · Hệ thống cơ sở · Cẩm nang (anh Quân: "chi nhánh"→"Hệ thống cơ sở").
 const links = [
   { href: '/', label: 'Trang chủ' },

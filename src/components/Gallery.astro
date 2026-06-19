@@ -1,0 +1,92 @@
+---
+// Gallery.astro — lưới thumbnail ảnh từ bảng `media` (D1), ảnh thật stream qua /media/<key> (R2).
+// 2 chế độ:
+//   - mặc định: gallery xem (lọc theo `group`).
+//   - picker=true: chọn 1 ảnh → bắn CustomEvent('media:pick', {key,alt}) + cập nhật <input name>.
+//     Dùng lại trong admin T3.5 làm MediaPicker.
+import type { D1Database } from '@cloudflare/workers-types';
+import { listMedia } from '../lib/db';
+import { mediaUrl } from '../lib/media';
+
+interface Props {
+  db: D1Database;
+  group?: string;       // lọc theo nhóm (branches/programs/blog/logo)
+  picker?: boolean;     // bật chế độ chọn
+  name?: string;        // tên hidden input (picker) để form admin submit key
+  selected?: string;    // key đang chọn sẵn (picker)
+  empty?: string;       // text khi rỗng
+  class?: string;
+}
+const {
+  db, group, picker = false, name = 'media_key', selected = '',
+  empty = 'Chưa có ảnh nào trong thư viện.', class: extra = '',
+} = Astro.props;
+
+const items = await listMedia(db, group);
+const galleryId = `gal-${Math.random().toString(36).slice(2, 8)}`;
+---
+<div class={`fc-gallery ${extra}`.trim()} data-picker={picker ? '1' : undefined} data-gallery-id={galleryId}>
+  {picker && <input type="hidden" name={name} value={selected} data-picker-input />}
+
+  {items.length === 0 ? (
+    <p class="text-sm text-mut py-8 text-center">{empty}</p>
+  ) : (
+    <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 list-none p-0 m-0">
+      {items.map((m) => {
+        const url = mediaUrl(m.key);
+        const isSel = picker && m.key === selected;
+        return (
+          <li>
+            {picker ? (
+              <button
+                type="button"
+                class={`group block w-full overflow-hidden rounded-xl2 border bg-night-card transition ${isSel ? 'border-lime ring-2 ring-lime' : 'border-night-line hover:border-lime/60'}`}
+                data-media-key={m.key}
+                data-media-alt={m.alt}
+                aria-pressed={isSel ? 'true' : 'false'}
+                title={m.filename || m.key}
+              >
+                <span class="block aspect-square overflow-hidden">
+                  <img src={url} alt={m.alt} loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                </span>
+                <span class="block px-2 py-1 text-[11px] text-cloud/80 truncate text-left">{m.filename || m.key}</span>
+              </button>
+            ) : (
+              <figure class="m-0 overflow-hidden rounded-xl2 border border-night-line bg-night-card">
+                <span class="block aspect-square overflow-hidden">
+                  <img src={url} alt={m.alt} loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                </span>
+                <figcaption class="px-2 py-1 text-[11px] text-cloud/80 truncate">{m.alt || m.filename || m.key}</figcaption>
+              </figure>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  )}
+</div>
+
+{picker && (
+  <script>
+    // Picker: click ảnh → đánh dấu chọn + cập nhật hidden input + bắn event để admin (T3.5) bắt.
+    function bindPicker(root) {
+      const input = root.querySelector('[data-picker-input]');
+      root.querySelectorAll('[data-media-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-media-key');
+          const alt = btn.getAttribute('data-media-alt') || '';
+          if (input) input.value = key;
+          root.querySelectorAll('[data-media-key]').forEach((b) => {
+            const on = b === btn;
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.classList.toggle('border-lime', on);
+            b.classList.toggle('ring-2', on);
+            b.classList.toggle('ring-lime', on);
+          });
+          root.dispatchEvent(new CustomEvent('media:pick', { bubbles: true, detail: { key, alt } }));
+        });
+      });
+    }
+    document.querySelectorAll('.fc-gallery[data-picker="1"]').forEach(bindPicker);
+  </script>
+)}

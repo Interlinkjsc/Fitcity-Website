@@ -15,6 +15,7 @@ import Icon from '../../components/Icon.astro';
 import Reveal from '../../components/Reveal.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { slotImg } from '../../lib/images';
+import { imageKeyUrl } from '../../lib/media';
 
 export const prerender = false;
 
@@ -29,8 +30,9 @@ if (!branch) return new Response(null, { status: 404 });
 const loc = localeFor(branch.slug);
 const slots = timetableFor(branch.slug);
 
-// Ảnh slot chi nhánh — T3.3 sẽ chuyển sang R2; hiện trả undefined → MediaFrame placeholder.
-const heroImg = slotImg(`images/branches/${branch.slug}-hero.webp`);
+// Ảnh hero: ưu tiên image_key (R2 qua /media/), fallback slot tĩnh, cuối cùng undefined → MediaFrame placeholder.
+// KHÔNG bịa ảnh — thiếu cả hai thì để placeholder.
+const heroImg = imageKeyUrl(branch.image_key) ?? slotImg(`images/branches/${branch.slug}-hero.webp`);
 const galleryImgs = [1, 2, 3].map((g) => slotImg(`images/branches/${branch.slug}-g${g}.webp`));
 
 // Related: 1 chi nhánh khác CÙNG thành phố (vòng quanh), fallback chi nhánh kế tiếp.

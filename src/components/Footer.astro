@@ -1,10 +1,13 @@
 ---
 import { href } from '../lib/href';
 import { slotImg } from '../lib/images';
+import { mediaUrl } from '../lib/media';
 // Footer nội dung theo anh Quân (2026-06-19): tagline 4 dòng, Chương trình, HỆ THỐNG CƠ SỞ, Liên hệ thật.
 const FB = 'https://www.facebook.com/profile.php?id=61573604414502';
-// Logo TRẮNG cho footer nền tối (slot images/brand/logo-dark.webp) — thiếu → fallback F-badge.
-const logo = slotImg('images/brand/logo-dark.webp');
+// Logo TRẮNG footer: ưu tiên settings.logo_dark_key (R2 qua /media/), fallback slot tĩnh, thiếu → F-badge.
+interface Props { logoDarkKey?: string }
+const { logoDarkKey } = Astro.props;
+const logo = logoDarkKey ? mediaUrl(logoDarkKey) : slotImg('images/brand/logo-dark.webp');
 ---
 <footer class="bg-night-soft text-cloud pt-16 pb-8 border-t border-night-line">
   <div class="wrap">
