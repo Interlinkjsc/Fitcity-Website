@@ -60,9 +60,9 @@ const endpoint = import.meta.env.PUBLIC_TRIAL_ENDPOINT || '';
 
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
-              <label for="f-branch" class="block text-sm font-bold text-white mb-2">Chi nhánh <span class="text-lime">*</span></label>
+              <label for="f-branch" class="block text-sm font-bold text-white mb-2">Cơ sở <span class="text-lime">*</span></label>
               <select id="f-branch" name="branch" required class="fc-input">
-                <option value="" disabled selected>Chọn chi nhánh…</option>
+                <option value="" disabled selected>Chọn cơ sở…</option>
                 {cities.map((city) => (
                   <optgroup label={city}>
                     {branches.filter((b) => b.city === city).map((b) => (
@@ -71,7 +71,7 @@ const endpoint = import.meta.env.PUBLIC_TRIAL_ENDPOINT || '';
                   </optgroup>
                 ))}
               </select>
-              <p class="fc-err" data-err="branch" hidden>Vui lòng chọn chi nhánh.</p>
+              <p class="fc-err" data-err="branch" hidden>Vui lòng chọn cơ sở.</p>
             </div>
             <div>
               <label for="f-program" class="block text-sm font-bold text-white mb-2">Chương trình</label>
@@ -115,13 +115,13 @@ const endpoint = import.meta.env.PUBLIC_TRIAL_ENDPOINT || '';
           <RoundIcon color="lime" size="sm" glyph="📞" />
           <h2 class="text-lg font-extrabold mt-4">Muốn tham quan trước?</h2>
           <p class="text-cloud text-[15px] mt-2">Gọi hotline để đặt lịch ghé thăm cơ sở, gặp HLV và xem không gian tập trước khi đăng ký.</p>
-          <a href="tel:19000000" class="inline-block mt-4 font-bold text-lime hover:opacity-80 transition">☎ 1900 0000</a>
+          <a href="tel:0904554333" class="inline-block mt-4 font-bold text-lime hover:opacity-80 transition">☎ 090.4554.333</a>
         </Reveal>
         <Reveal delay={90} class="card-dark p-7">
           <RoundIcon color="leaf" size="sm" glyph="📍" />
-          <h2 class="text-lg font-extrabold mt-4">Tìm chi nhánh gần nhà</h2>
-          <p class="text-cloud text-[15px] mt-2">11 chi nhánh phủ khắp Hà Nội &amp; TP.HCM — xem địa chỉ, giờ học và chỉ đường.</p>
-          <a href={href('/chi-nhanh')} class="inline-block mt-4 font-bold text-lime hover:opacity-80 transition">Xem 11 chi nhánh →</a>
+          <h2 class="text-lg font-extrabold mt-4">Tìm cơ sở gần nhà</h2>
+          <p class="text-cloud text-[15px] mt-2">11 cơ sở phủ khắp Hà Nội &amp; TP.HCM — xem địa chỉ, giờ học và chỉ đường.</p>
+          <a href={href('/chi-nhanh')} class="inline-block mt-4 font-bold text-lime hover:opacity-80 transition">Xem 11 cơ sở →</a>
         </Reveal>
         <Reveal delay={180} class="card-dark p-7">
           <RoundIcon color="brand" size="sm" glyph="🎁" />
@@ -190,7 +190,7 @@ const endpoint = import.meta.env.PUBLIC_TRIAL_ENDPOINT || '';
         } else {
           // Fallback chưa có webhook: mở mailto để gửi nội dung đăng ký.
           const body = Object.entries(payload).map(([k, v]) => `${k}: ${v}`).join('%0D%0A');
-          window.location.href = `mailto:contact@fitcity.vn?subject=${encodeURIComponent('Đăng ký học thử FitCity')}&body=${body}`;
+          window.location.href = `mailto:fitcityofficial@gmail.com?subject=${encodeURIComponent('Đăng ký học thử FitCity')}&body=${body}`;
         }
         form.querySelectorAll<HTMLElement>('input,select,textarea,[data-submit],.text-xs').forEach((el) => (el.style.display = 'none'));
         ok.hidden = false;
@@ -198,7 +198,7 @@ const endpoint = import.meta.env.PUBLIC_TRIAL_ENDPOINT || '';
       } catch {
         btn.disabled = false;
         btn.textContent = 'Gửi lại →';
-        alert('Có lỗi khi gửi. Vui lòng gọi hotline 1900 0000 để được hỗ trợ.');
+        alert('Có lỗi khi gửi. Vui lòng gọi hotline 090.4554.333 để được hỗ trợ.');
       }
     });
   }

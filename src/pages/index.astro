@@ -24,11 +24,13 @@ const poseAfterImg = slotImg('images/home/pose-after.webp');
 // Carousel: gắn ảnh hero chi nhánh (fallback gradient trong component).
 const carouselBranches = branches.map((b) => ({ ...b, img: slotImg(`images/branches/${b.slug}-hero.webp`) }));
 
-// Chương trình → bộ icon TRÒN nhiều màu nghịch (lime/brand/leaf/sky) — tinh thần trẻ em.
-const progMeta: Record<string, { color: 'lime' | 'brand' | 'leaf' | 'sky'; glyph: string }> = {
-  gymkid: { color: 'brand', glyph: '🤸' },
-  pilateskid: { color: 'leaf', glyph: '🧘' },
-  'chinh-tu-the': { color: 'sky', glyph: '🧍' },
+// Chương trình → ẢNH THẬT từng lớp (slot images/programs/<slug>.webp, dashboard ghi đè được).
+// BoxingKid là nội dung MỚI, web cũ chưa có ảnh boxing → slotImg trả undefined → MediaFrame hiện
+// PLACEHOLDER rõ ràng (KHÔNG bịa icon AI). Thay icon tròn cartoon "AI" cũ bằng ảnh THẬT.
+const progImg: Record<string, string | undefined> = {
+  gymkid: slotImg('images/programs/gymkid.webp'),
+  boxingkid: slotImg('images/programs/boxingkid.webp'),
+  pilateskid: slotImg('images/programs/pilateskid.webp'),
 };
 
 const socials = [
@@ -39,7 +41,7 @@ const socials = [
 ];
 ---
 <Base
-  title="FitCity — Lớp vận động & chỉnh tư thế cho trẻ 5–16 tuổi | GymKid · PilatesKid"
+  title="FitCity — Lớp vận động & chỉnh tư thế cho trẻ 6–16 tuổi | GymKid · BoxingKid · PilatesKid"
   schema={[organizationSchema(), websiteSchema()]}
 >
   <!-- PROMO BANNER — dải lime mảnh, chữ đen -->
@@ -52,7 +54,7 @@ const socials = [
 
   <!-- CAROUSEL chi nhánh xoay -->
   <SectionShell tone="soft" pad="md">
-    <Reveal as="span" class="eyebrow">Hệ thống chi nhánh</Reveal>
+    <Reveal as="span" class="eyebrow">Hệ thống cơ sở</Reveal>
     <Reveal as="h2" delay={70} class="mt-2 mb-8 font-extrabold tracking-tight text-[clamp(26px,3.4vw,42px)]">
       Đã khai trương khắp Hà Nội &amp; TP.HCM
     </Reveal>
@@ -65,7 +67,7 @@ const socials = [
   <HugeBand
     word="KHOẺ"
     tone="lime"
-    sub="Vận động khoa học, an toàn, không xâm lấn — nền tảng thể chất cho con từ 5 đến 16 tuổi."
+    sub="Vận động khoa học, an toàn, không xâm lấn — nền tảng thể chất cho con từ 6 đến 16 tuổi."
   />
 
   <!-- FEATURE BLOCK chi nhánh nổi bật (teardown #3): ảnh lớn + "Tập mỗi ngày" + giờ học -->
@@ -80,7 +82,7 @@ const socials = [
         </MediaFrame>
       </Reveal>
       <div class="order-1 lg:order-2">
-        <Reveal as="span" class="eyebrow">Chi nhánh nổi bật</Reveal>
+        <Reveal as="span" class="eyebrow">Cơ sở nổi bật</Reveal>
         <Reveal as="h2" delay={70} class="mt-3 font-extrabold tracking-tight text-[clamp(30px,4.6vw,56px)] leading-[1.04]">
           Tập mỗi ngày,<br /><span class="text-lime">ngay gần nhà bạn</span>
         </Reveal>
@@ -92,8 +94,8 @@ const socials = [
           <span class="text-[15px] text-cloud">{featured.hours}</span>
         </Reveal>
         <Reveal delay={280} class="mt-8 flex flex-wrap gap-3">
-          <Button href={`/chi-nhanh/${featured.slug}`}>Khám phá chi nhánh →</Button>
-          <Button href="/chi-nhanh" variant="ghost">Tất cả chi nhánh</Button>
+          <Button href={`/chi-nhanh/${featured.slug}`}>Khám phá cơ sở →</Button>
+          <Button href="/chi-nhanh" variant="ghost">Tất cả cơ sở</Button>
         </Reveal>
       </div>
     </div>
@@ -111,25 +113,31 @@ const socials = [
     <EditorialHeading
       eyebrow="Có gì ở FitCity"
       title="Ba hướng tập, một mục tiêu: con khoẻ &amp; đúng dáng"
-      lead="Mỗi chương trình thiết kế riêng theo độ tuổi, dẫn dắt bởi HLV 7+ năm kinh nghiệm vận động trẻ em."
+      lead="Mỗi chương trình thiết kế riêng theo độ tuổi, dẫn dắt bởi HLV 9+ năm kinh nghiệm vận động trẻ em."
       class="mb-14"
     />
     <div class="grid md:grid-cols-3 gap-6">
-      {programs.map((p, i) => {
-        const m = progMeta[p.slug] ?? { color: 'lime' as const, glyph: '⭐' };
-        return (
-          <Reveal delay={i * 90}>
-            <a href={href(`/chuong-trinh/${p.slug}`)} class="card-dark block h-full p-7 hover:border-lime hover:-translate-y-1">
-              <RoundIcon color={m.color} glyph={m.glyph} />
-              <span class="block text-xs font-bold uppercase tracking-wider text-mut mt-5">{p.ages}</span>
+      {programs.filter((p) => ['gymkid', 'boxingkid', 'pilateskid'].includes(p.slug)).map((p, i) => (
+        <Reveal delay={i * 90}>
+          <a href={href(`/chuong-trinh/${p.slug}`)} class="card-dark group block h-full overflow-hidden hover:border-lime hover:-translate-y-1">
+            <MediaFrame
+              ratio="16/10"
+              rounded="none"
+              src={progImg[p.slug]}
+              alt={`Lớp ${p.name} tại FitCity`}
+              placeholder={`Ảnh lớp ${p.name} — chờ ảnh thật`}
+              class="!bg-night-card"
+            />
+            <div class="p-7">
+              <span class="block text-xs font-bold uppercase tracking-wider text-mut">{p.ages}</span>
               <h3 class="text-xl font-extrabold mt-1">{p.name}</h3>
               <p class="text-lime font-semibold text-sm mt-1">{p.tagline}</p>
               <p class="text-cloud text-[15px] mt-3">{p.summary}</p>
-              <span class="inline-block mt-5 font-bold text-lime text-[15px]">Tìm hiểu →</span>
-            </a>
-          </Reveal>
-        );
-      })}
+              <span class="inline-block mt-5 font-bold text-lime text-[15px]">Tìm hiểu ngay →</span>
+            </div>
+          </a>
+        </Reveal>
+      ))}
     </div>
   </SectionShell>
 
@@ -185,9 +193,9 @@ const socials = [
     </div>
   </SectionShell>
 
-  <!-- BAND "11 CHI NHÁNH" (block FOREST chữ CAM + wavy-line — ảnh 2 Bill gửi) -->
+  <!-- BAND "HỆ THỐNG CƠ SỞ" (block FOREST chữ CAM + wavy-line) -->
   <HugeBand
-    word="11 CHI NHÁNH"
+    word="HỆ THỐNG CƠ SỞ"
     tone="forest"
     sub="Phủ khắp Hà Nội &amp; TP.HCM — luôn có một FitCity gần nhà bạn."
   />
@@ -207,13 +215,13 @@ const socials = [
             <div class="text-xs font-bold uppercase tracking-wider text-brand">{b.city}</div>
             <h3 class="text-[17px] font-bold mt-1 text-white">{b.name}</h3>
             <p class="text-sm text-mut">{b.district}</p>
-            <span class="inline-block mt-3 font-bold text-cloud text-sm">Xem chi nhánh →</span>
+            <span class="inline-block mt-3 font-bold text-cloud text-sm">Khám phá ngay →</span>
           </a>
         </Reveal>
       ))}
     </div>
     <div class="flex flex-wrap justify-center gap-3 mt-12" data-reveal>
-      <Button href="/chi-nhanh">Xem tất cả chi nhánh</Button>
+      <Button href="/chi-nhanh">Tất cả cơ sở</Button>
       <a href={href('/lich-hoc')} class="btn !bg-transparent !text-white border-[1.5px] border-white/30 hover:border-brand hover:!text-brand">Đặt lịch tham quan</a>
     </div>
   </SectionShell>
@@ -222,7 +230,7 @@ const socials = [
   <HugeBand
     word="LỚP HỌC"
     tone="night"
-    sub={`Lịch lớp buổi chiều &amp; cuối tuần — <a href="${href('/lich-hoc')}" class="text-lime underline underline-offset-4">xem lịch học</a> chi tiết từng chi nhánh.`}
+    sub={`Lịch lớp buổi chiều &amp; cuối tuần — <a href="${href('/lich-hoc')}" class="text-lime underline underline-offset-4">xem lịch học</a> chi tiết từng cơ sở.`}
   />
 
   <!-- SOCIAL BAND (teardown #9). Footer ở Base layout (teardown #10). -->

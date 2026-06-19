@@ -44,6 +44,6 @@ Xem thêm góc nhìn liên quan: [Trẻ tập gym có lùn không?](/blog/tre-ta
 
 Hãy xem Pilates là khoản đầu tư cho **tư thế, sức khoẻ cột sống và nền tảng vận động** của con — không phải "máy tăng chiều cao". Khi kỳ vọng đúng, bạn sẽ thấy giá trị thật sự lớn hơn nhiều con số cm.
 
-Chương trình [PilatesKid](/chuong-trinh/pilateskid) tại FitCity thiết kế riêng cho trẻ: động tác đơn giản hoá, có yếu tố vui chơi, tập trung core và cột sống, đo tư thế trước–sau. Đặt cạnh [Chỉnh tư thế](/chuong-trinh/chinh-tu-the), đây là cặp chương trình bổ trợ nhau rất tốt. [Đăng ký buổi học thử](/dang-ky) hoặc tìm [chi nhánh gần nhà](/chi-nhanh) để bắt đầu.
+Chương trình [PilatesKid](/chuong-trinh/pilateskid) tại FitCity thiết kế riêng cho trẻ: động tác đơn giản hoá, có yếu tố vui chơi, tập trung core và cột sống, đo tư thế trước–sau. Đặt cạnh [Chỉnh tư thế](/chuong-trinh/chinh-tu-the), đây là cặp chương trình bổ trợ nhau rất tốt. [Đăng ký buổi học thử](/dang-ky) hoặc tìm [cơ sở gần nhà](/chi-nhanh) để bắt đầu.
 
 Còn phân vân giữa các lớp? Đọc: [GymKid hay PilatesKid — chọn lớp nào cho con?](/blog/gymkid-hay-pilateskid)

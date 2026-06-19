@@ -18,10 +18,10 @@ export const BRANCH_LOCALE: Record<string, BranchLocale> = {
     intro: 'Không gian tập rộng rãi giữa trung tâm Cầu Giấy — tiện đưa đón ngay sau giờ tan học.',
     about: [
       'FitCity Cầu Giấy nằm trong khu dân cư đông đúc gần Công viên Cầu Giấy và Đại học Quốc gia, thuận tiện cho các gia đình quanh đường Trần Thái Tông, Cầu Giấy, Xuân Thủy đưa con đi tập buổi chiều.',
-      'Sàn tập giảm chấn, thiết bị đúng kích cỡ trẻ em và lớp nhóm nhỏ giúp con từ 5 tới 16 tuổi vận động an toàn, từ GymKid tăng chiều cao đến PilatesKid chỉnh dáng.',
+      'Sàn tập giảm chấn, thiết bị đúng kích cỡ trẻ em và lớp nhóm nhỏ giúp con từ 6 tới 16 tuổi vận động an toàn, từ GymKid tăng chiều cao đến PilatesKid chỉnh dáng.',
     ],
     landmark: 'Gần Công viên Cầu Giấy · Đại học Quốc gia Hà Nội',
-    coachName: 'HLV Nguyễn Minh Quân (7+ năm vận động trẻ)',
+    coachName: 'HLV Nguyễn Minh Quân (9+ năm vận động trẻ)',
     highlights: ['Phòng tập chính có sàn giảm chấn', 'Khu chờ phụ huynh', 'Góc đánh giá tư thế đầu khoá'],
   },
   'thanh-xuan': {
@@ -87,7 +87,7 @@ export const BRANCH_LOCALE: Record<string, BranchLocale> = {
       'Đây là cơ sở lớn nhất khu vực phía Nam, đủ không gian cho cả GymKid, PilatesKid và lộ trình chỉnh tư thế với hơn 20 lớp mỗi tuần.',
     ],
     landmark: 'Gần chợ Bến Thành · phố đi bộ Nguyễn Huệ',
-    coachName: 'HLV Nguyễn Hoàng Phúc (7+ năm vận động trẻ)',
+    coachName: 'HLV Nguyễn Hoàng Phúc (9+ năm vận động trẻ)',
     highlights: ['Sảnh đón hiện đại', 'Phòng tập chính rộng', 'Studio Pilates riêng'],
   },
   'quan-3': {
@@ -138,13 +138,13 @@ export const BRANCH_LOCALE: Record<string, BranchLocale> = {
 
 const FALLBACK: BranchLocale = {
   tag: 'Lớp vận động & chỉnh tư thế trẻ em',
-  intro: 'Không gian tập an toàn cho trẻ 5–16 tuổi, lịch chiều & cuối tuần linh hoạt.',
+  intro: 'Không gian tập an toàn cho trẻ 6–16 tuổi, lịch chiều & cuối tuần linh hoạt.',
   about: [
     'Cơ sở FitCity với sàn giảm chấn, thiết bị đúng kích cỡ trẻ em và lớp nhóm nhỏ để con vận động an toàn.',
     'Lộ trình GymKid · PilatesKid · chỉnh tư thế, kèm đánh giá tư thế đầu khoá và báo cáo tiến bộ gửi phụ huynh.',
   ],
   landmark: 'Tiện đưa đón sau giờ học',
-  coachName: 'Đội ngũ HLV 7+ năm vận động trẻ',
+  coachName: 'Đội ngũ HLV 9+ năm vận động trẻ',
   highlights: ['Phòng tập an toàn', 'Khu chờ phụ huynh', 'Góc đánh giá tư thế'],
 };
 
@@ -155,8 +155,8 @@ export function localeFor(slug: string): BranchLocale {
 // Timetable riêng từng chi nhánh (T4.5) — deterministic theo slug, mỗi nơi 1 lịch khác nhau.
 export interface Slot { day: string; time: string; program: string; age: string }
 
-const PROGRAMS = ['GymKid', 'PilatesKid', 'Chỉnh tư thế'] as const;
-const AGES = ['5–8', '9–12', '13–16'] as const;
+const PROGRAMS = ['GymKid', 'BoxingKid', 'PilatesKid'] as const;
+const AGES = ['6–8', '9–12', '13–16'] as const;
 const WEEKDAY_TIMES = ['17:00', '17:30', '18:00', '18:30'];
 const WEEKEND_TIMES = ['08:30', '09:00', '10:00', '10:30', '14:30', '15:00'];
 

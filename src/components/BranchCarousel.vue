@@ -16,7 +16,7 @@
           <div class="fc-cap">
             <span class="fc-city">{{ b.city }}</span>
             <h3 class="fc-name">{{ b.name }}</h3>
-            <a :href="b.url" class="fc-link">Khám phá chi nhánh →</a>
+            <a :href="b.url" class="fc-link">Khám phá ngay →</a>
           </div>
         </div>
       </article>
@@ -43,12 +43,12 @@ const props = defineProps({
   base: { type: String, default: '' },
 });
 
-// gradient nhẹ khác nhau cho từng slide (chưa có ảnh thật) — tông cam/lime/leaf thương hiệu
+// gradient nhẹ khác nhau cho từng slide (chưa có ảnh thật) — tông xanh #016F44 / cam #EC6B25 brand
 const GRADS = [
-  'linear-gradient(135deg,#c3d500,#ec6d34)',
-  'linear-gradient(135deg,#28b867,#1f9b56)',
-  'linear-gradient(135deg,#ec6d34,#c3d500)',
-  'linear-gradient(135deg,#3aa0e8,#28b867)',
+  'linear-gradient(135deg,#016F44,#EC6B25)',
+  'linear-gradient(135deg,#EC6B25,#016F44)',
+  'linear-gradient(135deg,#016F44,#014d2f)',
+  'linear-gradient(135deg,#EC6B25,#d8551f)',
 ];
 
 const slides = computed(() =>
@@ -149,7 +149,7 @@ onBeforeUnmount(() => {
 .fc-link:hover { border-color: #fff; }
 .fc-dots { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
 .fc-dot { width: 9px; height: 9px; border-radius: 999px; background: #3a3a34; transition: all .3s; }
-.fc-dot.active { width: 26px; background: #c3d500; }
+.fc-dot.active { width: 26px; background: #EC6B25; }
 @media (min-width: 768px) {
   .fc-slide { flex-basis: 64%; padding-right: 22px; }
 }

@@ -48,6 +48,6 @@ Cổ rùa thường đi cùng [gù lưng](/blog/gu-lung-o-tre) — vai cuộn tr
 - Quy tắc **20–20**: mỗi 20 phút nhìn màn hình, nghỉ và nhìn xa 20 giây, đổi tư thế.
 - Đặt màn hình máy tính sao cho cạnh trên ngang tầm mắt.
 
-Tại FitCity, chương trình [Chỉnh tư thế](/chuong-trinh/chinh-tu-the) và [PilatesKid](/chuong-trinh/pilateskid) rèn nhóm cơ cổ sâu và lưng trên, kết hợp dạy con **tự nhận thức tư thế** để duy trì ngoài lớp học. Bạn có thể [đăng ký học thử](/dang-ky) hoặc xem [lịch lớp các chi nhánh](/lich-hoc).
+Tại FitCity, chương trình [Chỉnh tư thế](/chuong-trinh/chinh-tu-the) và [PilatesKid](/chuong-trinh/pilateskid) rèn nhóm cơ cổ sâu và lưng trên, kết hợp dạy con **tự nhận thức tư thế** để duy trì ngoài lớp học. Bạn có thể [đăng ký học thử](/dang-ky) hoặc xem [lịch lớp các cơ sở](/lich-hoc).
 
 Quay lại cẩm nang tổng quan: [Chỉnh tư thế cho trẻ](/blog/chinh-tu-the-cho-tre).

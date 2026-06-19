@@ -15,8 +15,8 @@ const tiles = [
 ].map((t, i) => ({ ...t, src: slotImg(`images/home/hero-${i + 1}.webp`) }));
 ---
 <section class="relative bg-night overflow-hidden">
-  <!-- vầng sáng lime mờ phía sau wordmark -->
-  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_520px_at_50%_42%,rgba(195,213,0,.10),transparent_62%)]"></div>
+  <!-- vầng sáng cam brand mờ phía sau wordmark -->
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_520px_at_50%_42%,rgba(236,107,37,.10),transparent_62%)]"></div>
 
   <div class="relative min-h-[88vh] md:min-h-[92vh] flex flex-col items-center justify-center text-center px-5 py-24">
     <!-- ẢNH rải rác (placeholder chờ Drive) -->
@@ -39,17 +39,19 @@ const tiles = [
 
     <!-- wordmark KHỔNG LỒ giữa màn -->
     <div class="relative z-10 flex flex-col items-center">
-      <span class="eyebrow" data-reveal>Vận động &amp; chỉnh tư thế cho trẻ 5–16 tuổi</span>
-      <h1 class="huge text-lime mt-3" data-reveal style="--reveal-delay:80ms">FITCITY</h1>
-      <p class="mt-5 max-w-xl text-lg md:text-2xl font-medium text-cloud" data-reveal style="--reveal-delay:180ms">
-        Không chỉ là tập — <span class="text-lime">là con lớn lên trọn vẹn</span>.
+      <span class="eyebrow max-w-2xl" data-reveal>Hệ thống phòng tập GymKid đầu tiên tại Việt Nam (since 2017)</span>
+      <h1 class="huge text-lime mt-3" data-reveal style="--reveal-delay:80ms">FIT CITY</h1>
+      <span class="block mt-2 text-sm md:text-base font-bold uppercase tracking-[0.18em] text-cloud" data-reveal style="--reveal-delay:140ms">Chuyên huấn luyện viên 1 kèm 1</span>
+      <p class="mt-4 text-2xl md:text-4xl font-extrabold uppercase tracking-tight text-lime" data-reveal style="--reveal-delay:180ms">Tập sớm cao sớm</p>
+      <p class="mt-4 max-w-xl text-base md:text-xl font-medium text-cloud" data-reveal style="--reveal-delay:220ms">
+        Vận động khoa học, an toàn, không xâm lấn là nền tảng phát triển thể chất cho trẻ từ 6 đến 16 tuổi.
       </p>
-      <div class="mt-4 flex flex-wrap justify-center gap-2.5" data-reveal style="--reveal-delay:220ms">
-        <span class="inline-flex items-center gap-2 rounded-full bg-night-card border border-night-line px-4 py-1.5 text-sm font-semibold text-cloud">🚀 Bứt tốc chiều cao</span>
-        <span class="inline-flex items-center gap-2 rounded-full bg-night-card border border-night-line px-4 py-1.5 text-sm font-semibold text-cloud">✨ Làm đẹp vóc dáng</span>
+      <div class="mt-4 flex flex-wrap justify-center gap-2.5" data-reveal style="--reveal-delay:240ms">
+        <span class="inline-flex items-center gap-2 rounded-full bg-night-card border border-night-line px-4 py-1.5 text-sm font-semibold text-cloud">🚀 Bứt tốc chiều cao · sửa gù chỉnh dáng</span>
+        <span class="inline-flex items-center gap-2 rounded-full bg-night-card border border-night-line px-4 py-1.5 text-sm font-semibold text-cloud">👦 Dành cho trẻ từ 6 - 16 tuổi</span>
       </div>
       <div class="mt-9 flex flex-wrap justify-center gap-3" data-reveal style="--reveal-delay:260ms">
-        <Button href="/#dang-ky" class="text-base md:text-lg px-7 py-4">Đặt buổi học thử miễn phí →</Button>
+        <Button href="/#dang-ky" class="text-base md:text-lg px-7 py-4">Học thử miễn phí →</Button>
         <Button href="/#chuong-trinh" variant="ghost" class="text-base md:text-lg px-7 py-4">Khám phá chương trình</Button>
       </div>
     </div>

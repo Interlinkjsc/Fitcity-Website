@@ -43,7 +43,7 @@ const schema = [organizationSchema(), breadcrumbSchema(crumb)];
 ---
 <Base
   title="Lịch học toàn hệ thống — GymKid · PilatesKid · Chỉnh tư thế | FitCity"
-  description="Lịch lớp vận động & chỉnh tư thế trẻ em FitCity tại 11 chi nhánh Hà Nội & TP.HCM. Lọc theo chương trình, chi nhánh và độ tuổi để chọn khung giờ phù hợp với con."
+  description="Lịch lớp vận động & chỉnh tư thế trẻ em FitCity tại 11 cơ sở Hà Nội & TP.HCM. Lọc theo chương trình, cơ sở và độ tuổi để chọn khung giờ phù hợp với con."
   schema={schema}
 >
   <!-- HERO -->
@@ -53,7 +53,7 @@ const schema = [organizationSchema(), breadcrumbSchema(crumb)];
       <Reveal as="span" class="eyebrow">Lịch lớp toàn hệ thống</Reveal>
       <Reveal as="h1" delay={70} class="mt-3 huge text-lime">LỊCH HỌC</Reveal>
       <Reveal as="p" delay={140} class="mt-6 max-w-[640px] text-lg md:text-xl text-cloud">
-        Lọc theo chương trình, chi nhánh và độ tuổi để tìm khung giờ phù hợp với con. Lịch có thể điều chỉnh theo khoá — liên hệ để xác nhận chỗ.
+        Lọc theo chương trình, cơ sở và độ tuổi để tìm khung giờ phù hợp với con. Lịch có thể điều chỉnh theo khoá — liên hệ để xác nhận chỗ.
       </Reveal>
     </div>
   </section>
@@ -69,9 +69,9 @@ const schema = [organizationSchema(), breadcrumbSchema(crumb)];
           {PROGRAMS.map((p) => <button type="button" data-val={p} aria-pressed="false" class="tt-chip">{p}</button>)}
         </div>
       </div>
-      <!-- Bộ lọc: chi nhánh (theo thành phố) -->
+      <!-- Bộ lọc: cơ sở (theo thành phố) -->
       <div>
-        <span class="block text-xs font-bold uppercase tracking-wider text-mut mb-2.5">Chi nhánh</span>
+        <span class="block text-xs font-bold uppercase tracking-wider text-mut mb-2.5">Cơ sở</span>
         <div class="flex flex-wrap gap-2.5" data-group="branch">
           <button type="button" data-val="all" aria-pressed="true" class="tt-chip is-active">Tất cả</button>
           {cities.map((city) => (
@@ -121,7 +121,7 @@ const schema = [organizationSchema(), breadcrumbSchema(crumb)];
     <!-- CTA -->
     <div class="flex flex-wrap gap-3 mt-12" data-reveal>
       <Button href="/dang-ky">Đăng ký học thử →</Button>
-      <Button href="/chi-nhanh" variant="ghost">Xem tất cả chi nhánh</Button>
+      <Button href="/chi-nhanh" variant="ghost">Tất cả cơ sở</Button>
     </div>
   </SectionShell>
 </Base>

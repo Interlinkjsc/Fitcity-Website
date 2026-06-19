@@ -37,7 +37,7 @@ export const PROGRAM_LOCALE: Record<string, ProgramLocale> = {
     ],
     approach: [
       'GymKid không phải tập gym người lớn thu nhỏ. Toàn bộ bài tập dùng trọng lượng cơ thể, dụng cụ đúng kích cỡ trẻ em và cường độ điều chỉnh theo từng nhóm tuổi — ưu tiên kỹ thuật đúng và niềm vui vận động thay vì thành tích.',
-      'HLV có 7+ năm làm việc với trẻ em sẽ đánh giá thể lực và tư thế đầu khoá, từ đó xếp con vào nhóm phù hợp và theo dõi tiến bộ qua từng buổi — tăng tải từ từ, an toàn cho hệ cơ xương đang phát triển.',
+      'HLV có 9+ năm làm việc với trẻ em sẽ đánh giá thể lực và tư thế đầu khoá, từ đó xếp con vào nhóm phù hợp và theo dõi tiến bộ qua từng buổi — tăng tải từ từ, an toàn cho hệ cơ xương đang phát triển.',
     ],
     phases: [
       { label: 'Tuần 1–2', title: 'Làm quen & đánh giá', desc: 'Đánh giá thể lực, tư thế, độ linh hoạt; con làm quen với lớp, bạn và HLV.' },
@@ -52,8 +52,44 @@ export const PROGRAM_LOCALE: Record<string, ProgramLocale> = {
     },
     faq: [
       { q: 'Trẻ tập gym có bị lùn không?', a: 'Không. GymKid dùng trọng lượng cơ thể và bài tập bật nhảy – kéo giãn, được khoa học thể thao ghi nhận là hỗ trợ phát triển chiều cao, không dùng tải nặng gây áp lực lên cột sống như tập tạ người lớn.' },
-      { q: 'Con mấy tuổi thì tập được?', a: 'GymKid nhận trẻ từ 5 đến 16 tuổi, chia nhóm 5–8, 9–12 và 13–16 để bài tập phù hợp thể chất từng lứa.' },
+      { q: 'Con mấy tuổi thì tập được?', a: 'GymKid nhận trẻ từ 6 đến 16 tuổi, chia nhóm 6–8, 9–12 và 13–16 để bài tập phù hợp thể chất từng lứa.' },
       { q: 'Một tuần nên tập mấy buổi?', a: '2–3 buổi/tuần là lý tưởng để con tiến bộ đều mà vẫn có thời gian phục hồi. HLV sẽ tư vấn lịch phù hợp với con.' },
+    ],
+  },
+  boxingkid: {
+    accent: 'sky',
+    heroLead:
+      'Boxing dành riêng cho trẻ — nâng cao sức bền, sức mạnh toàn thân và phản xạ, rèn sự tự tin và kỹ năng tự vệ an toàn theo từng nhóm tuổi.',
+    forWho: [
+      'Con cần tăng thể lực, sức bền và sự dẻo dai',
+      'Phụ huynh muốn con rèn phản xạ, tự tin và kỷ luật vận động',
+      'Con thích vận động mạnh mẽ, năng động, có mục tiêu rõ ràng',
+    ],
+    benefits: [
+      { glyph: '🥊', color: 'sky', title: 'Sức bền & thể lực', desc: 'Bài boxing nhịp cao cải thiện sức bền tim mạch và thể lực toàn thân theo từng tuần.' },
+      { glyph: '💪', color: 'brand', title: 'Sức mạnh toàn thân', desc: 'Phối hợp tay – chân – core trong từng cú đấm, phát triển sức mạnh cân đối, an toàn.' },
+      { glyph: '⚡', color: 'lime', title: 'Phản xạ & nhanh nhẹn', desc: 'Bài tập né – đỡ – ra đòn rèn tốc độ phản xạ và khả năng tập trung của con.' },
+      { glyph: '🛡️', color: 'leaf', title: 'Tự vệ an toàn', desc: 'Kỹ năng tự vệ cơ bản trong môi trường có kiểm soát, không đối kháng gây chấn thương.' },
+    ],
+    approach: [
+      'BoxingKid không phải đấm bốc thi đấu. Toàn bộ bài tập dùng pad, bao cát và động tác phù hợp thể chất trẻ — tập trung vào kỹ thuật đúng, thể lực và niềm vui vận động, không đối kháng trực tiếp giữa các con.',
+      'HLV nhiều năm làm việc với trẻ em đánh giá thể lực đầu khoá, xếp nhóm theo lứa tuổi và tăng cường độ từ từ — an toàn cho hệ cơ xương đang phát triển, theo sát từng con qua mỗi buổi.',
+    ],
+    phases: [
+      { label: 'Tuần 1–2', title: 'Làm quen & nền tảng', desc: 'Học tư thế đứng, di chuyển và các đòn cơ bản; đánh giá thể lực đầu khoá.' },
+      { label: 'Tuần 3–8', title: 'Xây thể lực & kỹ thuật', desc: 'Tổ hợp đòn, bài tập sức bền – sức mạnh tăng dần, cải thiện phản xạ.' },
+      { label: 'Tuần 9+', title: 'Phát triển & tự tin', desc: 'Bài phối hợp phức tạp hơn, nâng thể lực và sự tự tin; theo dõi tiến bộ theo khoá.' },
+    ],
+    measure: {
+      title: 'Đo bằng số liệu, không nói suông',
+      desc: 'Đầu và cuối mỗi khoá, FitCity đo các chỉ số vận động (sức bền, sức mạnh, tốc độ phản xạ) — báo cáo tiến bộ gửi phụ huynh.',
+      before: 'Thể lực đầu khoá',
+      after: 'Sau 12 tuần',
+    },
+    faq: [
+      { q: 'Con học boxing có bị thương không?', a: 'BoxingKid tập với pad và bao cát, không đối kháng trực tiếp giữa các con, có HLV theo sát và trang bị bảo hộ — ưu tiên an toàn tuyệt đối.' },
+      { q: 'Con mấy tuổi thì tập được?', a: 'BoxingKid nhận trẻ từ 6 đến 16 tuổi, chia nhóm theo lứa để bài tập phù hợp thể chất từng con.' },
+      { q: 'Boxing có hợp với bé gái không?', a: 'Hoàn toàn hợp. Đây là bài tập thể lực và phản xạ tuyệt vời cho cả bé trai lẫn bé gái, giúp con khoẻ và tự tin hơn.' },
     ],
   },
   pilateskid: {
@@ -132,7 +168,7 @@ export const PROGRAM_LOCALE: Record<string, ProgramLocale> = {
 
 const FALLBACK: ProgramLocale = {
   accent: 'lime',
-  heroLead: 'Chương trình vận động thiết kế riêng cho trẻ 5–16 tuổi, an toàn và có HLV theo sát.',
+  heroLead: 'Chương trình vận động thiết kế riêng cho trẻ 6–16 tuổi, an toàn và có HLV theo sát.',
   forWho: ['Con cần môi trường vận động an toàn, vui và hiệu quả'],
   benefits: [],
   approach: [],

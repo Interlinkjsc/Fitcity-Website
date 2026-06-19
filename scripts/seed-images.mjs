@@ -21,6 +21,9 @@ const POOL_GAL = ['pose1', 'pose3', 'pose2', 'kiemtra', 'pose4', 'z4', 'staff1',
 
 // Map TƯỜNG MINH cho slot trang chủ + chương trình (ảnh hợp ngữ cảnh từng slot).
 const EXPLICIT = {
+  // Logo wordmark THẬT từ web cũ (fit-favicon: chữ FIT trắng/cam + CITY trắng/xanh).
+  // Nguồn: https://static.ladipage.net/5938d6181deeeec1a5d3ffaf/fit-favicon-20241102060702-c9ork.png
+  'brand-logo': 'favicon',
   // Hero collage 6 tile — ảnh trẻ tập THẬT (không dùng graphic chữ).
   'hero-1': 'z4',       // GymKid (tập luyện phòng gym)
   'hero-2': 'pose2',    // Bật nhảy (đu xà)
@@ -31,14 +34,17 @@ const EXPLICIT = {
   'home-featured': 'z5',          // chi nhánh nổi bật — không gian phòng tập
   'home-pose-before': 'cond-spine', // tư thế trước — khám cột sống
   'home-pose-after': 'g3',          // tư thế sau — đứng thẳng (lưới đo)
-  // Chương trình
-  'program-gymkid': 'pose2',
+  // Chương trình — ảnh lớp THẬT từ web cũ.
+  'program-gymkid': 'pose1',          // coach + trẻ tập gym
   'program-gymkid-before': 'cond-suydd',
   'program-gymkid-after': 'g5',
-  'program-pilateskid': 'pose3',
+  // BoxingKid = nội dung MỚI (web cũ chưa có) → KHÔNG có ảnh boxing thật.
+  // Để trống có chủ đích → slotImg trả undefined → card hiện PLACEHOLDER rõ ràng.
+  // 'program-boxingkid': (chưa có ảnh thật — chờ chủ nhân cấp)
+  'program-pilateskid': 'pose3',      // pilates bóng + vòng
   'program-pilateskid-before': 'cond-beophi',
   'program-pilateskid-after': 'g7',
-  'program-chinh-tu-the': 'pose1',
+  'program-chinh-tu-the': 'pose2',    // pilates cadillac (lộ trình chỉnh tư thế)
   'program-chinh-tu-the-before': 'cond-spine',
   'program-chinh-tu-the-after': 'g6',
 };

@@ -1,12 +1,15 @@
 ---
 import { href } from '../lib/href';
 import Button from './Button.astro';
-// Menu theo teardown Phive (mục C): Trang chủ · Chương trình · Lịch lớp · Chi nhánh · Cẩm nang.
+import { slotImg } from '../lib/images';
+// Logo wordmark THẬT (slot images/brand/logo.webp) — dashboard ghi đè được; thiếu → fallback F-badge.
+const logo = slotImg('images/brand/logo.webp');
+// Menu: Trang chủ · Chương trình · Lịch lớp · Hệ thống cơ sở · Cẩm nang (anh Quân: "chi nhánh"→"Hệ thống cơ sở").
 const links = [
   { href: '/', label: 'Trang chủ' },
   { href: '/#chuong-trinh', label: 'Chương trình' },
   { href: '/lich-hoc', label: 'Lịch lớp' },
-  { href: '/#chi-nhanh', label: 'Chi nhánh' },
+  { href: '/#chi-nhanh', label: 'Hệ thống cơ sở' },
   { href: '/blog', label: 'Cẩm nang' },
 ];
 ---
@@ -16,9 +19,15 @@ const links = [
   class="fixed top-0 inset-x-0 z-50 transition-all duration-300 ease-phive bg-night/70 backdrop-blur-md border-b border-transparent data-[scrolled=true]:bg-night/90 data-[scrolled=true]:border-night-line"
 >
   <div class="wrap flex items-center justify-between h-[72px]">
-    <a href={href('/')} class="flex items-center gap-2.5 font-display text-2xl uppercase tracking-wide text-white">
-      <span class="w-9 h-9 rounded-full grid place-items-center text-forest text-base bg-lime font-sans font-extrabold">F</span>
-      Fit<span class="text-lime">City</span>
+    <a href={href('/')} aria-label="FitCity — trang chủ" class="flex items-center gap-2.5 font-display text-2xl uppercase tracking-wide text-white">
+      {logo ? (
+        <img src={logo} alt="FitCity" width="256" height="109" class="h-9 w-auto" decoding="async" />
+      ) : (
+        <>
+          <span class="w-9 h-9 rounded-full grid place-items-center text-forest text-base bg-lime font-sans font-extrabold">F</span>
+          Fit<span class="text-lime">City</span>
+        </>
+      )}
     </a>
 
     <nav class="hidden md:flex gap-8 font-semibold text-[15px] text-cloud">

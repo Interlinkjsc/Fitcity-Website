@@ -55,13 +55,13 @@ Nếu thấy bất thường rõ, nên cho con kiểm tra chuyên môn. Xem thê
 
 ## Can thiệp đúng cách: vận động có chủ đích
 
-Tin tốt: ở độ tuổi 5–16, xương còn mềm và **rất đáp ứng với vận động đúng**. Nguyên tắc can thiệp:
+Tin tốt: ở độ tuổi 6–16, xương còn mềm và **rất đáp ứng với vận động đúng**. Nguyên tắc can thiệp:
 
 - **Tăng cường nhóm cơ yếu** (cơ lưng giữa, cơ core) và **giãn nhóm cơ co rút** (ngực, hông).
 - **Rèn nhận thức cơ thể** — con tự cảm nhận và tự sửa tư thế, thay vì bị nhắc liên tục.
 - **Đo lường trước–sau** — đánh giá độ cong, cân bằng vai, tầm vận động đầu và cuối khoá.
 
-Đây chính là triết lý chương trình [Chỉnh tư thế](/chuong-trinh/chinh-tu-the) tại FitCity, kết hợp cùng [GymKid](/chuong-trinh/gymkid) (nền tảng thể lực) và [PilatesKid](/chuong-trinh/pilateskid) (kiểm soát core & cột sống). Bạn có thể tìm lớp gần nhà trong [hệ thống 11 chi nhánh](/chi-nhanh) hoặc [đăng ký một buổi học thử miễn phí](/dang-ky) để được đánh giá tư thế cho con.
+Đây chính là triết lý chương trình [Chỉnh tư thế](/chuong-trinh/chinh-tu-the) tại FitCity, kết hợp cùng [GymKid](/chuong-trinh/gymkid) (nền tảng thể lực) và [PilatesKid](/chuong-trinh/pilateskid) (kiểm soát core & cột sống). Bạn có thể tìm lớp gần nhà trong [hệ thống 11 cơ sở](/chi-nhanh) hoặc [đăng ký một buổi học thử miễn phí](/dang-ky) để được đánh giá tư thế cho con.
 
 ## Khi nào nên gặp chuyên gia
 

@@ -44,7 +44,7 @@ Tùy mức độ, bác sĩ sẽ chỉ định theo dõi, tập luyện, đeo áo
 - Cải thiện tầm vận động và nhận thức tư thế trong không gian.
 - Rèn hô hấp và kiểm soát core — nền tảng của các phương pháp như Schroth hay Pilates trị liệu.
 
-Chương trình [Chỉnh tư thế](/chuong-trinh/chinh-tu-the) tại FitCity tiếp nhận trẻ có vẹo nhẹ **theo hướng hỗ trợ, phối hợp cùng chỉ định bác sĩ** — luôn đo cân bằng vai và tầm vận động trước–sau. Phụ huynh có thể [đăng ký đánh giá](/dang-ky) hoặc tới [chi nhánh gần nhà](/chi-nhanh) để trao đổi trực tiếp với HLV.
+Chương trình [Chỉnh tư thế](/chuong-trinh/chinh-tu-the) tại FitCity tiếp nhận trẻ có vẹo nhẹ **theo hướng hỗ trợ, phối hợp cùng chỉ định bác sĩ** — luôn đo cân bằng vai và tầm vận động trước–sau. Phụ huynh có thể [đăng ký đánh giá](/dang-ky) hoặc tới [cơ sở gần nhà](/chi-nhanh) để trao đổi trực tiếp với HLV.
 
 ## Thông điệp cho phụ huynh
 

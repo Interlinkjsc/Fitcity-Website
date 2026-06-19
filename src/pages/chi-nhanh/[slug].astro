@@ -33,12 +33,12 @@ const related =
   branches[(idx + 1) % branches.length];
 
 // Bộ lọc lịch học theo chương trình.
-const PROGRAMS = ['GymKid', 'PilatesKid', 'Chỉnh tư thế'];
+const PROGRAMS = ['GymKid', 'BoxingKid', 'PilatesKid'];
 const DAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 const progColor: Record<string, 'brand' | 'leaf' | 'sky'> = {
   GymKid: 'brand',
+  BoxingKid: 'sky',
   PilatesKid: 'leaf',
-  'Chỉnh tư thế': 'sky',
 };
 
 // Bản đồ: tìm theo tên + quận (chưa có toạ độ thật trong branches.json).
@@ -77,7 +77,7 @@ const schema = [
 ---
 <Base
   title={`${branch.name} — Lớp vận động & chỉnh tư thế trẻ em | FitCity`}
-  description={`${branch.name} (${branch.district}, ${branch.city}): ${loc.intro} GymKid · PilatesKid · chỉnh tư thế cho trẻ 5–16 tuổi.`}
+  description={`${branch.name} (${branch.district}, ${branch.city}): ${loc.intro} GymKid · BoxingKid · PilatesKid cho trẻ 6–16 tuổi.`}
   schema={schema}
 >
   <!-- PROMO BANNER -->
@@ -200,14 +200,14 @@ const schema = [
   <!-- RELATED branch card (teardown #7) -->
   {related && (
     <SectionShell tone="night" pad="md">
-      <span class="eyebrow" data-reveal>Chi nhánh gần bạn</span>
+      <span class="eyebrow" data-reveal>Cơ sở gần bạn</span>
       <a href={href(`/chi-nhanh/${related.slug}`)} class="card-dark group mt-5 grid md:grid-cols-[1fr_auto] items-center gap-6 p-7 hover:border-lime transition" data-reveal>
         <div>
           <div class="text-xs font-bold uppercase tracking-wider text-lime">{related.city}</div>
           <h3 class="text-2xl font-extrabold mt-1">{related.name}</h3>
           <p class="text-cloud mt-1">{related.district} · {related.metric}</p>
         </div>
-        <span class="font-bold text-lime text-[15px] group-hover:translate-x-1 transition-transform">Xem chi nhánh →</span>
+        <span class="font-bold text-lime text-[15px] group-hover:translate-x-1 transition-transform">Khám phá ngay →</span>
       </a>
     </SectionShell>
   )}

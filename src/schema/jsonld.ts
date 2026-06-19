@@ -9,7 +9,7 @@ export function organizationSchema() {
     name: 'FitCity',
     url: SITE,
     description:
-      'Hệ thống lớp vận động & chỉnh tư thế cho trẻ 5–16 tuổi tại Hà Nội và TP.HCM.',
+      'Hệ thống lớp vận động & chỉnh tư thế cho trẻ 6–16 tuổi tại Hà Nội và TP.HCM.',
     areaServed: ['Hà Nội', 'Thành phố Hồ Chí Minh'],
   };
 }
@@ -76,7 +76,7 @@ export function programServiceSchema(p: ProgramLike) {
     description: p.summary,
     provider: { '@id': `${SITE}/#organization` },
     areaServed: ['Hà Nội', 'Thành phố Hồ Chí Minh'],
-    audience: { '@type': 'PeopleAudience', suggestedMinAge: 5, suggestedMaxAge: 16 },
+    audience: { '@type': 'PeopleAudience', suggestedMinAge: 6, suggestedMaxAge: 16 },
     url: `${SITE}/chuong-trinh/${p.slug}/`,
   };
 }

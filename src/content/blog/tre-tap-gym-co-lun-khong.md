@@ -50,6 +50,6 @@ Tập luyện không kéo xương dài ra, nhưng giúp con đạt chiều cao t
 - Ưu tiên **kỹ thuật và biên độ đúng** hơn là số cân nặng.
 - Luôn có **HLV được đào tạo cho trẻ em** giám sát.
 
-Đây chính là cách [GymKid](/chuong-trinh/gymkid) tại FitCity vận hành: bài tập theo lứa tuổi, nền tảng thể lực và tư thế, HLV chuyên trẻ em giám sát từng buổi. Phụ huynh có thể [đăng ký học thử miễn phí](/dang-ky) để xem con tập thực tế, hoặc tìm [chi nhánh gần nhà](/chi-nhanh).
+Đây chính là cách [GymKid](/chuong-trinh/gymkid) tại FitCity vận hành: bài tập theo lứa tuổi, nền tảng thể lực và tư thế, HLV chuyên trẻ em giám sát từng buổi. Phụ huynh có thể [đăng ký học thử miễn phí](/dang-ky) để xem con tập thực tế, hoặc tìm [cơ sở gần nhà](/chi-nhanh).
 
 > Câu hỏi đúng không phải "tập gym có lùn không", mà là "con đang vận động đúng cách và đủ chưa".

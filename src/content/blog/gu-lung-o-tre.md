@@ -52,6 +52,6 @@ Quan trọng không kém: **chỉnh bàn học** đúng chiều cao và nhắc c
 
 Bài tập tại nhà phù hợp với gù lưng tư thế nhẹ. Nếu lưng con gù rõ và **không thẳng lại được** khi cố duỗi, hoặc tiến triển nhanh, hãy cho con khám để loại trừ gù do cấu trúc (Scheuermann).
 
-Tại FitCity, chương trình [Chỉnh tư thế](/chuong-trinh/chinh-tu-the) và [PilatesKid](/chuong-trinh/pilateskid) được thiết kế đúng theo nguyên tắc "khoẻ cơ lưng – mở ngực – rèn nhận thức tư thế", có đo độ cong và cân bằng vai trước–sau. Phụ huynh có thể [đăng ký buổi đánh giá miễn phí](/dang-ky) hoặc tìm [chi nhánh gần nhà](/chi-nhanh).
+Tại FitCity, chương trình [Chỉnh tư thế](/chuong-trinh/chinh-tu-the) và [PilatesKid](/chuong-trinh/pilateskid) được thiết kế đúng theo nguyên tắc "khoẻ cơ lưng – mở ngực – rèn nhận thức tư thế", có đo độ cong và cân bằng vai trước–sau. Phụ huynh có thể [đăng ký buổi đánh giá miễn phí](/dang-ky) hoặc tìm [cơ sở gần nhà](/chi-nhanh).
 
 Đọc thêm cẩm nang tổng quan: [Chỉnh tư thế cho trẻ](/blog/chinh-tu-the-cho-tre).

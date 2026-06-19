@@ -44,4 +44,4 @@ Cả hai đều **không kéo dài xương**, nhưng đều hỗ trợ con đạ
 
 ## Vẫn chưa chắc? Hãy để con thử
 
-Cách tốt nhất để chọn là cho con **trải nghiệm thực tế**. FitCity có buổi [học thử miễn phí](/dang-ky) cho cả hai chương trình, kèm đánh giá tư thế để HLV tư vấn lớp phù hợp nhất. Xem [lịch lớp các chi nhánh](/lich-hoc) hoặc tìm [chi nhánh gần nhà](/chi-nhanh) để bắt đầu.
+Cách tốt nhất để chọn là cho con **trải nghiệm thực tế**. FitCity có buổi [học thử miễn phí](/dang-ky) cho cả hai chương trình, kèm đánh giá tư thế để HLV tư vấn lớp phù hợp nhất. Xem [lịch lớp các cơ sở](/lich-hoc) hoặc tìm [cơ sở gần nhà](/chi-nhanh) để bắt đầu.

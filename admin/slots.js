@@ -19,6 +19,10 @@ export function buildSlots() {
   const programs = readJson('src/data/programs.json');
   const slots = [];
 
+  // ── Thương hiệu ────────────────────────────────────────────
+  // Logo wordmark FitCity (Nav + Footer). Tỉ lệ ngang ~ 256x109.
+  slots.push({ id: 'brand-logo', label: 'Logo FitCity (wordmark)', group: 'Thương hiệu', ratio: '256/109', maxW: 512, file: 'images/brand/logo.webp' });
+
   // ── Trang chủ ──────────────────────────────────────────────
   HERO_TILES.forEach((label, i) => {
     slots.push({

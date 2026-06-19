@@ -52,6 +52,6 @@ Càng nhiều câu "không", càng nên cho con [đánh giá tư thế](/dang-ky
 
 ## Phát hiện rồi thì sao
 
-Bước đầu luôn là điều chỉnh môi trường: bàn ghế đúng chiều cao, giảm thời gian cúi màn hình, khuyến khích vận động. Nếu dấu hiệu rõ, chương trình [Chỉnh tư thế](/chuong-trinh/chinh-tu-the) tại FitCity có thể đánh giá và đưa lộ trình vận động phù hợp — đo trước–sau để thấy tiến bộ bằng số liệu. Tìm [chi nhánh gần nhà](/chi-nhanh) để bắt đầu.
+Bước đầu luôn là điều chỉnh môi trường: bàn ghế đúng chiều cao, giảm thời gian cúi màn hình, khuyến khích vận động. Nếu dấu hiệu rõ, chương trình [Chỉnh tư thế](/chuong-trinh/chinh-tu-the) tại FitCity có thể đánh giá và đưa lộ trình vận động phù hợp — đo trước–sau để thấy tiến bộ bằng số liệu. Tìm [cơ sở gần nhà](/chi-nhanh) để bắt đầu.
 
 Đọc thêm cẩm nang tổng quan: [Chỉnh tư thế cho trẻ](/blog/chinh-tu-the-cho-tre).

@@ -11,7 +11,7 @@
      overflow-x-hidden = chặn scroll ngang khi chữ KHỔNG LỒ / tile collage tràn mép trên mobile. */
   body { @apply font-sans text-white bg-night antialiased overflow-x-hidden; }
   h1, h2, h3 { @apply tracking-tight; }
-  ::selection { background: #c3d500; color: #004125; }
+  ::selection { background: #EC6B25; color: #016F44; }
 }
 
 @layer components {
@@ -40,13 +40,13 @@
   /* viền chữ rỗng (outline) cho biến tấu band */
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 2px #c3d500;
+    -webkit-text-stroke: 2px #EC6B25;
   }
 
-  /* wavy-line trang trí cam (#ec6d34) — dùng trên BLOCK FOREST (đúng ảnh 2 Bill gửi). */
+  /* wavy-line trang trí cam (#EC6B25) — dùng trên BLOCK FOREST (xanh brand). */
   .wavy {
     height: 14px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='14' viewBox='0 0 80 14'%3E%3Cpath d='M0 7 Q10 0 20 7 T40 7 T60 7 T80 7' fill='none' stroke='%23ec6d34' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='14' viewBox='0 0 80 14'%3E%3Cpath d='M0 7 Q10 0 20 7 T40 7 T60 7 T80 7' fill='none' stroke='%23EC6B25' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat: repeat-x;
     background-position: center;
   }

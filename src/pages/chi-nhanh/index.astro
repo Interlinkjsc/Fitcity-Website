@@ -20,21 +20,21 @@ const byCity = cities.map((city) => ({
 
 const crumb = [
   { name: 'Trang chủ', path: '/' },
-  { name: 'Chi nhánh', path: '/chi-nhanh/' },
+  { name: 'Hệ thống cơ sở', path: '/chi-nhanh/' },
 ];
 const schema = [organizationSchema(), breadcrumbSchema(crumb)];
 ---
 <Base
-  title="11 chi nhánh FitCity tại Hà Nội & TP.HCM | Lớp vận động trẻ em"
-  description="Hệ thống 11 chi nhánh FitCity — lớp GymKid, PilatesKid & chỉnh tư thế cho trẻ 5–16 tuổi tại Hà Nội và TP.HCM. Chọn chi nhánh gần nhà bạn."
+  title="11 cơ sở FitCity tại Hà Nội & TP.HCM | Lớp vận động trẻ em"
+  description="Hệ thống 11 cơ sở FitCity — lớp GymKid, BoxingKid & PilatesKid cho trẻ 6–16 tuổi tại Hà Nội và TP.HCM. Chọn cơ sở gần nhà bạn."
   schema={schema}
 >
   <!-- HERO band KHỔNG LỒ -->
   <section class="bg-night overflow-hidden">
     <div class="wrap pt-10 md:pt-14 pb-12 md:pb-16">
       <Reveal><Breadcrumb items={crumb} tone="dark" class="mb-8" /></Reveal>
-      <Reveal as="span" class="eyebrow">Hệ thống chi nhánh</Reveal>
-      <Reveal as="h1" delay={70} class="mt-3 huge text-lime">11 CHI NHÁNH</Reveal>
+      <Reveal as="span" class="eyebrow">Hệ thống cơ sở</Reveal>
+      <Reveal as="h1" delay={70} class="mt-3 huge text-lime">HỆ THỐNG CƠ SỞ</Reveal>
       <Reveal as="p" delay={140} class="mt-6 max-w-[620px] text-lg md:text-xl text-cloud">
         Phủ khắp Hà Nội &amp; TP.HCM — luôn có một FitCity gần nhà bạn, tiện đưa đón con sau giờ học.
       </Reveal>
@@ -45,7 +45,7 @@ const schema = [organizationSchema(), breadcrumbSchema(crumb)];
     <SectionShell tone={gi % 2 === 0 ? 'soft' : 'forest'} pad="md">
       <div class="flex items-end justify-between gap-4 mb-8">
         <h2 class="font-extrabold tracking-tight text-[clamp(24px,3.4vw,40px)]" data-reveal>
-          {group.city} <span class="text-mut text-base font-bold align-middle">· {group.list.length} chi nhánh</span>
+          {group.city} <span class="text-mut text-base font-bold align-middle">· {group.list.length} cơ sở</span>
         </h2>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -58,7 +58,7 @@ const schema = [organizationSchema(), breadcrumbSchema(crumb)];
                 <h3 class="text-xl font-extrabold mt-1">{b.name}</h3>
                 <p class="text-sm text-cloud mt-2">{loc.landmark}</p>
                 <p class="text-xs text-mut mt-3">{b.metric}</p>
-                <span class="inline-block mt-4 font-bold text-lime text-[15px] group-hover:translate-x-1 transition-transform">Xem chi nhánh →</span>
+                <span class="inline-block mt-4 font-bold text-lime text-[15px] group-hover:translate-x-1 transition-transform">Khám phá ngay →</span>
               </a>
             </Reveal>
           );
@@ -70,12 +70,12 @@ const schema = [organizationSchema(), breadcrumbSchema(crumb)];
   <!-- CTA -->
   <section id="dang-ky" class="scroll-mt-20 bg-lime text-forest overflow-hidden">
     <div class="wrap py-16 md:py-24 text-center flex flex-col items-center">
-      <h2 class="huge-md text-forest" data-reveal>CHỌN<br />CHI NHÁNH</h2>
+      <h2 class="huge-md text-forest" data-reveal>CHỌN<br />CƠ SỞ</h2>
       <p class="mt-5 max-w-[560px] text-lg font-medium text-forest/80" data-reveal style="--reveal-delay:120ms">
-        Chưa biết chi nhánh nào tiện? Để lại số điện thoại — FitCity tư vấn nơi gần nhà bạn nhất.
+        Chưa biết cơ sở nào tiện? Để lại số điện thoại — FitCity tư vấn nơi gần nhà bạn nhất.
       </p>
       <div class="mt-8" data-reveal style="--reveal-delay:200ms">
-        <a href="tel:19000000" class="btn btn-dark text-base px-8 py-4">Đăng ký học thử →</a>
+        <a href="tel:0904554333" class="btn btn-dark text-base px-8 py-4">Đăng ký học thử →</a>
       </div>
     </div>
   </section>
