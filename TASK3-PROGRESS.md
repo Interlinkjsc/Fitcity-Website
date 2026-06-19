@@ -58,27 +58,54 @@ curl http://localhost:4321/healthz
 - `wrangler pages dev dist --d1 DB=fitcity` dùng miniflare state riêng (`.wrangler/state/v3/d1/miniflare-D1DatabaseObject/`) — cần apply migration SQL trực tiếp vào sqlite file đó hoặc rebuild trước khi chạy
 - `slotImg()` trong `images.ts` dùng `node:fs` → chỉ chạy ở build time, externalize trong vite.ssr
 
-## T3.2 — Việc làm tiếp (Content layer)
+## T3.2 DONE (2026-06-20)
 
-Mục tiêu: refactor các trang SSR đọc từ D1 thay vì json tĩnh.
+### Đã làm
 
-### Ưu tiên:
-1. `src/pages/index.astro` — đọc `branches` + `programs` + `settings` từ D1
-2. `src/pages/chi-nhanh/index.astro` — danh sách branches từ D1
-3. `src/pages/dang-ky.astro` + `src/pages/lich-hoc.astro` — settings từ D1 (hotline, etc.)
+**T3.2a — Data-access layer `src/lib/db.ts`**
+- Type: `Branch` (với `geo`, `type` derived) + `Program` (`age AS ages`) + `Setting`
+- Hàm: `getSettings(db)`, `getBranches(db)`, `getBranch(db, slug)`, `getPrograms(db)`, `getProgram(db, slug)`
+- `import type { D1Database } from '@cloudflare/workers-types'`
+- TypeScript build pass, compatible với `branchSchema()` + `programServiceSchema()` trong jsonld.ts
 
-### Pattern SSR đọc D1:
-```astro
----
-const env = (Astro.locals as { runtime?: { env: { DB: D1Database } } }).runtime?.env;
-const branches = await env.DB.prepare('SELECT * FROM branches ORDER BY sort').all();
----
+**T3.2b — Migration 0002 + seed**
+- `migrations/0002_branches_programs_extra.sql`: thêm `district/hours/metric/coach` cho branches; `summary/accent/ages` cho programs
+- `scripts/seed-d1-local.mjs`: đọc branches.json + programs.json → INSERT OR REPLACE vào D1 local qua tmp SQL file
+- Kết quả verify: branches = 11, programs = 4 ✓
+
+**T3.2c — Refactor trang đọc D1 (SSR, prerender=false)**
+- `src/pages/index.astro`: `export const prerender = false`, `getBranches + getPrograms`
+- `src/pages/chi-nhanh/index.astro`: `export const prerender = false`, `getBranches`
+- `src/pages/chi-nhanh/[slug].astro`: XÓA `prerender=true + getStaticPaths`, SSR slug lookup, 404 nếu không tìm thấy
+- `src/pages/chuong-trinh/[program].astro`: XÓA `prerender=true + getStaticPaths`, SSR program lookup, 404 nếu không tìm thấy
+- `src/pages/lich-hoc.astro`: `export const prerender = false`, `getBranches`
+- `slotImg()` giữ nguyên trong SSR pages: CF worker trả `undefined` (node:fs/existsSync=false) → MediaFrame placeholder. T3.3 sẽ thay bằng R2 URL.
+- json tĩnh (`branches.json`, `programs.json`) GIỮ NGUYÊN làm nguồn seed, không xóa.
+- Blog pages (`/blog/*`) vẫn `prerender = true` từ markdown content collection — KHÔNG đụng.
+
+**T3.2d — Test verify**
+- `npm run build` PASS (zero TypeScript errors)
+- `curl /chi-nhanh/hoang-cau` → 200, title "FitCity Hoàng Cầu", meta "P. Ô Chợ Dừa, Hà Nội" — data từ D1 ✓
+- `curl /chuong-trinh/gymkid` → 200, title "GymKid — Vận động & phát triển chiều cao", summary từ D1 ✓
+- `curl /chi-nhanh/unknown-slug` → 404 ✓
+- `curl /chuong-trinh/nonexistent` → 404 ✓
+
+### Lệnh dev local
+
+```bash
+# Apply migration + seed D1 local
+npx wrangler d1 migrations apply fitcity --local
+node scripts/seed-d1-local.mjs
+
+# Verify
+npx wrangler d1 execute fitcity --local --command "SELECT count(*) FROM branches"  # 11
+npx wrangler d1 execute fitcity --local --command "SELECT count(*) FROM programs"  # 4
+
+# Dev server (platformProxy đọc D1 local)
+npm run dev  # :4321
 ```
 
-### Giữ nguyên (prerender từ json):
-- `chi-nhanh/[slug].astro` — GIỮ prerender từ branches.json (T3.2 sẽ chuyển sang D1 dynamic)
-- `chuong-trinh/[program].astro` — tương tự
-- `blog/` — chuyển sang D1 posts (T3.4)
-
-### Seed đầy đủ cần T3.6:
-- `provision.mjs` đọc `src/data/branches.json` + `programs.json` + blog md → INSERT D1
+### Còn lại cho T3.3 (R2 media/gallery)
+- `slotImg()` trong SSR pages hiện trả `undefined` (placeholder) — T3.3 thay bằng `image_key` R2 lookup
+- Media upload + gallery grid cho từng chi nhánh
+- Logo CMS qua R2

@@ -1,9 +1,9 @@
 ---
-// Trang CHƯƠNG TRÌNH pillar ×3 (S5/T5.1) — GymKid · PilatesKid · Chỉnh tư thế.
-// Dark Phive-faithful: title KHỔNG LỒ + E-E-A-T (ai phù hợp · lợi ích · phương pháp · lộ trình
-// · đo trước–sau · FAQ). Sinh từ programs.json + program-content.ts. Service + FAQ + Breadcrumb JSON-LD.
+// Trang CHƯƠNG TRÌNH SSR — đọc D1 theo slug mỗi request, không còn getStaticPaths.
+// Dark Phive-faithful: title KHỔNG LỒ + E-E-A-T. Service + FAQ + Breadcrumb JSON-LD.
+import type { D1Database } from '@cloudflare/workers-types';
 import Base from '../../layouts/Base.astro';
-import programs from '../../data/programs.json';
+import { getPrograms } from '../../lib/db';
 import { programLocale } from '../../lib/program-content';
 import { organizationSchema, programServiceSchema, faqSchema, breadcrumbSchema } from '../../schema/jsonld';
 import { href } from '../../lib/href';
@@ -16,15 +16,19 @@ import Reveal from '../../components/Reveal.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { slotImg } from '../../lib/images';
 
-export const prerender = true;
-export function getStaticPaths() {
-  return programs.map((p) => ({ params: { program: p.slug }, props: { program: p } }));
-}
+export const prerender = false;
 
-const { program } = Astro.props;
+const env = (Astro.locals as { runtime?: { env: { DB: D1Database } } }).runtime?.env;
+if (!env?.DB) return new Response('DB not available', { status: 503 });
+
+const { program: programSlug } = Astro.params;
+const programs = await getPrograms(env.DB);
+const program = programs.find((p) => p.slug === programSlug);
+if (!program) return new Response(null, { status: 404 });
+
 const loc = programLocale(program.slug);
 
-// Ảnh slot chương trình (dashboard ghi đè được) — undefined → MediaFrame hiện placeholder.
+// Ảnh slot chương trình — T3.3 sẽ chuyển sang R2; hiện trả undefined → MediaFrame placeholder.
 const classImg = slotImg(`images/programs/${program.slug}.webp`);
 const beforeImg = slotImg(`images/programs/${program.slug}-before.webp`);
 const afterImg = slotImg(`images/programs/${program.slug}-after.webp`);

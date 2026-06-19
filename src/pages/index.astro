@@ -1,7 +1,7 @@
 ---
+import type { D1Database } from '@cloudflare/workers-types';
 import Base from '../layouts/Base.astro';
-import branches from '../data/branches.json';
-import programs from '../data/programs.json';
+import { getBranches, getPrograms } from '../lib/db';
 import { organizationSchema, websiteSchema } from '../schema/jsonld';
 import { href } from '../lib/href';
 import Button from '../components/Button.astro';
@@ -15,6 +15,16 @@ import HeroCollage from '../components/HeroCollage.astro';
 import BranchCarousel from '../components/BranchCarousel.vue';
 import Icon from '../components/Icon.astro';
 import { slotImg } from '../lib/images';
+
+export const prerender = false;
+
+const env = (Astro.locals as { runtime?: { env: { DB: D1Database } } }).runtime?.env;
+if (!env?.DB) return new Response('DB not available', { status: 503 });
+
+const [branches, programs] = await Promise.all([
+  getBranches(env.DB),
+  getPrograms(env.DB),
+]);
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const featured = branches[0]; // chi nhánh nổi bật
