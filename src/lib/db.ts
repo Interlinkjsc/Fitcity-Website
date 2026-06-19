@@ -42,6 +42,18 @@ export interface Setting {
   value: string;
 }
 
+export interface Post {
+  id: number;
+  slug: string;
+  title: string;
+  excerpt: string;
+  body_md: string;       // nội dung markdown
+  hero_key: string;      // R2 image key (qua mediaUrl)
+  status: 'draft' | 'published';
+  published_at: string | null;  // ISO-8601, null khi draft
+  updated_at: string;           // ISO-8601
+}
+
 export interface Media {
   key: string;          // R2 object key (PK)
   filename: string;
@@ -153,4 +165,113 @@ export async function addMedia(
 export async function deleteMedia(db: D1Database, key: string): Promise<void> {
   // Chỉ xoá index row. Xoá object R2 thật do caller (admin T3.5) lo qua MEDIA.delete(key).
   await db.prepare('DELETE FROM media WHERE key = ?').bind(key).run();
+}
+
+// ─── Posts (blog / cẩm nang) ─────────────────────────────────────────────────
+// body_md = markdown; render → HTML ở page (marked). hero_key = R2 key (mediaUrl).
+
+const POST_COLS = 'id, slug, title, excerpt, body_md, hero_key, status, published_at, updated_at';
+
+/**
+ * List bài viết. Mặc định trả TẤT CẢ (cho admin T3.5); truyền {status:'published'}
+ * để chỉ lấy bài đã đăng (trang /blog public). Sắp mới nhất trước:
+ * published_at DESC (NULL — draft chưa đăng — xuống cuối), rồi updated_at DESC.
+ */
+export async function listPosts(
+  db: D1Database,
+  opts: { status?: 'draft' | 'published' } = {},
+): Promise<Post[]> {
+  const order = 'ORDER BY (published_at IS NULL), published_at DESC, updated_at DESC';
+  const stmt = opts.status
+    ? db.prepare(`SELECT ${POST_COLS} FROM posts WHERE status = ? ${order}`).bind(opts.status)
+    : db.prepare(`SELECT ${POST_COLS} FROM posts ${order}`);
+  const { results } = await stmt.all<Post>();
+  return results ?? [];
+}
+
+export async function getPost(db: D1Database, slug: string): Promise<Post | null> {
+  return db
+    .prepare(`SELECT ${POST_COLS} FROM posts WHERE slug = ?`)
+    .bind(slug)
+    .first<Post>();
+}
+
+export async function createPost(
+  db: D1Database,
+  p: {
+    slug: string;
+    title: string;
+    excerpt?: string;
+    body_md?: string;
+    hero_key?: string;
+    status?: 'draft' | 'published';
+    published_at?: string | null;
+  },
+): Promise<void> {
+  // published_at: nếu publish mà chưa truyền → datetime('now'); draft → NULL.
+  const status = p.status ?? 'draft';
+  const publishedAt =
+    p.published_at !== undefined ? p.published_at : status === 'published' ? null : null;
+  await db
+    .prepare(
+      `INSERT INTO posts (slug, title, excerpt, body_md, hero_key, status, published_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, COALESCE(?, CASE WHEN ? = 'published' THEN datetime('now') ELSE NULL END), datetime('now'))
+       ON CONFLICT(slug) DO UPDATE SET
+         title        = excluded.title,
+         excerpt      = excluded.excerpt,
+         body_md      = excluded.body_md,
+         hero_key     = excluded.hero_key,
+         status       = excluded.status,
+         published_at = excluded.published_at,
+         updated_at   = datetime('now')`,
+    )
+    .bind(
+      p.slug,
+      p.title,
+      p.excerpt ?? '',
+      p.body_md ?? '',
+      p.hero_key ?? '',
+      status,
+      publishedAt,
+      status,
+    )
+    .run();
+}
+
+/** Update theo slug. Chỉ ghi field được truyền (partial). Trả false nếu không có bài. */
+export async function updatePost(
+  db: D1Database,
+  slug: string,
+  patch: Partial<{
+    title: string;
+    excerpt: string;
+    body_md: string;
+    hero_key: string;
+    status: 'draft' | 'published';
+    published_at: string | null;
+  }>,
+): Promise<boolean> {
+  const sets: string[] = [];
+  const vals: (string | null)[] = [];
+  for (const col of ['title', 'excerpt', 'body_md', 'hero_key', 'status', 'published_at'] as const) {
+    if (patch[col] !== undefined) {
+      sets.push(`${col} = ?`);
+      vals.push(patch[col] as string | null);
+    }
+  }
+  // Auto-stamp published_at khi chuyển sang published mà caller chưa set tay.
+  if (patch.status === 'published' && patch.published_at === undefined) {
+    sets.push(`published_at = COALESCE(published_at, datetime('now'))`);
+  }
+  sets.push(`updated_at = datetime('now')`);
+  const res = await db
+    .prepare(`UPDATE posts SET ${sets.join(', ')} WHERE slug = ?`)
+    .bind(...vals, slug)
+    .run();
+  return (res.meta?.changes ?? 0) > 0;
+}
+
+export async function deletePost(db: D1Database, slug: string): Promise<boolean> {
+  const res = await db.prepare('DELETE FROM posts WHERE slug = ?').bind(slug).run();
+  return (res.meta?.changes ?? 0) > 0;
 }
