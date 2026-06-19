@@ -161,3 +161,42 @@ curl http://localhost:4321/media/logo/logo.webp -o /tmp/x.webp && file /tmp/x.we
 - Bảng `posts` đã tạo (T3.1). Cần: data layer posts (list/get) + trang `/blog` list + `/blog/[slug]` detail SSR đọc D1 (hiện blog vẫn prerender từ markdown content collection — sẽ chuyển sang D1).
 - Ảnh hero blog: dùng `hero_key` (R2) qua `mediaUrl()` + Gallery/MediaPicker đã có.
 - T3.6 provision: migrate TOÀN BỘ `public/images/**` → R2 + set image_key/logo_key đúng R2 key (thay giá trị legacy `images/...`).
+
+## T3.4 DONE (2026-06-20) — Blog sống trong D1 (SSR + render markdown)
+
+### Blog chuyển từ content-collection → D1
+Trang blog cũ prerender từ `src/content/blog/*.md` (content collection). T3.4 chuyển sang **đọc bảng `posts` (D1) SSR** (`prerender=false`). Md cũ GIỮ NGUYÊN làm nguồn seed.
+
+**T3.4a — Posts data layer (`src/lib/db.ts`)**
+- Type `Post` (khớp cột: id/slug/title/excerpt/body_md/hero_key/status/published_at/updated_at).
+- `listPosts(db, {status?})` — không truyền status = tất cả (admin T3.5); `{status:'published'}` cho /blog public. Sắp: `(published_at IS NULL), published_at DESC, updated_at DESC` (draft xuống cuối, bài mới lên đầu).
+- `getPost(db, slug)` · `createPost(db, {...})` (UPSERT ON CONFLICT slug, auto-stamp published_at khi publish) · `updatePost(db, slug, patch)` (partial, trả bool theo meta.changes) · `deletePost(db, slug)` (trả bool).
+
+**T3.4b — Trang blog SSR**
+- `src/lib/markdown.ts`: `renderMarkdown(body_md)` qua **`marked`** (dep mới `marked@^14`, gfm, sync) → HTML string cho `set:html`.
+- `src/pages/blog/index.astro`: `prerender=false`, `listPosts({status:'published'})`, bài mới nhất nổi bật + grid. Thumbnail = `mediaUrl(hero_key)` khi có, fallback RoundIcon. Empty-state khi 0 bài.
+- `src/pages/blog/[slug].astro` (THAY `[...slug].astro` cũ — đã xoá): `getPost(slug)`, **404 nếu không có HOẶC status≠published** (draft không lộ). `body_md` → HTML (prose-fc), hero ảnh `mediaUrl(hero_key)`, Article+Breadcrumb schema, "đọc tiếp".
+
+**T3.4c — Seed blog local + verify**
+- `scripts/seed-blog-local.mjs`: đọc `src/content/blog/*.md` (gray-matter frontmatter+body) → UPSERT vào `posts` (idempotent ON CONFLICT slug). slug=filename, title=fm.title, excerpt=fm.description, body_md=body, status=published (trừ fm.draft), published_at=fm.pubDate.
+
+### Verify (astro dev + platformProxy, D1 local)
+- `node scripts/seed-blog-local.mjs` → `SELECT count(*) FROM posts` = **8** (đủ 8 md cũ), all published ✓.
+- `/blog` → 200, hiện 8 bài published, **ẩn bài draft** (chèn draft test → grep 0 trong HTML) ✓.
+- `/blog/gu-lung-o-tre` → 200, markdown render `<h2>`+`<ul>`+`<li>`+`<strong>` ✓.
+- `/blog/chinh-tu-the-cho-tre` → link markdown `[Chỉnh tư thế](/chuong-trinh/chinh-tu-the)` → `<a href>` ✓ (heading/list/link đủ).
+- `/blog/z-draft-test` (draft) → **404** ✓ · `/blog/khong-co-bai-nay` → **404** ✓.
+- `npm run build` PASS (zero TS errors).
+
+### Lệnh dev local
+```bash
+npx wrangler d1 migrations apply fitcity --local   # bảng posts (T3.1)
+node scripts/seed-blog-local.mjs                   # 8 bài md → posts
+npm run dev                                          # :4321
+curl http://localhost:4321/blog                      # list published
+curl http://localhost:4321/blog/gu-lung-o-tre        # detail render markdown
+```
+
+### Còn lại
+- **T3.5 admin**: CRUD posts qua UI (dùng createPost/updatePost/deletePost + MediaPicker chọn hero_key).
+- **T3.6 provision**: đổ md cũ + ảnh hero thật vào D1/R2 remote (seed-blog là bản local; provision migrate toàn bộ).
