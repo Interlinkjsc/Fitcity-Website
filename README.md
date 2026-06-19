@@ -15,6 +15,16 @@ npm run build    # → dist/ (HTML tĩnh)
 npm run preview
 ```
 
+## Provision — bàn giao khách (1 lệnh, idempotent)
+Cắm Cloudflare API token (scope **D1 + Pages**) rồi chạy 1 lệnh → D1 + R2 đầy đủ content + ảnh, deploy là chạy:
+```bash
+CLOUDFLARE_API_TOKEN=... npm run provision      # THẬT: tạo D1+bucket + apply migrations + seed + sync ảnh R2
+npm run provision:local                          # LOCAL miniflare (KHÔNG cần token) — test/dev
+```
+- Đọc creds R2 từ env hoặc `/root/.fitcity-r2-secrets` (Access Key/Secret/endpoint/bucket). **KHÔNG echo secret.**
+- Idempotent: re-run an toàn (INSERT OR REPLACE / ON CONFLICT / kiểm tồn tại). Seed: `src/data/branches.json` (11) + `programs.json` (4) + `src/content/blog/*.md` (8) + settings. Sync ảnh: quét `public/images/**` → R2 (key giữ path `images/...`) + index bảng `media`.
+- Thiếu CF API token (chỉ có token R2) → bỏ tạo D1/bucket (in cảnh báo), vẫn seed/sync nếu hạ tầng có; smoke upload R2 thật chứng minh đường live.
+
 ## Cấu trúc
 - `src/data/` — branches / programs / timetable / reviews (nguồn dữ liệu)
 - `src/layouts/Base.astro` — SEO head + Nav + Footer + motion

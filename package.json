@@ -10,7 +10,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "qa": "node scripts/qa.mjs",
-    "build:qa": "astro build && node scripts/qa.mjs"
+    "build:qa": "astro build && node scripts/qa.mjs",
+    "provision": "node provision.mjs",
+    "provision:local": "node provision.mjs --local"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^11.2.0",

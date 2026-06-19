@@ -245,3 +245,37 @@ npm run build                    # PASS (SSR + admin routes)
 ### Còn lại
 - **T3.6 provision**: tạo D1+R2 remote, đổ toàn bộ branches/programs/posts/ảnh; `wrangler secret put ADMIN_PASSWORD ADMIN_SECRET`.
 - **T3.7 deploy**: Cloudflare Pages + bọc Cloudflare Access trước `/admin` (lớp 2, miễn phí).
+
+## T3.6 DONE (2026-06-20) — ⭐ provision.mjs (setup phát chạy phát)
+
+1 lệnh idempotent để bàn giao khách: cắm CF API token → `npm run provision` → D1+R2 đầy đủ content+ẢNH, deploy là chạy. KHÔNG thao tác tay.
+
+### `provision.mjs` (root project) + `npm run provision` / `provision:local`
+- **Chế độ:** `node provision.mjs --local` (miniflare, KHÔNG cần token) · `node provision.mjs` (THẬT, remote) · `--dry` (chỉ in kế hoạch).
+- **Creds (KHÔNG echo secret):** env > `/root/.fitcity-r2-secrets` (R2 Access Key/Secret/endpoint/bucket + CLOUDFLARE_ACCOUNT_ID) > `.dev.vars` (chỉ local). Chỉ in "đã nạp creds R2".
+- **Idempotent:** settings/branches/programs = `INSERT OR REPLACE`; posts/media = `ON CONFLICT … DO UPDATE`; D1/bucket kiểm tồn tại trước khi tạo; migrations dùng `IF NOT EXISTS` + wrangler theo dõi đã-apply. Re-run cho count y hệt.
+
+**T3.6b — Hạ tầng + schema**
+- Có CF API token (D1/Pages): `wrangler d1 list/create fitcity` → parse `database_id` ghi vào `wrangler.jsonc`; `wrangler r2 bucket list/create fitcity-media`; apply migrations.
+- ⚠️ Token R2-only hiện có KHÔNG tạo được D1/bucket → IN cảnh báo rõ "cần CF API token (D1+Pages)", BỎ tạo, vẫn chạy seed/sync nếu hạ tầng có. `--local` dựng D1/R2 local đầy đủ.
+
+**T3.6c — Seed content → D1**
+- Đọc `src/data/branches.json` (11) + `programs.json` (**4** — file thực có 4, spec ghi 3) + `src/content/blog/*.md` (8, gray-matter) + settings text → INSERT OR REPLACE.
+- ✅ Acceptance (local): `branches=11 · programs=4 · posts=8 · settings=8` (settings có hero_title/footer_text/hotline/email/fb_url + logo keys).
+
+**T3.6d — ⭐ Sync ẢNH → R2 (tự động)**
+- Quét `public/images/**` (104 ảnh thật + logo) → upload theo key giữ path (`images/<grp>/...`) + INSERT OR REPLACE `media(key,filename,bytes,grp)` (grp = thư mục con: branches/programs/home/brand).
+- **Local:** `wrangler r2 object put fitcity-media/<key> --local` (pool 6). **Thật:** S3 PUT qua **AWS SigV4 tự ký bằng `node:crypto`** (KHÔNG thêm dependency `@aws-sdk/*`).
+- ✅ Acceptance (local): R2 local có 104 object (verify `wrangler r2 object get` 1 key → byte khớp 49634, WebP hợp lệ); `SELECT count(*) FROM media` = **104**.
+- ✅ **Smoke THẬT** (creds R2 có): upload 3 ảnh lên bucket `newone` + ListObjectsV2 → 3 object, HTTP 200 → **đường R2 live CHẠY**. Lỗi mạng/creds → cảnh báo, KHÔNG fail task.
+- ⚠️ Lưu ý: `wrangler r2 object list` không tồn tại ở wrangler 3.114 (chỉ get/put/delete) → verify object bằng `get`.
+
+### Lệnh
+```bash
+npm run provision:local                       # local: migrations + seed + sync 104 ảnh + verify
+CLOUDFLARE_API_TOKEN=... npm run provision     # THẬT: tạo D1+bucket + seed + sync R2 (cần token D1+Pages)
+node provision.mjs --dry                       # chỉ in kế hoạch
+```
+
+### Còn lại
+- **T3.7 deploy** (CUỐI): Cloudflare Pages + `wrangler secret put ADMIN_PASSWORD ADMIN_SECRET` + bọc Cloudflare Access trước `/admin`. CẦN **CF API token scope D1+Pages** (token R2-only hiện tại KHÔNG đủ) + **chủ nhân duyệt**.
