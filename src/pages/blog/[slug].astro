@@ -1,0 +1,124 @@
+---
+// Trang BÀI VIẾT cẩm nang — SSR đọc D1 (T3.4). getPost(slug); 404 nếu không có / draft.
+// body_md render → HTML qua marked (prose-fc). hero = mediaUrl(hero_key). Article + Breadcrumb schema.
+import Base from '../../layouts/Base.astro';
+export const prerender = false;
+import { getPost, listPosts } from '../../lib/db';
+import { renderMarkdown } from '../../lib/markdown';
+import { mediaUrl } from '../../lib/media';
+import { organizationSchema, articleSchema, breadcrumbSchema } from '../../schema/jsonld';
+import { href } from '../../lib/href';
+import Button from '../../components/Button.astro';
+import SectionShell from '../../components/SectionShell.astro';
+import Icon from '../../components/Icon.astro';
+import Reveal from '../../components/Reveal.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+
+const { slug } = Astro.params;
+const db = Astro.locals.runtime.env.DB;
+const post = slug ? await getPost(db, slug) : null;
+
+// 404 nếu không tồn tại HOẶC còn draft (chưa published) — bài nháp không lộ public.
+if (!post || post.status !== 'published') {
+  return new Response(null, { status: 404, statusText: 'Not Found' });
+}
+
+const bodyHtml = renderMarkdown(post.body_md);
+const heroUrl = post.hero_key ? mediaUrl(post.hero_key) : null;
+
+const fmtDate = (s?: string | null) =>
+  s ? new Intl.DateTimeFormat('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(s)) : '';
+
+// Bài đọc tiếp: published khác, mới nhất, loại bài hiện tại.
+const all = await listPosts(db, { status: 'published' });
+const moreReads = all.filter((p) => p.slug !== post.slug).slice(0, 3);
+
+const crumb = [
+  { name: 'Trang chủ', path: '/' },
+  { name: 'Cẩm nang', path: '/blog/' },
+  { name: post.title, path: `/blog/${post.slug}/` },
+];
+
+const schema = [
+  organizationSchema(),
+  articleSchema({
+    slug: post.slug,
+    title: post.title,
+    description: post.excerpt,
+    pubDate: post.published_at ? new Date(post.published_at) : new Date(post.updated_at),
+    updatedDate: post.updated_at ? new Date(post.updated_at) : undefined,
+  }),
+  breadcrumbSchema(crumb),
+];
+---
+<Base title={`${post.title} | FitCity`} description={post.excerpt} schema={schema}>
+  <!-- PROMO BANNER -->
+  <div class="bg-lime text-forest text-center text-[13px] font-bold py-2 px-4">
+    <Icon name="gift" class="inline-block align-[-3px] mr-1" /> Học thử miễn phí buổi đầu cho con — <a href={href('/dang-ky')} class="underline underline-offset-2 hover:opacity-70 transition">đăng ký ngay</a>
+  </div>
+
+  <!-- HERO bài -->
+  <section class="bg-night overflow-hidden">
+    <div class="wrap pt-10 md:pt-14 pb-10 md:pb-14">
+      <Reveal><Breadcrumb items={crumb} tone="dark" class="mb-8" /></Reveal>
+      <Reveal as="span" class="eyebrow">Cẩm nang FitCity</Reveal>
+      <Reveal as="h1" delay={70} class="mt-3 font-display uppercase font-normal text-[clamp(34px,6vw,76px)] leading-[0.95] tracking-[-0.01em] text-lime max-w-[15ch]">
+        {post.title}
+      </Reveal>
+      {post.excerpt && <Reveal as="p" delay={140} class="mt-6 max-w-[680px] text-lg text-cloud">{post.excerpt}</Reveal>}
+      <Reveal delay={200} class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-semibold text-mut">
+        <span>{fmtDate(post.published_at)}</span>
+        {post.updated_at && post.updated_at.slice(0, 10) !== (post.published_at ?? '').slice(0, 10) && (
+          <span>· Cập nhật {fmtDate(post.updated_at)}</span>
+        )}
+      </Reveal>
+    </div>
+  </section>
+
+  <!-- HERO ảnh (nếu có) -->
+  {heroUrl && (
+    <div class="bg-night">
+      <div class="wrap pb-4">
+        <img src={heroUrl} alt={post.title} class="w-full max-h-[460px] object-cover rounded-3xl" />
+      </div>
+    </div>
+  )}
+
+  <!-- THÂN BÀI (Markdown → HTML) -->
+  <SectionShell tone="soft" pad="md">
+    <article class="prose-fc max-w-[760px] mx-auto" set:html={bodyHtml} />
+  </SectionShell>
+
+  <!-- ĐỌC TIẾP -->
+  {moreReads.length > 0 && (
+    <SectionShell tone="soft" pad="md">
+      <span class="eyebrow" data-reveal>Đọc tiếp</span>
+      <h2 class="mt-3 font-extrabold tracking-tight text-[clamp(24px,3.4vw,38px)]" data-reveal>Bài cẩm nang khác</h2>
+      <div class="grid sm:grid-cols-3 gap-5 mt-8">
+        {moreReads.map((p, i) => (
+          <Reveal delay={i * 80}>
+            <a href={href(`/blog/${p.slug}`)} class="card-dark group flex flex-col h-full p-6 hover:border-lime hover:-translate-y-1">
+              <h3 class="text-[17px] font-bold leading-snug flex-1">{p.title}</h3>
+              <span class="inline-block mt-4 font-bold text-lime text-sm group-hover:translate-x-1 transition-transform">Đọc →</span>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </SectionShell>
+  )}
+
+  <!-- CLOSING KHỔNG LỒ (block lime) -->
+  <section class="bg-lime text-forest overflow-hidden">
+    <div class="wrap py-20 md:py-28 text-center flex flex-col items-center">
+      <span class="inline-block text-[13px] font-bold tracking-[0.18em] uppercase text-forest/70" data-reveal>Cho con bắt đầu</span>
+      <h2 class="huge-md text-forest mt-4" data-reveal>HỌC THỬ MIỄN PHÍ</h2>
+      <p class="mt-5 max-w-[620px] text-lg md:text-xl font-medium text-forest/80" data-reveal style="--reveal-delay:120ms">
+        Đăng ký một buổi học thử — đội ngũ FitCity đánh giá tư thế và tư vấn lộ trình phù hợp với con.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3" data-reveal style="--reveal-delay:200ms">
+        <a href={href('/dang-ky')} class="btn btn-dark text-base px-8 py-4">Đăng ký học thử →</a>
+        <a href={href('/blog')} class="btn btn-dark text-base px-8 py-4 !bg-transparent !text-forest border-[1.5px] border-forest/30 hover:border-forest">Về trang cẩm nang</a>
+      </div>
+    </div>
+  </section>
+</Base>
