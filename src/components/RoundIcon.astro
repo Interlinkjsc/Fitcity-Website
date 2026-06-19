@@ -16,6 +16,6 @@ const bg = {
 }[color];
 const dim = { sm: 'w-12 h-12 text-xl', md: 'w-16 h-16 text-2xl', lg: 'w-24 h-24 text-4xl' }[size];
 ---
-<span class={`inline-grid place-items-center rounded-full font-bold shrink-0 ${bg} ${dim} ${extra}`.trim()}>
+<span class={`inline-grid place-items-center rounded-full font-bold shrink-0 [&>svg]:w-[58%] [&>svg]:h-[58%] ${bg} ${dim} ${extra}`.trim()}>
   {glyph}<slot />
 </span>

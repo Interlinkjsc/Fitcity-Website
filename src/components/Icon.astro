@@ -2,20 +2,8 @@
 // Icon (FITCITY-2/T2.1) — bộ icon LINE đơn sắc tự vẽ, ăn currentColor (kế thừa màu badge brand).
 // KHÔNG dùng thư viện icon (giữ build nhẹ). viewBox 0 0 24 24, stroke 1.5.
 // Phủ HẾT emoji đang dùng trên site (xem program-content / contact / blog hero / hero collage).
-export type IconName =
-  | 'growth' | 'strength' | 'gymnast' | 'shield' | 'boxing-glove' | 'bolt'
-  | 'lotus' | 'spine' | 'balance' | 'leaf' | 'posture' | 'target' | 'sprout'
-  | 'chart' | 'pin' | 'clock' | 'phone' | 'gift' | 'check' | 'search'
-  | 'turtle' | 'bow' | 'xray' | 'rocket' | 'kid';
-
-interface Props {
-  name: IconName;
-  class?: string;
-}
-const { name, class: extra = '' } = Astro.props;
-
 // Mỗi icon = chuỗi path/shape tối giản. currentColor + stroke 1.5 set ở <svg>.
-const PATHS: Record<IconName, string> = {
+const PATHS = {
   // tăng trưởng — mũi tên đi lên qua các điểm
   growth: '<path d="M4 17l5-5 3 3 7-7"/><path d="M15 8h5v5"/>',
   // sức mạnh — cánh tay gập cơ bắp
@@ -66,7 +54,15 @@ const PATHS: Record<IconName, string> = {
   rocket: '<path d="M12 3c3 2 4.5 5 4.5 9L12 15l-4.5-3c0-4 1.5-7 4.5-9Z"/><path d="M9 13l-3 1 1 4 3-2"/><path d="M15 13l3 1-1 4-3-2"/><circle cx="12" cy="9" r="1.5"/>',
   // trẻ em — đầu + thân nhỏ
   kid: '<circle cx="12" cy="6" r="2.5"/><path d="M12 8.5V15"/><path d="M8 11h8"/><path d="M12 15l-2.5 5"/><path d="M12 15l2.5 5"/>',
-};
+} as const;
+
+export type IconName = keyof typeof PATHS;
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+const { name, class: extra = '' } = Astro.props;
 
 const inner = PATHS[name] ?? '';
 ---
@@ -78,6 +74,6 @@ const inner = PATHS[name] ?? '';
   stroke-linecap="round"
   stroke-linejoin="round"
   aria-hidden="true"
-  class={`w-[58%] h-[58%] ${extra}`.trim()}
+  class={`w-5 h-5 ${extra}`.trim()}
   set:html={inner}
 />

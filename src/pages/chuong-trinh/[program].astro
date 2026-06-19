@@ -11,6 +11,7 @@ import Button from '../../components/Button.astro';
 import SectionShell from '../../components/SectionShell.astro';
 import MediaFrame from '../../components/MediaFrame.astro';
 import RoundIcon from '../../components/RoundIcon.astro';
+import Icon from '../../components/Icon.astro';
 import Reveal from '../../components/Reveal.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { slotImg } from '../../lib/images';
@@ -101,7 +102,7 @@ const schema = [
         {loc.benefits.map((b, i) => (
           <Reveal delay={(i % 2) * 90}>
             <div class="card-dark h-full p-7 flex gap-5 items-start hover:border-lime">
-              <RoundIcon color={b.color} size="sm" glyph={b.glyph} />
+              <RoundIcon color={b.color} size="sm"><Icon name={b.icon} /></RoundIcon>
               <div>
                 <h3 class="text-lg font-extrabold">{b.title}</h3>
                 <p class="text-cloud text-[15px] mt-2">{b.desc}</p>

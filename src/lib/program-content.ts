@@ -2,9 +2,11 @@
 // Mỗi slug: hero (claim súc tích) + ai phù hợp + lợi ích (icon tròn) + lộ trình theo giai đoạn
 // + đo lường trước–sau + FAQ. Không bịa số liệu doanh nghiệp; nói về phương pháp vận động trẻ em.
 
+import type { IconName } from '../components/Icon.astro';
+
 export type Accent = 'lime' | 'brand' | 'leaf' | 'sky';
 
-export interface Benefit { glyph: string; color: Accent; title: string; desc: string }
+export interface Benefit { icon: IconName; color: Accent; title: string; desc: string }
 export interface Phase { label: string; title: string; desc: string }
 export interface Faq { q: string; a: string }
 
@@ -30,10 +32,10 @@ export const PROGRAM_LOCALE: Record<string, ProgramLocale> = {
       'Con cần môi trường vận động vui, có bạn, có HLV theo sát',
     ],
     benefits: [
-      { glyph: '📈', color: 'brand', title: 'Kích thích tăng trưởng', desc: 'Bài bật nhảy & kéo giãn tác động lên sụn tăng trưởng, hỗ trợ phát triển chiều cao đúng giai đoạn.' },
-      { glyph: '💪', color: 'lime', title: 'Tăng thể lực toàn diện', desc: 'Sức bền, sức mạnh và sự nhanh nhẹn cải thiện theo từng tuần, con khoẻ hơn rõ rệt.' },
-      { glyph: '🤸', color: 'leaf', title: 'Phối hợp & linh hoạt', desc: 'Phát triển khả năng giữ thăng bằng, phối hợp tay–chân–mắt — nền tảng cho mọi môn thể thao.' },
-      { glyph: '🛡️', color: 'sky', title: 'An toàn theo độ tuổi', desc: 'Tải trọng và động tác hiệu chỉnh theo lứa tuổi, HLV theo sát từng con, không ép sức.' },
+      { icon: 'growth', color: 'brand', title: 'Kích thích tăng trưởng', desc: 'Bài bật nhảy & kéo giãn tác động lên sụn tăng trưởng, hỗ trợ phát triển chiều cao đúng giai đoạn.' },
+      { icon: 'strength', color: 'lime', title: 'Tăng thể lực toàn diện', desc: 'Sức bền, sức mạnh và sự nhanh nhẹn cải thiện theo từng tuần, con khoẻ hơn rõ rệt.' },
+      { icon: 'gymnast', color: 'leaf', title: 'Phối hợp & linh hoạt', desc: 'Phát triển khả năng giữ thăng bằng, phối hợp tay–chân–mắt — nền tảng cho mọi môn thể thao.' },
+      { icon: 'shield', color: 'sky', title: 'An toàn theo độ tuổi', desc: 'Tải trọng và động tác hiệu chỉnh theo lứa tuổi, HLV theo sát từng con, không ép sức.' },
     ],
     approach: [
       'GymKid không phải tập gym người lớn thu nhỏ. Toàn bộ bài tập dùng trọng lượng cơ thể, dụng cụ đúng kích cỡ trẻ em và cường độ điều chỉnh theo từng nhóm tuổi — ưu tiên kỹ thuật đúng và niềm vui vận động thay vì thành tích.',
@@ -66,10 +68,10 @@ export const PROGRAM_LOCALE: Record<string, ProgramLocale> = {
       'Con thích vận động mạnh mẽ, năng động, có mục tiêu rõ ràng',
     ],
     benefits: [
-      { glyph: '🥊', color: 'sky', title: 'Sức bền & thể lực', desc: 'Bài boxing nhịp cao cải thiện sức bền tim mạch và thể lực toàn thân theo từng tuần.' },
-      { glyph: '💪', color: 'brand', title: 'Sức mạnh toàn thân', desc: 'Phối hợp tay – chân – core trong từng cú đấm, phát triển sức mạnh cân đối, an toàn.' },
-      { glyph: '⚡', color: 'lime', title: 'Phản xạ & nhanh nhẹn', desc: 'Bài tập né – đỡ – ra đòn rèn tốc độ phản xạ và khả năng tập trung của con.' },
-      { glyph: '🛡️', color: 'leaf', title: 'Tự vệ an toàn', desc: 'Kỹ năng tự vệ cơ bản trong môi trường có kiểm soát, không đối kháng gây chấn thương.' },
+      { icon: 'boxing-glove', color: 'sky', title: 'Sức bền & thể lực', desc: 'Bài boxing nhịp cao cải thiện sức bền tim mạch và thể lực toàn thân theo từng tuần.' },
+      { icon: 'strength', color: 'brand', title: 'Sức mạnh toàn thân', desc: 'Phối hợp tay – chân – core trong từng cú đấm, phát triển sức mạnh cân đối, an toàn.' },
+      { icon: 'bolt', color: 'lime', title: 'Phản xạ & nhanh nhẹn', desc: 'Bài tập né – đỡ – ra đòn rèn tốc độ phản xạ và khả năng tập trung của con.' },
+      { icon: 'shield', color: 'leaf', title: 'Tự vệ an toàn', desc: 'Kỹ năng tự vệ cơ bản trong môi trường có kiểm soát, không đối kháng gây chấn thương.' },
     ],
     approach: [
       'BoxingKid không phải đấm bốc thi đấu. Toàn bộ bài tập dùng pad, bao cát và động tác phù hợp thể chất trẻ — tập trung vào kỹ thuật đúng, thể lực và niềm vui vận động, không đối kháng trực tiếp giữa các con.',
@@ -102,10 +104,10 @@ export const PROGRAM_LOCALE: Record<string, ProgramLocale> = {
       'Con cần cải thiện thăng bằng, sự dẻo dai và kiểm soát cơ thể',
     ],
     benefits: [
-      { glyph: '🧘', color: 'leaf', title: 'Cơ lõi khoẻ', desc: 'Kích hoạt nhóm cơ trung tâm giữ cột sống thẳng — gốc rễ của một dáng người vững và đẹp.' },
-      { glyph: '🦴', color: 'lime', title: 'Cột sống linh hoạt', desc: 'Bài kéo giãn nhẹ nhàng tăng tầm vận động đốt sống, giảm căng cứng do ngồi học lâu.' },
-      { glyph: '⚖️', color: 'sky', title: 'Thăng bằng & kiểm soát', desc: 'Con học cách cảm nhận và điều khiển cơ thể chính xác, phối hợp hơi thở với chuyển động.' },
-      { glyph: '🌿', color: 'brand', title: 'Nhẹ nhàng, không xâm lấn', desc: 'Cường độ vừa sức, không va chạm, phù hợp cả với trẻ ít vận động hay nhạy cảm.' },
+      { icon: 'lotus', color: 'leaf', title: 'Cơ lõi khoẻ', desc: 'Kích hoạt nhóm cơ trung tâm giữ cột sống thẳng — gốc rễ của một dáng người vững và đẹp.' },
+      { icon: 'spine', color: 'lime', title: 'Cột sống linh hoạt', desc: 'Bài kéo giãn nhẹ nhàng tăng tầm vận động đốt sống, giảm căng cứng do ngồi học lâu.' },
+      { icon: 'balance', color: 'sky', title: 'Thăng bằng & kiểm soát', desc: 'Con học cách cảm nhận và điều khiển cơ thể chính xác, phối hợp hơi thở với chuyển động.' },
+      { icon: 'leaf', color: 'brand', title: 'Nhẹ nhàng, không xâm lấn', desc: 'Cường độ vừa sức, không va chạm, phù hợp cả với trẻ ít vận động hay nhạy cảm.' },
     ],
     approach: [
       'PilatesKid điều chỉnh phương pháp Pilates cổ điển cho cơ thể đang lớn của trẻ: động tác chậm, có kiểm soát, tập trung vào hơi thở và sự chính xác thay vì cường độ. Mỗi bài hướng tới một dáng người cân đối và cột sống khoẻ.',
@@ -138,10 +140,10 @@ export const PROGRAM_LOCALE: Record<string, ProgramLocale> = {
       'Con than đau mỏi lưng – cổ – vai dù còn nhỏ tuổi',
     ],
     benefits: [
-      { glyph: '🧍', color: 'sky', title: 'Đánh giá tư thế bài bản', desc: 'Phân tích cột sống, vai, cổ và xương chậu đầu khoá để xác định đúng vấn đề của con.' },
-      { glyph: '🎯', color: 'lime', title: 'Lộ trình cá nhân hoá', desc: 'Bài tập chọn riêng theo dạng sai lệch của con — không áp dụng rập khuôn.' },
-      { glyph: '🌱', color: 'leaf', title: 'Không xâm lấn', desc: 'Hoàn toàn bằng vận động trị liệu và kéo giãn, không nẹp, không can thiệp gây đau.' },
-      { glyph: '📊', color: 'brand', title: 'Theo dõi theo tuần', desc: 'Ghi nhận cải thiện độ cong, cân bằng vai qua từng tuần — minh bạch với phụ huynh.' },
+      { icon: 'posture', color: 'sky', title: 'Đánh giá tư thế bài bản', desc: 'Phân tích cột sống, vai, cổ và xương chậu đầu khoá để xác định đúng vấn đề của con.' },
+      { icon: 'target', color: 'lime', title: 'Lộ trình cá nhân hoá', desc: 'Bài tập chọn riêng theo dạng sai lệch của con — không áp dụng rập khuôn.' },
+      { icon: 'sprout', color: 'leaf', title: 'Không xâm lấn', desc: 'Hoàn toàn bằng vận động trị liệu và kéo giãn, không nẹp, không can thiệp gây đau.' },
+      { icon: 'chart', color: 'brand', title: 'Theo dõi theo tuần', desc: 'Ghi nhận cải thiện độ cong, cân bằng vai qua từng tuần — minh bạch với phụ huynh.' },
     ],
     approach: [
       'Chương trình chỉnh tư thế của FitCity dựa trên nguyên tắc vận động trị liệu: làm khoẻ nhóm cơ yếu, kéo giãn nhóm cơ co rút, và tái lập trình thói quen giữ tư thế đúng. Mọi bài tập đều không xâm lấn, an toàn cho trẻ đang phát triển.',
