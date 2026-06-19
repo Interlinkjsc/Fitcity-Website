@@ -275,3 +275,154 @@ export async function deletePost(db: D1Database, slug: string): Promise<boolean>
   const res = await db.prepare('DELETE FROM posts WHERE slug = ?').bind(slug).run();
   return (res.meta?.changes ?? 0) > 0;
 }
+
+// ─── Admin CRUD (T3.5) ───────────────────────────────────────────────────────
+// Hàm ghi cho admin panel. Public pages dùng các getter ở trên (chỉ đọc).
+
+// Settings — ghi 1 key hoặc nhiều key (UPSERT idempotent).
+export async function setSetting(db: D1Database, key: string, value: string): Promise<void> {
+  await db
+    .prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value')
+    .bind(key, value ?? '')
+    .run();
+}
+
+export async function setSettings(db: D1Database, entries: Record<string, string>): Promise<void> {
+  const stmts = Object.entries(entries).map(([k, v]) =>
+    db
+      .prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value')
+      .bind(k, v ?? ''),
+  );
+  if (stmts.length) await db.batch(stmts);
+}
+
+// Branches CRUD — id-based (cho phép đổi slug). saveBranch: có id = UPDATE, không = INSERT.
+export interface BranchInput {
+  id?: number;
+  slug: string;
+  name: string;
+  address?: string;
+  city?: string;
+  district?: string;
+  phone?: string;
+  hours?: string;
+  metric?: string;
+  coach?: string;
+  image_key?: string;
+  sort?: number;
+  is_main?: number;
+}
+
+export async function getBranchById(db: D1Database, id: number): Promise<Branch | null> {
+  const row = await db
+    .prepare('SELECT id, slug, name, address, city, district, phone, hours, metric, coach, image_key, sort, is_main FROM branches WHERE id = ?')
+    .bind(id)
+    .first<Omit<Branch, 'geo' | 'type'> & { is_main: number }>();
+  return row ? mapBranch(row) : null;
+}
+
+export async function saveBranch(db: D1Database, b: BranchInput): Promise<void> {
+  const v = [
+    b.slug, b.name, b.address ?? '', b.city ?? '', b.district ?? '', b.phone ?? '',
+    b.hours ?? '', b.metric ?? '', b.coach ?? '', b.image_key ?? '', b.sort ?? 0, b.is_main ? 1 : 0,
+  ] as const;
+  if (b.id) {
+    await db
+      .prepare(
+        `UPDATE branches SET slug=?, name=?, address=?, city=?, district=?, phone=?, hours=?, metric=?, coach=?, image_key=?, sort=?, is_main=? WHERE id=?`,
+      )
+      .bind(...v, b.id)
+      .run();
+  } else {
+    await db
+      .prepare(
+        `INSERT INTO branches (slug, name, address, city, district, phone, hours, metric, coach, image_key, sort, is_main) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`,
+      )
+      .bind(...v)
+      .run();
+  }
+}
+
+export async function deleteBranch(db: D1Database, id: number): Promise<boolean> {
+  const res = await db.prepare('DELETE FROM branches WHERE id = ?').bind(id).run();
+  return (res.meta?.changes ?? 0) > 0;
+}
+
+// Programs CRUD — id-based.
+export interface ProgramInput {
+  id?: number;
+  slug: string;
+  name: string;
+  age?: string;
+  tagline?: string;
+  summary?: string;
+  body?: string;
+  accent?: string;
+  image_key?: string;
+  sort?: number;
+}
+
+export async function getProgramById(db: D1Database, id: number): Promise<Program | null> {
+  return db
+    .prepare('SELECT id, slug, name, age, age AS ages, tagline, summary, body, accent, image_key, sort FROM programs WHERE id = ?')
+    .bind(id)
+    .first<Program>();
+}
+
+export async function saveProgram(db: D1Database, p: ProgramInput): Promise<void> {
+  const v = [
+    p.slug, p.name, p.age ?? '', p.tagline ?? '', p.summary ?? '', p.body ?? '', p.accent ?? '', p.image_key ?? '', p.sort ?? 0,
+  ] as const;
+  if (p.id) {
+    await db
+      .prepare(`UPDATE programs SET slug=?, name=?, age=?, tagline=?, summary=?, body=?, accent=?, image_key=?, sort=? WHERE id=?`)
+      .bind(...v, p.id)
+      .run();
+  } else {
+    await db
+      .prepare(`INSERT INTO programs (slug, name, age, tagline, summary, body, accent, image_key, sort) VALUES (?,?,?,?,?,?,?,?,?)`)
+      .bind(...v)
+      .run();
+  }
+}
+
+export async function deleteProgram(db: D1Database, id: number): Promise<boolean> {
+  const res = await db.prepare('DELETE FROM programs WHERE id = ?').bind(id).run();
+  return (res.meta?.changes ?? 0) > 0;
+}
+
+// Posts CRUD id-based (cho admin — cho phép đổi slug; published_at auto-stamp khi publish).
+export async function getPostById(db: D1Database, id: number): Promise<Post | null> {
+  return db.prepare(`SELECT ${POST_COLS} FROM posts WHERE id = ?`).bind(id).first<Post>();
+}
+
+export async function savePost(
+  db: D1Database,
+  p: { id?: number; slug: string; title: string; excerpt?: string; body_md?: string; hero_key?: string; status?: 'draft' | 'published' },
+): Promise<void> {
+  const status = p.status ?? 'draft';
+  if (p.id) {
+    await db
+      .prepare(
+        `UPDATE posts SET slug=?, title=?, excerpt=?, body_md=?, hero_key=?, status=?,
+           published_at = CASE WHEN ? = 'published' THEN COALESCE(published_at, datetime('now')) ELSE published_at END,
+           updated_at = datetime('now')
+         WHERE id = ?`,
+      )
+      .bind(p.slug, p.title, p.excerpt ?? '', p.body_md ?? '', p.hero_key ?? '', status, status, p.id)
+      .run();
+  } else {
+    await db
+      .prepare(
+        `INSERT INTO posts (slug, title, excerpt, body_md, hero_key, status, published_at, updated_at)
+         VALUES (?,?,?,?,?,?, CASE WHEN ? = 'published' THEN datetime('now') ELSE NULL END, datetime('now'))`,
+      )
+      .bind(p.slug, p.title, p.excerpt ?? '', p.body_md ?? '', p.hero_key ?? '', status, status)
+      .run();
+  }
+}
+
+export async function deletePostById(db: D1Database, id: number): Promise<boolean> {
+  const res = await db.prepare('DELETE FROM posts WHERE id = ?').bind(id).run();
+  return (res.meta?.changes ?? 0) > 0;
+}

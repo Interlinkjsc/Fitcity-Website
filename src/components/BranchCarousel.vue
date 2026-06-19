@@ -1,5 +1,5 @@
 <template>
-  <div class="fc-carousel" role="region" aria-label="Chi nhánh FitCity">
+  <div class="fc-carousel" role="region" aria-label="Cơ sở FitCity">
     <div
       ref="track"
       class="fc-track"

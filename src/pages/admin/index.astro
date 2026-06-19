@@ -1,0 +1,46 @@
+---
+// /admin — tổng quan: số liệu nhanh + lối tắt. Auth do middleware lo.
+import Admin from '../../layouts/Admin.astro';
+import { adminEnv } from '../../lib/admin';
+
+export const prerender = false;
+
+const env = adminEnv(Astro.locals);
+const db = env.DB;
+if (!db) return new Response('DB not available', { status: 503 });
+
+const count = async (sql: string) => {
+  const r = await db.prepare(sql).first<{ n: number }>();
+  return r?.n ?? 0;
+};
+const [branches, programs, posts, drafts, media, settings] = await Promise.all([
+  count('SELECT count(*) n FROM branches'),
+  count('SELECT count(*) n FROM programs'),
+  count("SELECT count(*) n FROM posts WHERE status='published'"),
+  count("SELECT count(*) n FROM posts WHERE status='draft'"),
+  count('SELECT count(*) n FROM media'),
+  count('SELECT count(*) n FROM settings'),
+]);
+
+const cards = [
+  { label: 'Cơ sở', n: branches, href: '/admin/branches', sub: 'thêm/sửa/xoá địa điểm' },
+  { label: 'Chương trình', n: programs, href: '/admin/programs', sub: 'GymKid · BoxingKid · PilatesKid…' },
+  { label: 'Bài cẩm nang', n: posts, href: '/admin/posts', sub: `${drafts} bản nháp` },
+  { label: 'Ảnh thư viện', n: media, href: '/admin/media', sub: 'upload · logo · gallery' },
+  { label: 'Cấu hình', n: settings, href: '/admin/settings', sub: 'hero · liên hệ · logo' },
+];
+---
+<Admin title="Tổng quan" active="home">
+  <h1 class="a-h1">Bảng điều khiển</h1>
+  <p class="a-sub">Sửa nội dung site FitCity — lưu là hiển thị ngay (không cần build lại). Xem trang công khai: <a class="a-link" href="/" target="_blank">/</a></p>
+
+  <div class="a-grid2" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));">
+    {cards.map((c) => (
+      <a class="a-card" href={c.href} style="text-decoration:none; color:inherit; display:block;">
+        <div style="font-size:32px; font-weight:800; color:#c3d500;">{c.n}</div>
+        <div style="font-weight:700; margin-top:4px;">{c.label}</div>
+        <div class="a-mut" style="margin-top:2px;">{c.sub}</div>
+      </a>
+    ))}
+  </div>
+</Admin>

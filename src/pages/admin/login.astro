@@ -1,0 +1,47 @@
+---
+// /admin/login — cổng mật khẩu. GET = form; POST = kiểm tra ADMIN_PASSWORD → set cookie ký → redirect.
+import Admin from '../../layouts/Admin.astro';
+import { adminEnv, isSecure } from '../../lib/admin';
+import { checkPassword, makeToken, setCookieHeader } from '../../lib/admin-auth';
+
+export const prerender = false;
+
+const env = adminEnv(Astro.locals);
+const url = Astro.url;
+const nextParam = url.searchParams.get('next') || '/admin';
+let error = '';
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const pw = String(form.get('password') ?? '');
+  const nextField = String(form.get('next') ?? '/admin');
+  const safeNext = nextField.startsWith('/admin') ? nextField : '/admin';
+  if (!env.ADMIN_PASSWORD || !env.ADMIN_SECRET) {
+    error = 'Server chưa cấu hình ADMIN_PASSWORD / ADMIN_SECRET (.dev.vars / secret prod).';
+  } else if (!checkPassword(pw, env.ADMIN_PASSWORD)) {
+    error = 'Mật khẩu không đúng.';
+  } else {
+    const token = await makeToken(env.ADMIN_SECRET);
+    return new Response(null, {
+      status: 303,
+      headers: { Location: safeNext, 'Set-Cookie': setCookieHeader(token, { secure: isSecure(url) }) },
+    });
+  }
+}
+---
+<Admin title="Đăng nhập" bare={true}>
+  <div style="max-width:380px; margin:8vh auto 0;">
+    <a class="a-brand" href="/admin" style="font-size:22px;">Fit<span>City</span> · Quản trị</a>
+    <p class="a-sub" style="margin-top:10px;">Khu vực dành cho quản trị nội dung. Nhập mật khẩu để tiếp tục.</p>
+    {error && <div class="a-flag err">{error}</div>}
+    <form method="POST" class="a-card">
+      <input type="hidden" name="next" value={nextParam} />
+      <div class="a-row">
+        <label class="a-l" for="password">Mật khẩu</label>
+        <input class="a-in" type="password" id="password" name="password" autocomplete="current-password" autofocus required />
+      </div>
+      <button class="a-btn" type="submit" style="width:100%; justify-content:center;">Đăng nhập</button>
+    </form>
+    <p class="a-mut">Quên mật khẩu? Liên hệ kỹ thuật để cấp lại (secret nằm trong .dev.vars / Cloudflare secret).</p>
+  </div>
+</Admin>

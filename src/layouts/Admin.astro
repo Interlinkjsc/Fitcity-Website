@@ -1,0 +1,98 @@
+---
+// Admin.astro — khung trang quản trị (KHÔNG Nav/Footer công khai, noindex). Theme tối tái dùng global.css.
+import '../styles/global.css';
+interface Props {
+  title: string;
+  active?: 'home' | 'settings' | 'branches' | 'programs' | 'posts' | 'media';
+  bare?: boolean; // true = không hiện thanh điều hướng (trang login)
+}
+const { title, active, bare = false } = Astro.props;
+const tabs = [
+  { id: 'home', label: 'Tổng quan', href: '/admin' },
+  { id: 'settings', label: 'Cấu hình', href: '/admin/settings' },
+  { id: 'branches', label: 'Cơ sở', href: '/admin/branches' },
+  { id: 'programs', label: 'Chương trình', href: '/admin/programs' },
+  { id: 'posts', label: 'Cẩm nang', href: '/admin/posts' },
+  { id: 'media', label: 'Ảnh', href: '/admin/media' },
+];
+---
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} · FitCity Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style is:global>
+    body { background:#0d0d0b; color:#e8eae6; font-family:system-ui,'Segoe UI',sans-serif; margin:0; }
+    .a-wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+    .a-bar { border-bottom:1px solid #23241f; background:#111210; position:sticky; top:0; z-index:10; }
+    .a-bar-in { display:flex; align-items:center; gap:18px; height:60px; flex-wrap:wrap; }
+    .a-brand { font-weight:800; letter-spacing:.02em; color:#fff; text-decoration:none; }
+    .a-brand span { color:#c3d500; }
+    .a-tabs { display:flex; gap:4px; flex-wrap:wrap; flex:1; }
+    .a-tab { padding:7px 12px; border-radius:9px; color:#a9ad9f; text-decoration:none; font-size:14px; font-weight:600; }
+    .a-tab:hover { background:#1b1c18; color:#fff; }
+    .a-tab.on { background:#c3d500; color:#10240f; }
+    .a-logout { color:#a9ad9f; text-decoration:none; font-size:13px; font-weight:600; }
+    .a-logout:hover { color:#fff; }
+    main.a-main { padding:28px 0 80px; }
+    h1.a-h1 { font-size:26px; font-weight:800; margin:0 0 6px; }
+    .a-sub { color:#a9ad9f; margin:0 0 24px; font-size:14px; }
+    .a-card { background:#15160f10; background:#16170f; border:1px solid #23241f; border-radius:14px; padding:20px; margin-bottom:18px; }
+    .a-card h2 { font-size:16px; font-weight:700; margin:0 0 14px; }
+    label.a-l { display:block; font-size:13px; font-weight:600; color:#c8cbbf; margin:0 0 5px; }
+    input.a-in, textarea.a-in, select.a-in {
+      width:100%; box-sizing:border-box; background:#0d0e0a; border:1px solid #2c2d26; color:#e8eae6;
+      border-radius:9px; padding:9px 11px; font-size:14px; font-family:inherit;
+    }
+    input.a-in:focus, textarea.a-in:focus, select.a-in:focus { outline:none; border-color:#c3d500; }
+    textarea.a-in { resize:vertical; min-height:90px; }
+    .a-row { margin-bottom:14px; }
+    .a-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    @media (max-width:640px){ .a-grid2 { grid-template-columns:1fr; } }
+    .a-btn { display:inline-flex; align-items:center; gap:6px; cursor:pointer; border:none; border-radius:9px;
+      padding:9px 16px; font-size:14px; font-weight:700; background:#c3d500; color:#10240f; text-decoration:none; }
+    .a-btn:hover { filter:brightness(1.06); }
+    .a-btn.ghost { background:transparent; color:#c8cbbf; border:1px solid #2c2d26; }
+    .a-btn.ghost:hover { color:#fff; border-color:#3a3b33; }
+    .a-btn.danger { background:transparent; color:#ff8a7a; border:1px solid #46332e; }
+    .a-btn.danger:hover { background:#2a1b18; }
+    .a-btn.sm { padding:5px 11px; font-size:13px; }
+    table.a-t { width:100%; border-collapse:collapse; font-size:14px; }
+    table.a-t th, table.a-t td { text-align:left; padding:9px 10px; border-bottom:1px solid #20211b; vertical-align:middle; }
+    table.a-t th { color:#9a9e90; font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+    .a-flag { padding:8px 12px; border-radius:9px; font-size:13px; font-weight:600; margin-bottom:18px; }
+    .a-flag.ok { background:#16280f; color:#bfe79a; border:1px solid #2c4a1c; }
+    .a-flag.err { background:#2a1714; color:#ffb3a6; border:1px solid #4a2620; }
+    .a-thumb { width:46px; height:46px; object-fit:cover; border-radius:7px; border:1px solid #2c2d26; background:#0d0e0a; }
+    .a-pill { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; }
+    .a-pill.pub { background:#16280f; color:#bfe79a; }
+    .a-pill.draft { background:#2a2720; color:#d6c79a; }
+    .a-mut { color:#9a9e90; font-size:13px; }
+    a.a-link { color:#c3d500; }
+    .a-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  {!bare && (
+    <header class="a-bar">
+      <div class="a-wrap a-bar-in">
+        <a class="a-brand" href="/admin">Fit<span>City</span> · Quản trị</a>
+        <nav class="a-tabs">
+          {tabs.map((t) => (
+            <a class={`a-tab${active === t.id ? ' on' : ''}`} href={t.href}>{t.label}</a>
+          ))}
+        </nav>
+        <a class="a-logout" href="/admin/logout">Đăng xuất →</a>
+      </div>
+    </header>
+  )}
+  <main class="a-main">
+    <div class="a-wrap">
+      <slot />
+    </div>
+  </main>
+</body>
+</html>

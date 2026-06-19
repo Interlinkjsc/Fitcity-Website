@@ -1,0 +1,165 @@
+---
+// /admin/branches — CRUD cơ sở (D1). List + form thêm/sửa + xoá + sort + chọn ảnh hero (MediaPicker).
+import Admin from '../../layouts/Admin.astro';
+import Gallery from '../../components/Gallery.astro';
+import { adminEnv, slugify } from '../../lib/admin';
+import { getBranches, getBranchById, saveBranch, deleteBranch } from '../../lib/db';
+import { imageKeyUrl } from '../../lib/media';
+
+export const prerender = false;
+
+const env = adminEnv(Astro.locals);
+const db = env.DB;
+if (!db) return new Response('DB not available', { status: 503 });
+
+let flash = '';
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const action = String(form.get('_action') ?? 'save');
+  if (action === 'delete') {
+    await deleteBranch(db, Number(form.get('id')));
+    return Astro.redirect('/admin/branches?ok=del', 303);
+  }
+  const name = String(form.get('name') ?? '').trim();
+  const slug = (String(form.get('slug') ?? '').trim() || slugify(name));
+  if (!name || !slug) return Astro.redirect('/admin/branches?err=1', 303);
+  await saveBranch(db, {
+    id: form.get('id') ? Number(form.get('id')) : undefined,
+    slug, name,
+    address: String(form.get('address') ?? ''),
+    city: String(form.get('city') ?? ''),
+    district: String(form.get('district') ?? ''),
+    phone: String(form.get('phone') ?? ''),
+    hours: String(form.get('hours') ?? ''),
+    metric: String(form.get('metric') ?? ''),
+    coach: String(form.get('coach') ?? ''),
+    image_key: String(form.get('image_key') ?? ''),
+    sort: Number(form.get('sort') ?? 0) || 0,
+    is_main: form.get('is_main') ? 1 : 0,
+  });
+  return Astro.redirect('/admin/branches?ok=save', 303);
+}
+
+const ok = Astro.url.searchParams.get('ok');
+if (ok === 'save') flash = 'Đã lưu cơ sở.';
+else if (ok === 'del') flash = 'Đã xoá cơ sở.';
+const err = Astro.url.searchParams.get('err') ? 'Thiếu tên cơ sở.' : '';
+
+const editId = Number(Astro.url.searchParams.get('edit') || 0);
+const editing = editId ? await getBranchById(db, editId) : null;
+const branches = await getBranches(db);
+const e = editing;
+---
+<Admin title="Cơ sở" active="branches">
+  <h1 class="a-h1">Hệ thống cơ sở</h1>
+  <p class="a-sub">Thêm/sửa/xoá địa điểm. Lưu là phản ánh ngay ở <a class="a-link" href="/chi-nhanh" target="_blank">/chi-nhanh</a>. Sort nhỏ = lên trước.</p>
+  {flash && <div class="a-flag ok">{flash}</div>}
+  {err && <div class="a-flag err">{err}</div>}
+
+  <form method="POST">
+    <div class="a-card">
+      <h2>{e ? `Sửa: ${e.name}` : 'Thêm cơ sở mới'}</h2>
+      {e && <input type="hidden" name="id" value={e.id} />}
+      <div class="a-grid2">
+        <div class="a-row">
+          <label class="a-l" for="name">Tên cơ sở *</label>
+          <input class="a-in" id="name" name="name" value={e?.name ?? ''} required />
+        </div>
+        <div class="a-row">
+          <label class="a-l" for="slug">Slug (để trống = tự sinh từ tên)</label>
+          <input class="a-in" id="slug" name="slug" value={e?.slug ?? ''} placeholder="cau-giay" />
+        </div>
+        <div class="a-row">
+          <label class="a-l" for="address">Địa chỉ</label>
+          <input class="a-in" id="address" name="address" value={e?.address ?? ''} />
+        </div>
+        <div class="a-row">
+          <label class="a-l" for="district">Quận/Phường</label>
+          <input class="a-in" id="district" name="district" value={e?.district ?? ''} />
+        </div>
+        <div class="a-row">
+          <label class="a-l" for="city">Thành phố</label>
+          <input class="a-in" id="city" name="city" value={e?.city ?? ''} placeholder="Hà Nội" />
+        </div>
+        <div class="a-row">
+          <label class="a-l" for="phone">Điện thoại</label>
+          <input class="a-in" id="phone" name="phone" value={e?.phone ?? ''} />
+        </div>
+        <div class="a-row">
+          <label class="a-l" for="hours">Giờ học</label>
+          <input class="a-in" id="hours" name="hours" value={e?.hours ?? ''} placeholder="T2–CN: 16:00–20:00" />
+        </div>
+        <div class="a-row">
+          <label class="a-l" for="metric">Chỉ số nổi bật</label>
+          <input class="a-in" id="metric" name="metric" value={e?.metric ?? ''} placeholder="120+ học viên" />
+        </div>
+        <div class="a-row">
+          <label class="a-l" for="coach">HLV phụ trách</label>
+          <input class="a-in" id="coach" name="coach" value={e?.coach ?? ''} />
+        </div>
+        <div class="a-row">
+          <label class="a-l" for="sort">Thứ tự (sort)</label>
+          <input class="a-in" id="sort" name="sort" type="number" value={e?.sort ?? 0} />
+        </div>
+      </div>
+      <div class="a-row">
+        <label class="a-l"><input type="checkbox" name="is_main" checked={e?.is_main === 1} /> Cơ sở chính (chủ nhượng quyền)</label>
+      </div>
+
+      <div class="a-row">
+        <label class="a-l" for="image_key">Ảnh hero (R2 key) — chọn từ thư viện hoặc dán key</label>
+        <input class="a-in" id="image_key" name="image_key" value={e?.image_key ?? ''} placeholder="branches/cau-giay-hero.webp" />
+      </div>
+      <details>
+        <summary class="a-mut" style="cursor:pointer; margin-bottom:10px;">Chọn ảnh từ thư viện (nhóm branches) ▾</summary>
+        <Gallery db={db} group="branches" picker name="_pick" selected={e?.image_key ?? ''} />
+      </details>
+
+      <div class="a-actions" style="margin-top:14px;">
+        <button class="a-btn" type="submit">{e ? 'Lưu thay đổi' : 'Thêm cơ sở'}</button>
+        {e && <a class="a-btn ghost" href="/admin/branches">Huỷ / Thêm mới</a>}
+      </div>
+    </div>
+  </form>
+
+  <div class="a-card">
+    <h2>Danh sách ({branches.length})</h2>
+    <table class="a-t">
+      <thead><tr><th>#</th><th>Ảnh</th><th>Tên</th><th>Thành phố</th><th>Slug</th><th></th></tr></thead>
+      <tbody>
+        {branches.map((b) => {
+          const img = imageKeyUrl(b.image_key);
+          return (
+            <tr>
+              <td class="a-mut">{b.sort}{b.is_main === 1 ? ' ★' : ''}</td>
+              <td>{img ? <img class="a-thumb" src={img} alt={b.name} /> : <span class="a-mut">—</span>}</td>
+              <td><strong>{b.name}</strong><br /><span class="a-mut">{b.district}</span></td>
+              <td>{b.city}</td>
+              <td class="a-mut">{b.slug}</td>
+              <td>
+                <div class="a-actions">
+                  <a class="a-btn ghost sm" href={`/admin/branches?edit=${b.id}`}>Sửa</a>
+                  <a class="a-btn ghost sm" href={`/chi-nhanh/${b.slug}`} target="_blank">Xem</a>
+                  <form method="POST" onsubmit="return confirm('Xoá cơ sở này?')" style="display:inline;">
+                    <input type="hidden" name="_action" value="delete" />
+                    <input type="hidden" name="id" value={b.id} />
+                    <button class="a-btn danger sm" type="submit">Xoá</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // MediaPicker → đổ key vào ô image_key (Gallery bắn CustomEvent 'media:pick' bubbling).
+    document.addEventListener('media:pick', (ev) => {
+      const key = (ev as CustomEvent).detail?.key;
+      const input = document.getElementById('image_key') as HTMLInputElement | null;
+      if (input && key) input.value = key;
+    });
+  </script>
+</Admin>

@@ -200,3 +200,48 @@ curl http://localhost:4321/blog/gu-lung-o-tre        # detail render markdown
 ### Còn lại
 - **T3.5 admin**: CRUD posts qua UI (dùng createPost/updatePost/deletePost + MediaPicker chọn hero_key).
 - **T3.6 provision**: đổ md cũ + ảnh hero thật vào D1/R2 remote (seed-blog là bản local; provision migrate toàn bộ).
+
+## T3.5 DONE (2026-06-20) — Admin panel /admin (anh Quân tự quản content)
+
+Thay dashboard cũ (`admin/server.js` :8790 chỉ đổi ảnh). Quản TEXT + cơ sở + chương trình + blog + ảnh/logo, ghi thẳng D1/R2, site SSR cập nhật ngay (không build).
+
+### T3.5a — Auth gate
+- `src/lib/admin-auth.ts`: cookie phiên KÝ HMAC-SHA256 (Web Crypto, chạy CF Worker + dev). token=`${exp}.${hmac(exp, ADMIN_SECRET)}`, hết hạn 12h. `checkPassword` so ADMIN_PASSWORD hằng-thời-gian.
+- `src/middleware.ts`: gác mọi `/admin/*` (trừ `/admin/login`); thiếu/sai/hết hạn cookie → 302 về `/admin/login?next=`.
+- `src/pages/admin/login.astro` (GET form / POST verify → Set-Cookie), `logout.ts` (xoá cookie). Cookie `HttpOnly; SameSite=Lax; Path=/admin`, `Secure` khi https.
+- Secret ở `.dev.vars` (gitignored): `ADMIN_PASSWORD` + `ADMIN_SECRET`. PROD: `wrangler secret put` + comment hướng dẫn bọc Cloudflare Access (Zero Trust) trước `/admin`.
+- **Verify:** no-cookie→302 login · form 200 · sai pw→"Mật khẩu không đúng" · đúng pw→303+cookie · có cookie→200 · cookie giả `999.deadbeef`→302 (chữ ký fail) · logout→302. ✓
+
+### T3.5b — Settings + branches + programs
+- `db.ts` thêm: `setSetting/setSettings` · `getBranchById/saveBranch/deleteBranch` (id-based, cho đổi slug) · `getProgramById/saveProgram/deleteProgram`.
+- `/admin/settings`: form text (hero heading trang chủ, slogan, hotline, email, FB, footer tagline) → ghi settings D1.
+- `/admin/branches`, `/admin/programs`: list + form thêm/sửa/xoá + sort + MediaPicker (Gallery picker → đổ key vào ô image_key qua event `media:pick`). slug trống = tự sinh (`slugify` bỏ dấu tiếng Việt).
+- Wire `settings.home_hero_heading` vào `index.astro` (fallback giữ bản gốc) để chứng minh sửa text→public đổi ngay.
+- **Verify:** sửa `home_hero_heading`→`/` đổi ngay (SSR, không build) ✓ · thêm cơ sở→hiện `/chi-nhanh` + slug auto `co-so-kiem-thu-zz` 200 ✓ · sửa tên→phản ánh ✓ · xoá→trang 404 ✓.
+
+### T3.5c — CRUD blog
+- `db.ts` thêm: `getPostById/savePost/deletePostById` (id-based, đổi slug được, auto-stamp `published_at` khi publish). `savePost` UPDATE-by-id hoặc INSERT.
+- `/admin/posts`: list + form (title/slug/excerpt/body_md textarea/hero/status) + xem trước Markdown (`renderMarkdown`) + MediaPicker hero.
+- **Verify:** tạo draft→KHÔNG hiện `/blog`, trang draft 404 ✓ · đổi published→hiện `/blog`, trang 200 ✓ · xoá→404 ✓.
+
+### T3.5d — Upload + gallery + logo
+- `/admin/media`: form upload multipart → `env.MEDIA.put(key, arrayBuffer, {httpMetadata})` + `addMedia()`; key tự sinh `nhóm/<slug-tên>.<ext>` (hoặc override). Gallery grid + nút Xoá (R2.delete + deleteMedia). Đổi logo → `settings.logo_key`/`logo_dark_key` (+ picker nhóm logo).
+- Chưa resize tự động (Sharp không chạy CF) — note nhắc nén ảnh ≤~300KB.
+- **Verify:** upload PNG→media row + `/media/branches/test.png` 200 image/png + hiện gallery ✓ · set logo→Nav `/` dùng `/media/...` ✓ · xoá→`/media/...` 404 ✓.
+
+### T3.5e — Dọn "Chi nhánh" → "Cơ sở" (nợ T2B.5)
+- `chi-nhanh/[slug].astro` breadcrumb name + `404.astro` chip + `BranchCarousel.vue` aria-label → "Cơ sở". Route `/chi-nhanh` GIỮ NGUYÊN.
+- Nav/Footer đã là "Hệ thống cơ sở" từ trước.
+- **Verify (HTML render live, SSR):** `/chi-nhanh/cau-giay` 0 "Chi nhánh", JSON-LD BreadcrumbList name="Cơ sở" ✓ · homepage 0 "Chi nhánh" (carousel aria-label="Cơ sở FitCity") ✓.
+
+### Lệnh dev local
+```bash
+# .dev.vars cần ADMIN_PASSWORD + ADMIN_SECRET (gitignored)
+npm run dev                      # :4321 (platformProxy đọc D1/R2/.dev.vars local)
+# /admin → form login → nhập ADMIN_PASSWORD → quản nội dung
+npm run build                    # PASS (SSR + admin routes)
+```
+
+### Còn lại
+- **T3.6 provision**: tạo D1+R2 remote, đổ toàn bộ branches/programs/posts/ảnh; `wrangler secret put ADMIN_PASSWORD ADMIN_SECRET`.
+- **T3.7 deploy**: Cloudflare Pages + bọc Cloudflare Access trước `/admin` (lớp 2, miễn phí).

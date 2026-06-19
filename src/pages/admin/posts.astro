@@ -1,0 +1,146 @@
+---
+// /admin/posts — CRUD cẩm nang/blog (D1). List + thêm/sửa/xoá + status draft/published + chọn hero (MediaPicker).
+import Admin from '../../layouts/Admin.astro';
+import Gallery from '../../components/Gallery.astro';
+import { adminEnv, slugify } from '../../lib/admin';
+import { listPosts, getPostById, savePost, deletePostById } from '../../lib/db';
+import { renderMarkdown } from '../../lib/markdown';
+import { mediaUrl } from '../../lib/media';
+
+export const prerender = false;
+
+const env = adminEnv(Astro.locals);
+const db = env.DB;
+if (!db) return new Response('DB not available', { status: 503 });
+
+let flash = '';
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  if (String(form.get('_action') ?? '') === 'delete') {
+    await deletePostById(db, Number(form.get('id')));
+    return Astro.redirect('/admin/posts?ok=del', 303);
+  }
+  const title = String(form.get('title') ?? '').trim();
+  const slug = String(form.get('slug') ?? '').trim() || slugify(title);
+  if (!title || !slug) return Astro.redirect('/admin/posts?err=1', 303);
+  const status = String(form.get('status') ?? 'draft') === 'published' ? 'published' : 'draft';
+  await savePost(db, {
+    id: form.get('id') ? Number(form.get('id')) : undefined,
+    slug, title,
+    excerpt: String(form.get('excerpt') ?? ''),
+    body_md: String(form.get('body_md') ?? ''),
+    hero_key: String(form.get('hero_key') ?? ''),
+    status,
+  });
+  return Astro.redirect('/admin/posts?ok=save', 303);
+}
+
+const ok = Astro.url.searchParams.get('ok');
+if (ok === 'save') flash = 'Đã lưu bài viết.';
+else if (ok === 'del') flash = 'Đã xoá bài viết.';
+const err = Astro.url.searchParams.get('err') ? 'Thiếu tiêu đề.' : '';
+
+const editId = Number(Astro.url.searchParams.get('edit') || 0);
+const e = editId ? await getPostById(db, editId) : null;
+const preview = e?.body_md ? renderMarkdown(e.body_md) : '';
+const posts = await listPosts(db);
+---
+<Admin title="Cẩm nang" active="posts">
+  <h1 class="a-h1">Cẩm nang / Blog</h1>
+  <p class="a-sub">Bản nháp (draft) KHÔNG hiện công khai; chọn "Đăng" để lên <a class="a-link" href="/blog" target="_blank">/blog</a>. Nội dung viết bằng Markdown.</p>
+  {flash && <div class="a-flag ok">{flash}</div>}
+  {err && <div class="a-flag err">{err}</div>}
+
+  <form method="POST">
+    <div class="a-card">
+      <h2>{e ? `Sửa: ${e.title}` : 'Viết bài mới'}</h2>
+      {e && <input type="hidden" name="id" value={e.id} />}
+      <div class="a-grid2">
+        <div class="a-row">
+          <label class="a-l" for="title">Tiêu đề *</label>
+          <input class="a-in" id="title" name="title" value={e?.title ?? ''} required />
+        </div>
+        <div class="a-row">
+          <label class="a-l" for="slug">Slug (trống = tự sinh)</label>
+          <input class="a-in" id="slug" name="slug" value={e?.slug ?? ''} />
+        </div>
+      </div>
+      <div class="a-row">
+        <label class="a-l" for="excerpt">Tóm tắt (excerpt)</label>
+        <textarea class="a-in" id="excerpt" name="excerpt">{e?.excerpt ?? ''}</textarea>
+      </div>
+      <div class="a-row">
+        <label class="a-l" for="body_md">Nội dung (Markdown)</label>
+        <textarea class="a-in" id="body_md" name="body_md" style="min-height:240px;">{e?.body_md ?? ''}</textarea>
+      </div>
+      <div class="a-grid2">
+        <div class="a-row">
+          <label class="a-l" for="status">Trạng thái</label>
+          <select class="a-in" id="status" name="status">
+            <option value="draft" selected={e?.status !== 'published'}>Bản nháp (ẩn)</option>
+            <option value="published" selected={e?.status === 'published'}>Đăng (công khai)</option>
+          </select>
+        </div>
+        <div class="a-row">
+          <label class="a-l" for="hero_key">Ảnh hero (R2 key)</label>
+          <input class="a-in" id="hero_key" name="hero_key" value={e?.hero_key ?? ''} placeholder="blog/bai-1.webp" />
+        </div>
+      </div>
+      <details>
+        <summary class="a-mut" style="cursor:pointer; margin-bottom:10px;">Chọn ảnh hero từ thư viện (nhóm blog) ▾</summary>
+        <Gallery db={db} group="blog" picker name="_pick" selected={e?.hero_key ?? ''} />
+      </details>
+      <div class="a-actions" style="margin-top:14px;">
+        <button class="a-btn" type="submit">{e ? 'Lưu bài' : 'Tạo bài'}</button>
+        {e && <a class="a-btn ghost" href="/admin/posts">Huỷ / Viết mới</a>}
+      </div>
+    </div>
+  </form>
+
+  {e && preview && (
+    <div class="a-card">
+      <h2>Xem trước Markdown</h2>
+      <div style="background:#0d0e0a; border:1px solid #23241f; border-radius:10px; padding:16px; line-height:1.6;" set:html={preview} />
+    </div>
+  )}
+
+  <div class="a-card">
+    <h2>Tất cả bài ({posts.length})</h2>
+    <table class="a-t">
+      <thead><tr><th>Ảnh</th><th>Tiêu đề</th><th>Trạng thái</th><th>Cập nhật</th><th></th></tr></thead>
+      <tbody>
+        {posts.map((p) => (
+          <tr>
+            <td>{p.hero_key ? <img class="a-thumb" src={mediaUrl(p.hero_key)} alt={p.title} /> : <span class="a-mut">—</span>}</td>
+            <td><strong>{p.title}</strong><br /><span class="a-mut">{p.slug}</span></td>
+            <td>
+              {p.status === 'published'
+                ? <span class="a-pill pub">Đăng</span>
+                : <span class="a-pill draft">Nháp</span>}
+            </td>
+            <td class="a-mut">{(p.updated_at ?? '').slice(0, 16).replace('T', ' ')}</td>
+            <td>
+              <div class="a-actions">
+                <a class="a-btn ghost sm" href={`/admin/posts?edit=${p.id}`}>Sửa</a>
+                {p.status === 'published' && <a class="a-btn ghost sm" href={`/blog/${p.slug}`} target="_blank">Xem</a>}
+                <form method="POST" onsubmit="return confirm('Xoá bài này?')" style="display:inline;">
+                  <input type="hidden" name="_action" value="delete" />
+                  <input type="hidden" name="id" value={p.id} />
+                  <button class="a-btn danger sm" type="submit">Xoá</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    document.addEventListener('media:pick', (ev) => {
+      const key = (ev as CustomEvent).detail?.key;
+      const input = document.getElementById('hero_key') as HTMLInputElement | null;
+      if (input && key) input.value = key;
+    });
+  </script>
+</Admin>
