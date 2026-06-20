@@ -122,11 +122,11 @@ const items = await listMedia(db);
       <div class="a-grid2">
         <div class="a-row">
           <label class="a-l">Logo (nền sáng)</label>
-          <MediaPicker client:load name="logo_key" group="logo" value={logoKey} label="Logo nền sáng (đầu trang)" />
+          <MediaPicker client:only="vue" name="logo_key" group="logo" value={logoKey} label="Logo nền sáng (đầu trang)" />
         </div>
         <div class="a-row">
           <label class="a-l">Logo trắng (footer)</label>
-          <MediaPicker client:load name="logo_dark_key" group="logo" value={logoDarkKey} label="Logo trắng (chân trang)" />
+          <MediaPicker client:only="vue" name="logo_dark_key" group="logo" value={logoDarkKey} label="Logo trắng (chân trang)" />
         </div>
       </div>
       <button class="a-btn" type="submit" style="margin-top:8px;">Lưu logo</button>

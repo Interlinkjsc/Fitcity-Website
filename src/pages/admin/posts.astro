@@ -87,7 +87,7 @@ const posts = await listPosts(db);
       </div>
       <div class="a-row">
         <label class="a-l">Ảnh hero (đại diện bài viết)</label>
-        <MediaPicker client:load name="hero_key" group="blog" value={e?.hero_key ?? ''} label="Ảnh hero bài viết" />
+        <MediaPicker client:only="vue" name="hero_key" group="blog" value={e?.hero_key ?? ''} label="Ảnh hero bài viết" />
       </div>
       <div class="a-actions" style="margin-top:14px;">
         <button class="a-btn" type="submit">{e ? 'Lưu bài' : 'Tạo bài'}</button>
