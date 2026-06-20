@@ -306,3 +306,26 @@ Vấn đề cũ: admin bắt nhập/dán "R2 key" hoặc bung `<details>` copy k
 - GET `/admin/api/media?group=branches` → 84 ảnh; no-cookie → 302 (auth guard OK).
 - POST upload pixel test → `{key:general/test-pixel.png,url}` → servable 200 image/png → có trong list → đã xoá dọn (end-to-end OK).
 - 4 form admin: `grep -ci "R2 key"` = **0**; MediaPicker island + hidden input render đúng (media có đủ 2 logo picker).
+
+---
+
+## FITCITY-UI-2 — Admin TỰ GIẢI THÍCH (bỏ jargon "Alt", chỉ rõ "là gì + ở đâu") — XONG 2026-06-20
+
+**UI2.1 — Bỏ jargon "Alt" + không bắt buộc**
+- `src/lib/media.ts`: `altFromFilename()` — alt trống → suy từ tên tệp (vd `cau-giay-hero.webp` → "Cau giay hero"), không ép người không-code.
+- `upload.ts` + `media.astro` (action upload): `alt = giá trị nhập || altFromFilename(file.name)` → bỏ trống vẫn lưu.
+- `media.astro` form: label "Mô tả ảnh (alt)" → **"Mô tả ảnh ngắn (giúp Google & người khiếm thị hiểu — không bắt buộc)"** + placeholder ví dụ + hint "để trống cũng được". Verify: `grep -c "Mô tả ảnh (alt)"` = **0**.
+
+**UI2.2 — Mỗi nhóm field hiện "hiện ở đâu" + link "Xem trên web ↗"** (class `.a-where`/`.a-hint` ở `Admin.astro`, dùng `href()` base-aware, `target=_blank`)
+- branches → `/chi-nhanh/<slug>` (slug đang sửa) · programs → `/chuong-trinh/<slug>` · posts → `/blog/<slug>` · settings hero/footer/hotline/email/FB → `/` (+ hint từng field) · media logo → `/` (nav+footer).
+
+**UI2.3 — MediaPicker nói rõ ảnh CHO CHỖ NÀO**
+- `MediaPicker.vue`: prop `label` → tiêu đề modal "Chọn ảnh cho: <label>". Wire: "Ảnh đại diện cơ sở/chương trình", "Ảnh hero bài viết", "Logo nền sáng/trắng". Verify: chuỗi "Chọn ảnh cho" + prop "label" có trong bundle island.
+
+**UI2.4 — Admin index: card "Hướng dẫn nhanh"**
+- `index.astro`: liệt kê "đổi logo→Ảnh, màu→Màu, cơ sở→Cơ sở, chương trình→Chương trình, blog→Cẩm nang, hotline/email→Cấu hình".
+
+**UI2.5 — Verify (preview pm2 `fitcity-preview` :8793, `astro dev` live source)**
+- `npm run build` ✅ 0 error (4 lần qua các phase).
+- Login HMAC cookie OK → curl render thật: where-box (branches/programs/posts), per-field hint (settings), alt-label mới + logo where (media), guide (index) — tất cả render đúng.
+- Commit RIÊNG từng phần (UI2.1 / UI2.3 / UI2.2 / UI2.4), KHÔNG push.
