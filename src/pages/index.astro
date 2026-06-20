@@ -1,7 +1,6 @@
 ---
-import type { D1Database } from '@cloudflare/workers-types';
 import Base from '../layouts/Base.astro';
-import { getBranches, getPrograms, getSettings, getSlotImages } from '../lib/db';
+import { getBranches, getPrograms, getSettings, getSlotImages } from '../lib/erpApi';
 import { organizationSchema, websiteSchema } from '../schema/jsonld';
 import { href } from '../lib/href';
 import Button from '../components/Button.astro';
@@ -19,14 +18,11 @@ import { imageKeyUrl } from '../lib/media';
 
 export const prerender = false;
 
-const env = (Astro.locals as { runtime?: { env: { DB: D1Database } } }).runtime?.env;
-if (!env?.DB) return new Response('DB not available', { status: 503 });
-
 const [branches, programs, settings, slotMap] = await Promise.all([
-  getBranches(env.DB),
-  getPrograms(env.DB),
-  getSettings(env.DB),
-  getSlotImages(env.DB),
+  getBranches(),
+  getPrograms(),
+  getSettings(),
+  getSlotImages(),
 ]);
 // Logo CMS: settings.logo_key/logo_dark_key (R2) → Nav/Footer; thiếu → fallback slot tĩnh trong component.
 const logoKey = settings.logo_key || undefined;

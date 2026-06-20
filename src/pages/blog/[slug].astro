@@ -3,9 +3,9 @@
 // body_md render → HTML qua marked (prose-fc). hero = mediaUrl(hero_key). Article + Breadcrumb schema.
 import Base from '../../layouts/Base.astro';
 export const prerender = false;
-import { getPost, listPosts } from '../../lib/db';
+import { getPost, listPosts } from '../../lib/erpApi';
 import { renderMarkdown } from '../../lib/markdown';
-import { mediaUrl } from '../../lib/media';
+import { mediaUrl, imageKeyUrl } from '../../lib/media';
 import { organizationSchema, articleSchema, breadcrumbSchema } from '../../schema/jsonld';
 import { href } from '../../lib/href';
 import Button from '../../components/Button.astro';
@@ -15,8 +15,7 @@ import Reveal from '../../components/Reveal.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 
 const { slug } = Astro.params;
-const db = Astro.locals.runtime.env.DB;
-const post = slug ? await getPost(db, slug) : null;
+const post = slug ? await getPost(slug) : null;
 
 // 404 nếu không tồn tại HOẶC còn draft (chưa published) — bài nháp không lộ public.
 if (!post || post.status !== 'published') {
@@ -24,13 +23,13 @@ if (!post || post.status !== 'published') {
 }
 
 const bodyHtml = renderMarkdown(post.body_md);
-const heroUrl = post.hero_key ? mediaUrl(post.hero_key) : null;
+const heroUrl = post.hero_key ? (imageKeyUrl(post.hero_key) ?? mediaUrl(post.hero_key)) : null;
 
 const fmtDate = (s?: string | null) =>
   s ? new Intl.DateTimeFormat('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(s)) : '';
 
 // Bài đọc tiếp: published khác, mới nhất, loại bài hiện tại.
-const all = await listPosts(db, { status: 'published' });
+const all = await listPosts();
 const moreReads = all.filter((p) => p.slug !== post.slug).slice(0, 3);
 
 const crumb = [

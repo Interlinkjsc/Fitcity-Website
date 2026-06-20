@@ -2,16 +2,13 @@
 // Trang LỊCH HỌC tổng (S5/T5.2) — gộp lịch mọi chi nhánh, lọc theo chương trình · chi nhánh · độ tuổi.
 // Dark Phive-faithful. Lọc bằng island JS nhẹ (re-bind astro:page-load). Lịch sinh deterministic
 // từ timetableFor() nên ổn định giữa các build (không random).
-import type { D1Database } from '@cloudflare/workers-types';
 import Base from '../layouts/Base.astro';
-import { getBranches } from '../lib/db';
+import { getBranches } from '../lib/erpApi';
 import { timetableFor } from '../lib/branch-content';
 
 export const prerender = false;
 
-const env = (Astro.locals as { runtime?: { env: { DB: D1Database } } }).runtime?.env;
-if (!env?.DB) return new Response('DB not available', { status: 503 });
-const branches = await getBranches(env.DB);
+const branches = await getBranches();
 import { organizationSchema, breadcrumbSchema } from '../schema/jsonld';
 import { href } from '../lib/href';
 import Button from '../components/Button.astro';

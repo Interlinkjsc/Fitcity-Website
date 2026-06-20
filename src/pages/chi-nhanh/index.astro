@@ -1,9 +1,8 @@
 ---
 // Trang danh sách CHI NHÁNH (S4) — "Xem tất cả chi nhánh" + Nav trỏ tới đây.
 // Grid 11 chi nhánh nhóm theo thành phố, nền tối, link sang từng trang chi nhánh.
-import type { D1Database } from '@cloudflare/workers-types';
 import Base from '../../layouts/Base.astro';
-import { getBranches } from '../../lib/db';
+import { getBranches } from '../../lib/erpApi';
 import { localeFor } from '../../lib/branch-content';
 import { organizationSchema, breadcrumbSchema } from '../../schema/jsonld';
 import { href } from '../../lib/href';
@@ -14,9 +13,7 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 
 export const prerender = false;
 
-const env = (Astro.locals as { runtime?: { env: { DB: D1Database } } }).runtime?.env;
-if (!env?.DB) return new Response('DB not available', { status: 503 });
-const branches = await getBranches(env.DB);
+const branches = await getBranches();
 
 // Nhóm theo thành phố (giữ thứ tự xuất hiện).
 const cities = [...new Set(branches.map((b) => b.city))];

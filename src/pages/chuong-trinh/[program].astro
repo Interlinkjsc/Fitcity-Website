@@ -1,9 +1,8 @@
 ---
 // Trang CHƯƠNG TRÌNH SSR — đọc D1 theo slug mỗi request, không còn getStaticPaths.
 // Dark Phive-faithful: title KHỔNG LỒ + E-E-A-T. Service + FAQ + Breadcrumb JSON-LD.
-import type { D1Database } from '@cloudflare/workers-types';
 import Base from '../../layouts/Base.astro';
-import { getPrograms, getSlotImages } from '../../lib/db';
+import { getPrograms, getSlotImages } from '../../lib/erpApi';
 import { programLocale } from '../../lib/program-content';
 import { organizationSchema, programServiceSchema, faqSchema, breadcrumbSchema } from '../../schema/jsonld';
 import { href } from '../../lib/href';
@@ -19,11 +18,8 @@ import { imageKeyUrl } from '../../lib/media';
 
 export const prerender = false;
 
-const env = (Astro.locals as { runtime?: { env: { DB: D1Database } } }).runtime?.env;
-if (!env?.DB) return new Response('DB not available', { status: 503 });
-
 const { program: programSlug } = Astro.params;
-const [programs, slotMap] = await Promise.all([getPrograms(env.DB), getSlotImages(env.DB)]);
+const [programs, slotMap] = await Promise.all([getPrograms(), getSlotImages()]);
 const program = programs.find((p) => p.slug === programSlug);
 if (!program) return new Response(null, { status: 404 });
 

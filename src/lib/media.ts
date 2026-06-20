@@ -16,6 +16,8 @@ export function mediaUrl(key: string): string {
 export function imageKeyUrl(imageKey?: string | null): string | undefined {
   const k = (imageKey ?? '').replace(/^\/+/, '');
   if (!k || k.startsWith('images/')) return undefined;
+  // Nếu là full URL (từ ERP API), trả thẳng.
+  if (k.startsWith('http://') || k.startsWith('https://')) return k;
   return mediaUrl(k);
 }
 

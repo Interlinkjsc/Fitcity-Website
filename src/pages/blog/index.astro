@@ -3,8 +3,8 @@
 // Thumbnail = mediaUrl(hero_key) khi có; fallback RoundIcon. Breadcrumb + Blog schema.
 import Base from '../../layouts/Base.astro';
 export const prerender = false;
-import { listPosts } from '../../lib/db';
-import { mediaUrl } from '../../lib/media';
+import { listPosts } from '../../lib/erpApi';
+import { mediaUrl, imageKeyUrl } from '../../lib/media';
 import { organizationSchema, breadcrumbSchema } from '../../schema/jsonld';
 import { href } from '../../lib/href';
 import SectionShell from '../../components/SectionShell.astro';
@@ -13,8 +13,7 @@ import Icon from '../../components/Icon.astro';
 import Reveal from '../../components/Reveal.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 
-const db = Astro.locals.runtime.env.DB;
-const posts = await listPosts(db, { status: 'published' });
+const posts = await listPosts();
 const pillar = posts[0];           // bài mới nhất làm nổi bật
 const rest = posts.slice(1);
 
@@ -74,7 +73,7 @@ const blogSchema = {
         <a href={href(`/blog/${pillar.slug}`)} class="card-dark group block p-7 md:p-10 hover:border-lime hover:-translate-y-1">
           <div class="flex flex-col md:flex-row gap-7 md:gap-10 md:items-center">
             {pillar.hero_key
-              ? <img src={mediaUrl(pillar.hero_key)} alt={pillar.title} class="w-full md:w-[300px] aspect-[4/3] object-cover rounded-2xl shrink-0" loading="lazy" />
+              ? <img src={imageKeyUrl(pillar.hero_key) ?? mediaUrl(pillar.hero_key)} alt={pillar.title} class="w-full md:w-[300px] aspect-[4/3] object-cover rounded-2xl shrink-0" loading="lazy" />
               : <RoundIcon color="lime" size="lg"><Icon name="target" /></RoundIcon>}
             <div>
               <span class="inline-block text-xs font-bold uppercase tracking-wider text-lime">Mới nhất</span>
@@ -102,7 +101,7 @@ const blogSchema = {
           <Reveal delay={(i % 3) * 80}>
             <a href={href(`/blog/${p.slug}`)} class="card-dark group flex flex-col h-full overflow-hidden hover:border-lime hover:-translate-y-1">
               {p.hero_key
-                ? <img src={mediaUrl(p.hero_key)} alt={p.title} class="w-full aspect-[16/9] object-cover" loading="lazy" />
+                ? <img src={imageKeyUrl(p.hero_key) ?? mediaUrl(p.hero_key)} alt={p.title} class="w-full aspect-[16/9] object-cover" loading="lazy" />
                 : <div class="w-full aspect-[16/9] flex items-center justify-center bg-night-line/40"><RoundIcon color="lime" size="sm"><Icon name="target" /></RoundIcon></div>}
               <div class="flex flex-col flex-1 p-7">
                 <h3 class="text-lg font-extrabold leading-snug">{p.title}</h3>
