@@ -329,3 +329,36 @@ Vấn đề cũ: admin bắt nhập/dán "R2 key" hoặc bung `<details>` copy k
 - `npm run build` ✅ 0 error (4 lần qua các phase).
 - Login HMAC cookie OK → curl render thật: where-box (branches/programs/posts), per-field hint (settings), alt-label mới + logo where (media), guide (index) — tất cả render đúng.
 - Commit RIÊNG từng phần (UI2.1 / UI2.3 / UI2.2 / UI2.4), KHÔNG push.
+
+---
+
+## FITCITY-UI-3 — Vá triệt để: MỌI ảnh sửa được qua admin theo vị trí — XONG 2026-06-20
+
+50/67 slot trước đây static (`slotImg`) → khách không sửa được. Giờ TẤT CẢ qua bảng `slot_images` (D1) + admin "Ảnh theo vị trí", giữ fallback tĩnh.
+
+**UI3.1 — Bảng + helper**
+- `migrations/0003_slot_images.sql`: `slot_images(slot_id TEXT PK, media_key TEXT NOT NULL DEFAULT '')`.
+- `src/lib/db.ts`: `getSlotImages(db)→Map<slot_id,media_key>` (bỏ row trống), `setSlotImage(db,id,key)` (UPSERT).
+- `src/lib/images.ts`: `resolveSlot(map,slotId,fallbackFile)` → `mediaUrl(key)` nếu có, else `slotImg(fallback)`, else undefined (placeholder, KHÔNG bịa).
+
+**UI3.2 — Thay slotImg→resolveSlot ở MỌI trang** (load `getSlotImages` 1 lần/trang)
+- `index.astro`: hero collage 6 (truyền `images` prop xuống `HeroCollage.astro`), featured, pose before/after, carousel branch hero.
+- `chi-nhanh/[slug].astro`: hero + gallery g1/g2/g3.
+- `chuong-trinh/[program].astro`: lớp + đo trước/sau.
+- `HeroCollage.astro`: thêm prop `images?` (thiếu → fallback slotImg, tương thích ngược).
+
+**UI3.3 — Admin `/admin/anh-vi-tri`** (tab "Ảnh theo vị trí" trong `Admin.astro`)
+- `buildSlots()` → 67 slot nhóm theo group (Thương hiệu / Trang chủ / 11 Chi nhánh / 4 Chương trình), mỗi slot 1 `MediaPicker` (group theo path, value = slot_images). POST lưu mỗi slot qua `setSlotImage`. Hint "đổi ở đây hiện ngay đúng chỗ" + link "Xem trên web ↗".
+
+**UI3.4 — Đồng bộ hero cơ sở**: carousel trang chủ + trang chi tiết CÙNG nguồn `imageKeyUrl(branch.image_key) ?? resolveSlot('branch-<slug>-hero') ?? tĩnh` → đổi 1 chỗ cả 2 đổi.
+
+**UI3.5 — Seed slot_images**: `provision.mjs` + `scripts/preview-seed.mjs` seed mặc định từ ảnh tĩnh public/images (media_key = path, vì ảnh đã ở R2 cùng key), `INSERT OR IGNORE` không đè lựa chọn admin. 65/67 slot có ảnh (2 BoxingKid không có ảnh tĩnh — đúng chủ đích).
+
+**UI3.6 — Verify (preview pm2 `fitcity-preview` :8793, astro dev live source)**
+- `npm run build` ✅ 0 error.
+- `scripts/smoke-slots.mjs`: table OK, seed 65/67, getSlotImages 65 key, override 3 slot đọc lại đúng.
+- E2E curl: override `hero-1`/`branch-hoang-cau-g1`/`program-gymkid-before` → trang công khai render `/media/<key mới>`; reset → về mặc định.
+- Admin authed: trang render đủ **67 label + 67 MediaPicker** (139 astro-island), đủ 13 nhóm. POST save `program-gymkid-after` → `/chuong-trinh/gymkid` đổi ngay (303), reset OK.
+- Commit RIÊNG từng phần (UI3.1 → UI3.6), KHÔNG push.
+
+⚠️ Ghi chú env: `preview-seed.mjs` bước R2 put (`MEDIA.put(buffer)`) crash devalue trên miniflare/wrangler bản hiện tại (pre-existing, KHÔNG do UI3) — D1+migration+slot_images vẫn seed xong trước đó; ảnh R2 đã có sẵn từ lần seed trước nên `/media/` vẫn phục vụ. `smoke-slots.mjs` seed slot_images D1-only né được lỗi này.
