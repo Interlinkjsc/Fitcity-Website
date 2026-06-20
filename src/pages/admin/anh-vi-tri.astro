@@ -1,0 +1,101 @@
+---
+// /admin/anh-vi-tri — "Quản ảnh theo vị trí": gán ảnh cho TỪNG slot (67) trên site.
+// Nguồn slot = admin/slots.js buildSlots() (1 nguồn, khớp trang public). Lưu → bảng slot_images (D1).
+// Public pages đọc qua getSlotImages + resolveSlot → đổi ở đây hiện NGAY đúng chỗ.
+import Admin from '../../layouts/Admin.astro';
+import MediaPicker from '../../components/MediaPicker.vue';
+import { adminEnv } from '../../lib/admin';
+import { getSlotImages, setSlotImage } from '../../lib/db';
+import { buildSlots } from '../../../admin/slots.js';
+
+export const prerender = false;
+
+const env = adminEnv(Astro.locals);
+const db = env.DB;
+if (!db) return new Response('DB not available', { status: 503 });
+
+const slots = buildSlots();
+
+let flash = '';
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  // Chỉ ghi slot có TRONG form (mỗi MediaPicker render 1 hidden input theo slot.id).
+  for (const s of slots) {
+    if (!form.has(s.id)) continue;
+    await setSlotImage(db, s.id, String(form.get(s.id) ?? ''));
+  }
+  return Astro.redirect('/admin/anh-vi-tri?ok=1', 303);
+}
+
+if (Astro.url.searchParams.get('ok')) flash = 'Đã lưu ảnh theo vị trí. Reload trang công khai tương ứng để thấy đổi.';
+
+const slotMap = await getSlotImages(db);
+const assigned = slots.filter((s) => slotMap.get(s.id)).length;
+
+// MediaPicker group lấy theo path slot (images/<group>/...) — khớp media.grp để lọc đúng thư viện.
+const groupFor = (file: string): string => file.split('/')[1] || 'general';
+
+// Link "Xem trên web" theo nhóm slot (mở đúng trang chứa slot đó).
+function viewLink(group: string): string | null {
+  if (group === 'Trang chủ' || group === 'Thương hiệu') return '/';
+  const branch = group.match(/^Chi nhánh: /);
+  if (branch) { const s = slots.find((x) => x.group === group && x.id.startsWith('branch-')); return s ? `/chi-nhanh/${s.id.replace(/^branch-/, '').replace(/-(hero|g\d)$/, '')}` : null; }
+  const prog = group.match(/^Chương trình: /);
+  if (prog) { const s = slots.find((x) => x.group === group); return s ? `/chuong-trinh/${s.id.replace(/^program-/, '').replace(/-(before|after)$/, '')}` : null; }
+  return null;
+}
+
+// Gom theo group, giữ thứ tự xuất hiện trong buildSlots.
+const groups: { name: string; items: typeof slots }[] = [];
+for (const s of slots) {
+  let g = groups.find((x) => x.name === s.group);
+  if (!g) { g = { name: s.group, items: [] }; groups.push(g); }
+  g.items.push(s);
+}
+---
+<Admin title="Ảnh theo vị trí" active="slots">
+  <h1 class="a-h1">Quản ảnh theo vị trí</h1>
+  <p class="a-sub">
+    Mỗi ô dưới đây là MỘT vị trí ảnh trên website (gallery cơ sở, ảnh đo trước/sau chương trình, collage trang chủ…).
+    <strong>Đổi ảnh ở đây hiện NGAY đúng chỗ trên web</strong> — bấm “Chọn ảnh”, lưu, rồi tải lại trang công khai.
+    Đã gán: <strong>{assigned}/{slots.length}</strong> vị trí.
+  </p>
+  {flash && <div class="a-flag ok">{flash}</div>}
+
+  <form method="POST">
+    <div class="a-actions" style="margin-bottom:18px;">
+      <button class="a-btn" type="submit">Lưu tất cả thay đổi</button>
+    </div>
+
+    {groups.map((g) => {
+      const link = viewLink(g.name);
+      return (
+        <div class="a-card">
+          <h2>{g.name}</h2>
+          <div class="a-where">
+            <span>💡 Ảnh nhóm này hiện ở {g.name === 'Thương hiệu' ? 'logo trên toàn site' : g.name === 'Trang chủ' ? 'trang chủ' : g.name.startsWith('Chi nhánh') ? 'trang chi tiết cơ sở' : 'trang chi tiết chương trình'}.</span>
+            {link && <a href={link} target="_blank" rel="noopener">Xem trên web ↗</a>}
+          </div>
+          <div class="slot-grid">
+            {g.items.map((s) => (
+              <div class="slot-cell">
+                <label class="a-l">{s.label}</label>
+                <MediaPicker client:only="vue" name={s.id} group={groupFor(s.file)} value={slotMap.get(s.id) ?? ''} label={s.label} />
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    })}
+
+    <div class="a-actions" style="margin-top:8px;">
+      <button class="a-btn" type="submit">Lưu tất cả thay đổi</button>
+    </div>
+  </form>
+
+  <style is:global>
+    .slot-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px; }
+    .slot-cell { border:1px solid #20211b; border-radius:11px; padding:12px; background:#12130d; }
+    .slot-cell label.a-l { margin-bottom:9px; }
+  </style>
+</Admin>

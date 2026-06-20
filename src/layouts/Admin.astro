@@ -3,7 +3,7 @@
 import '../styles/global.css';
 interface Props {
   title: string;
-  active?: 'home' | 'settings' | 'theme' | 'branches' | 'programs' | 'posts' | 'media';
+  active?: 'home' | 'settings' | 'theme' | 'branches' | 'programs' | 'posts' | 'media' | 'slots';
   bare?: boolean; // true = không hiện thanh điều hướng (trang login)
 }
 const { title, active, bare = false } = Astro.props;
@@ -15,6 +15,7 @@ const tabs = [
   { id: 'programs', label: 'Chương trình', href: '/admin/programs' },
   { id: 'posts', label: 'Cẩm nang', href: '/admin/posts' },
   { id: 'media', label: 'Ảnh', href: '/admin/media' },
+  { id: 'slots', label: 'Ảnh theo vị trí', href: '/admin/anh-vi-tri' },
 ];
 ---
 <!doctype html>
