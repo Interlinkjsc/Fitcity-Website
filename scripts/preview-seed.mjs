@@ -6,6 +6,7 @@ import { getPlatformProxy } from 'wrangler';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, relative, basename } from 'node:path';
 import matter from 'gray-matter';
+import { buildSlots } from '../admin/slots.js';
 
 const ROOT = process.cwd();
 const PUB = join(ROOT, 'public');
@@ -88,6 +89,16 @@ for (const it of imgs) {
 }
 console.log(`✓ R2 images: ${up}/${imgs.length} put`);
 
+// 4) slot_images — seed mặc định: mỗi slot có file tĩnh trong public/images → media_key = chính path đó
+// (ảnh đã ở R2 cùng key). OR IGNORE: không đè lựa chọn admin đã lưu. Trang public đọc qua getSlotImages.
+let seededSlots = 0;
+for (const s of buildSlots()) {
+  if (!existsSync(join(PUB, s.file))) continue;
+  await run(`INSERT OR IGNORE INTO slot_images (slot_id, media_key) VALUES ('${esc(s.id)}','${esc(s.file)}')`);
+  seededSlots++;
+}
+console.log(`✓ slot_images seed: ${seededSlots} slot có ảnh tĩnh`);
+
 const c = async (t) => (await DB.prepare(`SELECT count(*) c FROM ${t}`).first()).c;
-console.log(`VERIFY via proxy → branches=${await c('branches')} programs=${await c('programs')} posts=${await c('posts')} media=${await c('media')} settings=${await c('settings')}`);
+console.log(`VERIFY via proxy → branches=${await c('branches')} programs=${await c('programs')} posts=${await c('posts')} media=${await c('media')} settings=${await c('settings')} slot_images=${await c('slot_images')}`);
 await dispose();

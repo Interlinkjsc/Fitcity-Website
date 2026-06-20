@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import crypto from 'node:crypto';
 import matter from 'gray-matter';
+import { buildSlots } from './admin/slots.js';
 
 const execFileP = promisify(execFile);
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -237,7 +238,16 @@ ON CONFLICT(slug) DO UPDATE SET title=excluded.title, excerpt=excluded.excerpt, 
   status=excluded.status, published_at=excluded.published_at, updated_at=excluded.updated_at;`);
   }
 
-  log(`   • settings=${SETTINGS.length} · branches=${branches.length} · programs=${programs.length} · posts=${blogFiles.length}`);
+  // slot_images — seed mặc định: slot có ảnh tĩnh trong public/images → media_key = chính path đó
+  // (ảnh đã sync R2 cùng key). OR IGNORE để KHÔNG đè lựa chọn admin đã lưu khi re-provision.
+  let slotSeed = 0;
+  for (const s of buildSlots()) {
+    if (!existsSync(join(PUB, s.file))) continue;
+    stmts.push(`INSERT OR IGNORE INTO slot_images (slot_id, media_key) VALUES ('${esc(s.id)}', '${esc(s.file)}');`);
+    slotSeed++;
+  }
+
+  log(`   • settings=${SETTINGS.length} · branches=${branches.length} · programs=${programs.length} · posts=${blogFiles.length} · slot_images=${slotSeed}`);
   if (DRY) { log('   • (dry) bỏ qua ghi D1.'); return { branches: branches.length, programs: programs.length, posts: blogFiles.length }; }
   d1exec(stmts.join('\n'));
   log('   ✅ seed content xong.');
