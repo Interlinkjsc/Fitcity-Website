@@ -80,8 +80,13 @@ const logoDarkKey = settings.logo_dark_key || '';
 const items = await listMedia(db);
 ---
 <Admin title="Ảnh" active="media">
-  <h1 class="a-h1">Thư viện ảnh & logo</h1>
-  <p class="a-sub">Tải ảnh lên thư viện chung. Ở các mục Cơ sở / Chương trình / Cẩm nang, bấm “Chọn ảnh” để chọn trực quan — không cần nhớ đường dẫn.</p>
+  <h1 class="a-h1">Kho ảnh chung</h1>
+  <div class="a-card" style="border-color:#ec6b25; background:#1f160d; margin-bottom:18px;">
+    <p style="margin:0; font-size:14.5px; line-height:1.7; color:#f0ead9;">
+      📚 <b>Đây là KHO ẢNH chung.</b> Ảnh tải lên đây <b style="color:#f08b24;">chưa hiện trên web</b> — nó chỉ nằm trong thư viện để dùng dần.<br />
+      👉 Muốn ảnh <b>hiện ở một chỗ</b> (cơ sở, chương trình, cẩm nang, logo): vào <b>mục đó</b> → bấm nút <b style="color:#f08b24;">“Chọn ảnh”</b> → chọn từ kho này, <b>hoặc tải ảnh mới ngay tại đó</b> (ảnh sẽ tự gắn vào đúng chỗ).
+    </p>
+  </div>
   {flash && <div class="a-flag ok">{flash}</div>}
   {flashErr && <div class="a-flag err">{flashErr}</div>}
 
