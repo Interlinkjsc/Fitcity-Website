@@ -1,7 +1,7 @@
 ---
 import type { D1Database } from '@cloudflare/workers-types';
 import Base from '../layouts/Base.astro';
-import { getBranches, getPrograms, getSettings } from '../lib/db';
+import { getBranches, getPrograms, getSettings, getSlotImages } from '../lib/db';
 import { organizationSchema, websiteSchema } from '../schema/jsonld';
 import { href } from '../lib/href';
 import Button from '../components/Button.astro';
@@ -14,17 +14,19 @@ import HugeBand from '../components/HugeBand.astro';
 import HeroCollage from '../components/HeroCollage.astro';
 import BranchCarousel from '../components/BranchCarousel.vue';
 import Icon from '../components/Icon.astro';
-import { slotImg } from '../lib/images';
+import { slotImg, resolveSlot } from '../lib/images';
+import { imageKeyUrl } from '../lib/media';
 
 export const prerender = false;
 
 const env = (Astro.locals as { runtime?: { env: { DB: D1Database } } }).runtime?.env;
 if (!env?.DB) return new Response('DB not available', { status: 503 });
 
-const [branches, programs, settings] = await Promise.all([
+const [branches, programs, settings, slotMap] = await Promise.all([
   getBranches(env.DB),
   getPrograms(env.DB),
   getSettings(env.DB),
+  getSlotImages(env.DB),
 ]);
 // Logo CMS: settings.logo_key/logo_dark_key (R2) → Nav/Footer; thiếu → fallback slot tĩnh trong component.
 const logoKey = settings.logo_key || undefined;
@@ -34,12 +36,19 @@ const homeHeroHeading = settings.home_hero_heading || 'Đã khai trương khắp
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const featured = branches[0]; // chi nhánh nổi bật
-// Ảnh slot (dashboard ghi đè được) — undefined → MediaFrame hiện placeholder.
-const featuredImg = slotImg('images/home/featured.webp');
-const poseBeforeImg = slotImg('images/home/pose-before.webp');
-const poseAfterImg = slotImg('images/home/pose-after.webp');
-// Carousel: gắn ảnh hero chi nhánh (fallback gradient trong component).
-const carouselBranches = branches.map((b) => ({ ...b, img: slotImg(`images/branches/${b.slug}-hero.webp`) }));
+// Ảnh slot (admin /admin/anh-vi-tri ghi đè được) — undefined → MediaFrame hiện placeholder.
+const featuredImg = resolveSlot(slotMap, 'home-featured', 'images/home/featured.webp');
+const poseBeforeImg = resolveSlot(slotMap, 'home-pose-before', 'images/home/pose-before.webp');
+const poseAfterImg = resolveSlot(slotMap, 'home-pose-after', 'images/home/pose-after.webp');
+// Hero collage 6 tile — truyền src đã phân giải xuống HeroCollage (đồng bộ slot hero-1..6).
+const heroTiles = [1, 2, 3, 4, 5, 6].map((i) =>
+  resolveSlot(slotMap, `hero-${i}`, `images/home/hero-${i}.webp`),
+);
+// Carousel: hero chi nhánh — CÙNG nguồn với trang chi tiết (image_key D1 → slot branch-<slug>-hero → tĩnh).
+const carouselBranches = branches.map((b) => ({
+  ...b,
+  img: imageKeyUrl(b.image_key) ?? resolveSlot(slotMap, `branch-${b.slug}-hero`, `images/branches/${b.slug}-hero.webp`),
+}));
 
 // Chương trình → ẢNH THẬT từng lớp (slot images/programs/<slug>.webp, dashboard ghi đè được).
 // BoxingKid là nội dung MỚI, web cũ chưa có ảnh boxing → slotImg trả undefined → MediaFrame hiện
@@ -81,7 +90,7 @@ const BRAND_SVG: Record<string, string> = {
   </div>
 
   <!-- HERO COLLAGE (nền đen, wordmark FITCITY khổng lồ + ảnh rải rác) -->
-  <HeroCollage />
+  <HeroCollage images={heroTiles} />
 
   <!-- CAROUSEL chi nhánh xoay -->
   <SectionShell tone="soft" pad="md">

@@ -3,7 +3,7 @@
 // Dark Phive-faithful: title KHỔNG LỒ + E-E-A-T. Service + FAQ + Breadcrumb JSON-LD.
 import type { D1Database } from '@cloudflare/workers-types';
 import Base from '../../layouts/Base.astro';
-import { getPrograms } from '../../lib/db';
+import { getPrograms, getSlotImages } from '../../lib/db';
 import { programLocale } from '../../lib/program-content';
 import { organizationSchema, programServiceSchema, faqSchema, breadcrumbSchema } from '../../schema/jsonld';
 import { href } from '../../lib/href';
@@ -14,7 +14,7 @@ import RoundIcon from '../../components/RoundIcon.astro';
 import Icon from '../../components/Icon.astro';
 import Reveal from '../../components/Reveal.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
-import { slotImg } from '../../lib/images';
+import { resolveSlot } from '../../lib/images';
 import { imageKeyUrl } from '../../lib/media';
 
 export const prerender = false;
@@ -23,16 +23,17 @@ const env = (Astro.locals as { runtime?: { env: { DB: D1Database } } }).runtime?
 if (!env?.DB) return new Response('DB not available', { status: 503 });
 
 const { program: programSlug } = Astro.params;
-const programs = await getPrograms(env.DB);
+const [programs, slotMap] = await Promise.all([getPrograms(env.DB), getSlotImages(env.DB)]);
 const program = programs.find((p) => p.slug === programSlug);
 if (!program) return new Response(null, { status: 404 });
 
 const loc = programLocale(program.slug);
 
-// Ảnh lớp: ưu tiên image_key (R2 qua /media/), fallback slot tĩnh, thiếu cả hai → MediaFrame placeholder (không bịa).
-const classImg = imageKeyUrl(program.image_key) ?? slotImg(`images/programs/${program.slug}.webp`);
-const beforeImg = slotImg(`images/programs/${program.slug}-before.webp`);
-const afterImg = slotImg(`images/programs/${program.slug}-after.webp`);
+// Ảnh lớp: ưu tiên image_key (/admin/chương trình), rồi slot program-<slug> (/admin/anh-vi-tri), rồi tĩnh.
+// Đo trước/sau: slot program-<slug>-before/-after (admin gán được). Thiếu hết → placeholder, KHÔNG bịa.
+const classImg = imageKeyUrl(program.image_key) ?? resolveSlot(slotMap, `program-${program.slug}`, `images/programs/${program.slug}.webp`);
+const beforeImg = resolveSlot(slotMap, `program-${program.slug}-before`, `images/programs/${program.slug}-before.webp`);
+const afterImg = resolveSlot(slotMap, `program-${program.slug}-after`, `images/programs/${program.slug}-after.webp`);
 
 // Các chương trình KHÁC (điều hướng chéo).
 const others = programs.filter((p) => p.slug !== program.slug);

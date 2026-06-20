@@ -3,7 +3,10 @@ import Button from './Button.astro';
 import { href } from '../lib/href';
 import { slotImg } from '../lib/images';
 // HeroCollage — hero nền đen: COLLAGE ảnh nhỏ trẻ tập rải rác quanh wordmark "FITCITY" khổng lồ giữa màn.
-// Ảnh thật từ slot images/home/hero-N.webp (dashboard ghi đè được); thiếu → placeholder gradient tối.
+// Ảnh thật từ slot hero-1..6 (admin /admin/anh-vi-tri ghi đè được); thiếu → placeholder gradient tối.
+// `images` (đã phân giải qua resolveSlot ở page) ưu tiên; thiếu prop → fallback slotImg tĩnh (tương thích ngược).
+interface Props { images?: (string | undefined)[]; }
+const { images } = Astro.props;
 // Mỗi tile: vị trí (top/left), kích thước, độ xoay, ratio, hệ số parallax, nhãn, src.
 const tiles = [
   { pos: 'top-[8%] left-[3%]',    w: 'w-28 md:w-44',  ratio: '3/4', rot: '-rotate-6', par: '0.12', label: 'GymKid' },
@@ -12,7 +15,7 @@ const tiles = [
   { pos: 'bottom-[8%] right-[8%]',w: 'w-28 md:w-40',  ratio: '3/4', rot: '-rotate-3', par: '0.10', label: 'Tư thế' },
   { pos: 'top-[42%] left-[-2%]',  w: 'w-24 md:w-32',  ratio: '1/1', rot: 'rotate-6',  par: '0.22', label: 'Khởi động' },
   { pos: 'top-[46%] right-[-1%]', w: 'w-24 md:w-36',  ratio: '1/1', rot: '-rotate-6', par: '0.20', label: 'Nhóm nhỏ' },
-].map((t, i) => ({ ...t, src: slotImg(`images/home/hero-${i + 1}.webp`) }));
+].map((t, i) => ({ ...t, src: images?.[i] ?? slotImg(`images/home/hero-${i + 1}.webp`) }));
 ---
 <section class="relative bg-night overflow-hidden">
   <!-- vầng sáng cam brand mờ phía sau wordmark -->
