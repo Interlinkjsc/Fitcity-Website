@@ -30,12 +30,12 @@
      nếu k thì dấu dòng dưới đè đáy dòng trên (BUG-1). padding-block chừa chỗ mark khỏi bị overflow-hidden cắt.
      .huge  = band khổng lồ (clamp tới ~18vw). .huge-md = bản nhỏ hơn cho cụm nhiều dòng. */
   .huge {
-    @apply font-display uppercase font-normal text-[clamp(64px,18vw,260px)] leading-[1.0] tracking-[-0.01em] [text-wrap:balance];
-    padding-block: 0.06em;
+    @apply font-display uppercase font-normal text-[clamp(64px,18vw,260px)] leading-[1.08] tracking-[-0.01em] [text-wrap:balance];
+    padding-block: 0.12em;
   }
   .huge-md {
-    @apply font-display uppercase font-normal text-[clamp(44px,9vw,140px)] leading-[1.02] tracking-[-0.01em] [text-wrap:balance];
-    padding-block: 0.06em;
+    @apply font-display uppercase font-normal text-[clamp(44px,9vw,140px)] leading-[1.16] tracking-[-0.01em] [text-wrap:balance];
+    padding-block: 0.12em;
   }
   /* viền chữ rỗng (outline) cho biến tấu band */
   .text-outline {

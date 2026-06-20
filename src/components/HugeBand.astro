@@ -15,7 +15,7 @@ const wordCls = { lime: 'text-forest', night: 'text-lime', forest: 'text-brand' 
 const subCls = { lime: 'text-forest/75', night: 'text-mut', forest: 'text-white/80' }[tone];
 const alignCls = align === 'center' ? 'text-center items-center' : 'text-left items-start';
 ---
-<section class={`overflow-hidden ${toneCls} py-20 md:py-32 ${extra}`.trim()}>
+<section class={`overflow-hidden ${toneCls} py-16 md:py-24 ${extra}`.trim()}>
   <div class={`wrap flex flex-col ${alignCls}`}>
     <h2 class={`huge ${wordCls}`} data-reveal>{word}</h2>
     {tone === 'forest' && <div class="wavy w-40 max-w-full mt-5" data-reveal style="--reveal-delay:90ms" aria-hidden="true"></div>}
