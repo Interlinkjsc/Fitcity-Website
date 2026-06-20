@@ -26,6 +26,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // OG image tuyệt đối (social yêu cầu URL đầy đủ); ảnh thật thay sau khi có asset Drive.
 const ogImageUrl = new URL(ogImage, Astro.site).href;
 const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+// THEME runtime: đọc màu brand từ D1 settings (admin /admin/theme) → override CSS var. Thiếu → dùng default global.css.
+let themeStyle = '';
+try {
+  const _env = (Astro.locals as any).runtime?.env;
+  if (_env?.DB) {
+    const r = await _env.DB.prepare("SELECT key, value FROM settings WHERE key IN ('brand_forest','brand_orange')").all();
+    const m = Object.fromEntries((((r as any).results) || []).map((x: any) => [x.key, x.value]));
+    const parts: string[] = [];
+    if (m.brand_forest) parts.push(`--c-forest:${m.brand_forest} !important`);
+    if (m.brand_orange) parts.push(`--c-orange:${m.brand_orange} !important`);
+    if (parts.length) themeStyle = `:root{${parts.join(';')}}`;
+  }
+} catch { /* build/prerender không có DB → bỏ qua, dùng default */ }
 ---
 <!doctype html>
 <html lang="vi">
@@ -33,6 +46,7 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
+  {themeStyle && <style set:html={themeStyle} />}
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   {noindex

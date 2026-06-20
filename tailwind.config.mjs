@@ -6,10 +6,11 @@ export default {
       colors: {
         // BRAND CHÍNH (anh Quân duyệt 2026-06-19): chỉ 2 màu — xanh #016F44 + cam #EC6B25.
         night: { DEFAULT: '#0d0d0b', soft: '#141414', card: '#1a1a17', line: '#2b2b26' },
-        // 'lime' = token accent CHÍNH (giữ tên cũ để khỏi đụng ~15 file) nhưng value = CAM brand #EC6B25.
-        lime: { DEFAULT: '#EC6B25', dark: '#d8551f', soft: '#f3a06a' }, // accent CHÍNH — chữ khổng lồ + CTA (CAM brand)
-        forest: { DEFAULT: '#016F44', dark: '#014d2f' }, // xanh brand (hex anh Quân) — CHỮ trên nền cam + nền block xanh
-        brand: { DEFAULT: '#EC6B25', dark: '#d8551f', light: '#f08b24' }, // cam brand — icon tròn
+        // 2 màu brand = CSS VAR (admin /admin/theme chỉnh runtime). Mặc định ở global.css :root.
+        // 'lime' & 'brand' = CAM brand (--c-orange); 'forest' = XANH brand (--c-forest). alpha vẫn chạy qua <alpha-value>.
+        lime: { DEFAULT: 'rgb(var(--c-orange) / <alpha-value>)', dark: '#d8551f', soft: '#f3a06a' },
+        forest: { DEFAULT: 'rgb(var(--c-forest) / <alpha-value>)', dark: '#014d2f' },
+        brand: { DEFAULT: 'rgb(var(--c-orange) / <alpha-value>)', dark: '#d8551f', light: '#f08b24' },
         leaf: { DEFAULT: '#28b867', dark: '#1f9b56' },                    // xanh lá phụ — icon sức khoẻ
         sky: { DEFAULT: '#3aa0e8' },                                      // xanh dương phụ — icon
         cloud: '#e8e8e3',     // chữ phụ trên nền đen

@@ -3,13 +3,14 @@
 import '../styles/global.css';
 interface Props {
   title: string;
-  active?: 'home' | 'settings' | 'branches' | 'programs' | 'posts' | 'media';
+  active?: 'home' | 'settings' | 'theme' | 'branches' | 'programs' | 'posts' | 'media';
   bare?: boolean; // true = không hiện thanh điều hướng (trang login)
 }
 const { title, active, bare = false } = Astro.props;
 const tabs = [
   { id: 'home', label: 'Tổng quan', href: '/admin' },
   { id: 'settings', label: 'Cấu hình', href: '/admin/settings' },
+  { id: 'theme', label: 'Màu', href: '/admin/theme' },
   { id: 'branches', label: 'Cơ sở', href: '/admin/branches' },
   { id: 'programs', label: 'Chương trình', href: '/admin/programs' },
   { id: 'posts', label: 'Cẩm nang', href: '/admin/posts' },

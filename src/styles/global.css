@@ -6,6 +6,8 @@
 @tailwind utilities;
 
 @layer base {
+  /* MÀU BRAND mặc định (RGB channels) — admin /admin/theme inject :root để chỉnh runtime. */
+  :root { --c-forest: 1 111 68; --c-orange: 236 107 37; }
   html { scroll-behavior: smooth; }
   /* NỀN ĐEN toàn trang + chữ trắng — Phive-faithful.
      overflow-x-hidden = chặn scroll ngang khi chữ KHỔNG LỒ / tile collage tràn mép trên mobile. */
