@@ -91,7 +91,7 @@ const programs = await getPrograms(db);
       </div>
       <div class="a-row">
         <label class="a-l">Ảnh đại diện chương trình</label>
-        <MediaPicker client:load name="image_key" group="programs" value={e?.image_key ?? ''} />
+        <MediaPicker client:load name="image_key" group="programs" value={e?.image_key ?? ''} label="Ảnh đại diện chương trình" />
       </div>
       <div class="a-actions" style="margin-top:14px;">
         <button class="a-btn" type="submit">{e ? 'Lưu thay đổi' : 'Thêm chương trình'}</button>

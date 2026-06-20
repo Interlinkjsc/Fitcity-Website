@@ -20,6 +20,7 @@
     <teleport to="body">
       <div v-if="open" class="mp-overlay" @click.self="closeModal" @keydown.esc="closeModal">
         <div class="mp-modal" role="dialog" aria-modal="true">
+          <div v-if="label" class="mp-for">Chọn ảnh cho: <strong>{{ label }}</strong></div>
           <div class="mp-head">
             <div class="mp-tabs">
               <button
@@ -91,6 +92,8 @@ const props = defineProps({
   name: { type: String, required: true },
   group: { type: String, default: 'general' },
   value: { type: String, default: '' },
+  // Nói rõ ảnh này dùng cho CHỖ NÀO (vd "Ảnh hero cơ sở") → hiện ở tiêu đề modal.
+  label: { type: String, default: '' },
 });
 
 const apiBase = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
@@ -232,6 +235,10 @@ onBeforeUnmount(() => {
   background: var(--mp-card); border: 1px solid var(--mp-line); border-radius: 16px;
   overflow: hidden; box-shadow: 0 30px 80px -20px rgba(0,0,0,.7);
 }
+.mp-for {
+  padding: 12px 16px 0; font-size: 14px; color: #c8cbbf;
+}
+.mp-for strong { color: #fff; }
 .mp-head {
   display: flex; align-items: center; justify-content: space-between;
   padding: 12px 14px; border-bottom: 1px solid var(--mp-line);
