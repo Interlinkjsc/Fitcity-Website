@@ -19,6 +19,19 @@ export function imageKeyUrl(imageKey?: string | null): string | undefined {
   return mediaUrl(k);
 }
 
+/**
+ * Suy "mô tả ảnh ngắn" (alt) từ tên file khi người dùng để trống.
+ * vd 'cau-giay-hero.webp' → 'Cau giay hero'. KHÔNG bắt người không-code phải nhập alt.
+ */
+export function altFromFilename(filename?: string | null): string {
+  const name = (filename ?? '').split('/').pop() ?? '';
+  const dot = name.lastIndexOf('.');
+  const base = dot > 0 ? name.slice(0, dot) : name;
+  const words = base.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!words) return 'Ảnh FitCity';
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 /** Đoán Content-Type từ đuôi file cho route /media (R2 metadata có thể trống). */
 export function contentTypeFor(key: string): string {
   const ext = key.toLowerCase().split('.').pop() ?? '';

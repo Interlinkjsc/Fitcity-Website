@@ -81,6 +81,15 @@ const tabs = [
     .a-mut { color:#9a9e90; font-size:13px; }
     a.a-link { color:#ec6b25; }
     .a-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    /* Dòng gợi ý "field này là gì + để trống được" cho người không-code */
+    .a-hint { color:#9a9e90; font-size:12.5px; line-height:1.5; margin:6px 0 0; }
+    .a-hint a { color:#ec6b25; text-decoration:none; font-weight:600; white-space:nowrap; }
+    .a-hint a:hover { text-decoration:underline; }
+    /* Hộp "hiện ở đâu trên web" đầu mỗi nhóm field + link Xem trên web */
+    .a-where { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; background:#12160d;
+      border:1px solid #2c4a1c; border-radius:9px; padding:9px 12px; margin:0 0 16px; font-size:13px; color:#bcc6b0; }
+    .a-where a { color:#ec6b25; text-decoration:none; font-weight:700; white-space:nowrap; }
+    .a-where a:hover { text-decoration:underline; }
   </style>
 </head>
 <body>

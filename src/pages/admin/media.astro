@@ -4,7 +4,8 @@ import Admin from '../../layouts/Admin.astro';
 import MediaPicker from '../../components/MediaPicker.vue';
 import { adminEnv, slugify } from '../../lib/admin';
 import { listMedia, addMedia, deleteMedia, getSettings, setSetting } from '../../lib/db';
-import { mediaUrl } from '../../lib/media';
+import { mediaUrl, altFromFilename } from '../../lib/media';
+import { href } from '../../lib/href';
 
 export const prerender = false;
 
@@ -49,12 +50,13 @@ if (Astro.request.method === 'POST') {
     if (!bucket) return Astro.redirect('/admin/media?err=nobucket', 303);
     const file = form.get('file');
     const group = String(form.get('group') ?? 'general');
-    const alt = String(form.get('alt') ?? '');
     const keyOverride = String(form.get('key') ?? '').trim();
     if (!file || typeof file === 'string' || (file as File).size === 0) {
       return Astro.redirect('/admin/media?err=nofile', 303);
     }
     const f = file as File;
+    // Mô tả ảnh không bắt buộc — trống thì tự suy từ tên file.
+    const alt = String(form.get('alt') ?? '').trim() || altFromFilename(f.name);
     const key = keyOverride.replace(/^\/+/, '') || safeKey(group, f.name);
     const buf = await f.arrayBuffer();
     await bucket.put(key, buf, { httpMetadata: { contentType: f.type || 'application/octet-stream' } });
@@ -99,8 +101,9 @@ const items = await listMedia(db);
           </select>
         </div>
         <div class="a-row">
-          <label class="a-l" for="alt">Mô tả ảnh (alt)</label>
-          <input class="a-in" id="alt" name="alt" placeholder="Phòng tập FitCity Cầu Giấy" />
+          <label class="a-l" for="alt">Mô tả ảnh ngắn (giúp Google & người khiếm thị hiểu — không bắt buộc)</label>
+          <input class="a-in" id="alt" name="alt" placeholder="VD: Phòng tập FitCity Cầu Giấy buổi tối" />
+          <p class="a-hint">💡 Để trống cũng được — hệ thống tự lấy theo tên tệp ảnh.</p>
         </div>
       </div>
       <button class="a-btn" type="submit">Tải lên</button>

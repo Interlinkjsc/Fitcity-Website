@@ -3,7 +3,7 @@
 import type { APIRoute } from 'astro';
 import { adminEnv, slugify } from '../../../lib/admin';
 import { addMedia } from '../../../lib/db';
-import { mediaUrl } from '../../../lib/media';
+import { mediaUrl, altFromFilename } from '../../../lib/media';
 
 export const prerender = false;
 
@@ -36,11 +36,12 @@ export const POST: APIRoute = async ({ locals, request }) => {
     const form = await request.formData();
     const file = form.get('file');
     const group = String(form.get('group') ?? 'general');
-    const alt = String(form.get('alt') ?? '');
     if (!file || typeof file === 'string' || (file as File).size === 0) {
       return json({ error: 'Chưa chọn tệp ảnh.' }, 400);
     }
     const f = file as File;
+    // Mô tả ảnh không bắt buộc — trống thì tự suy từ tên file.
+    const alt = String(form.get('alt') ?? '').trim() || altFromFilename(f.name);
     const key = safeKey(group, f.name);
     const buf = await f.arrayBuffer();
     await bucket.put(key, buf, {
