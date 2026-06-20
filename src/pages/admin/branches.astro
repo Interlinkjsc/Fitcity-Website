@@ -1,7 +1,7 @@
 ---
 // /admin/branches — CRUD cơ sở (D1). List + form thêm/sửa + xoá + sort + chọn ảnh hero (MediaPicker).
 import Admin from '../../layouts/Admin.astro';
-import Gallery from '../../components/Gallery.astro';
+import MediaPicker from '../../components/MediaPicker.vue';
 import { adminEnv, slugify } from '../../lib/admin';
 import { getBranches, getBranchById, saveBranch, deleteBranch } from '../../lib/db';
 import { imageKeyUrl } from '../../lib/media';
@@ -107,13 +107,9 @@ const e = editing;
       </div>
 
       <div class="a-row">
-        <label class="a-l" for="image_key">Ảnh hero (R2 key) — chọn từ thư viện hoặc dán key</label>
-        <input class="a-in" id="image_key" name="image_key" value={e?.image_key ?? ''} placeholder="branches/cau-giay-hero.webp" />
+        <label class="a-l">Ảnh đại diện (hero)</label>
+        <MediaPicker client:load name="image_key" group="branches" value={e?.image_key ?? ''} />
       </div>
-      <details>
-        <summary class="a-mut" style="cursor:pointer; margin-bottom:10px;">Chọn ảnh từ thư viện (nhóm branches) ▾</summary>
-        <Gallery db={db} group="branches" picker name="_pick" selected={e?.image_key ?? ''} />
-      </details>
 
       <div class="a-actions" style="margin-top:14px;">
         <button class="a-btn" type="submit">{e ? 'Lưu thay đổi' : 'Thêm cơ sở'}</button>
@@ -153,13 +149,4 @@ const e = editing;
       </tbody>
     </table>
   </div>
-
-  <script>
-    // MediaPicker → đổ key vào ô image_key (Gallery bắn CustomEvent 'media:pick' bubbling).
-    document.addEventListener('media:pick', (ev) => {
-      const key = (ev as CustomEvent).detail?.key;
-      const input = document.getElementById('image_key') as HTMLInputElement | null;
-      if (input && key) input.value = key;
-    });
-  </script>
 </Admin>

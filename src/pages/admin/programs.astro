@@ -1,7 +1,7 @@
 ---
 // /admin/programs — CRUD chương trình (D1). List + form thêm/sửa + xoá + chọn ảnh (MediaPicker).
 import Admin from '../../layouts/Admin.astro';
-import Gallery from '../../components/Gallery.astro';
+import MediaPicker from '../../components/MediaPicker.vue';
 import { adminEnv, slugify } from '../../lib/admin';
 import { getPrograms, getProgramById, saveProgram, deleteProgram } from '../../lib/db';
 import { imageKeyUrl } from '../../lib/media';
@@ -90,13 +90,9 @@ const programs = await getPrograms(db);
         <textarea class="a-in" id="body" name="body" style="min-height:160px;">{e?.body ?? ''}</textarea>
       </div>
       <div class="a-row">
-        <label class="a-l" for="image_key">Ảnh (R2 key)</label>
-        <input class="a-in" id="image_key" name="image_key" value={e?.image_key ?? ''} placeholder="programs/gymkid.webp" />
+        <label class="a-l">Ảnh đại diện chương trình</label>
+        <MediaPicker client:load name="image_key" group="programs" value={e?.image_key ?? ''} />
       </div>
-      <details>
-        <summary class="a-mut" style="cursor:pointer; margin-bottom:10px;">Chọn ảnh từ thư viện (nhóm programs) ▾</summary>
-        <Gallery db={db} group="programs" picker name="_pick" selected={e?.image_key ?? ''} />
-      </details>
       <div class="a-actions" style="margin-top:14px;">
         <button class="a-btn" type="submit">{e ? 'Lưu thay đổi' : 'Thêm chương trình'}</button>
         {e && <a class="a-btn ghost" href="/admin/programs">Huỷ / Thêm mới</a>}
@@ -135,12 +131,4 @@ const programs = await getPrograms(db);
       </tbody>
     </table>
   </div>
-
-  <script>
-    document.addEventListener('media:pick', (ev) => {
-      const key = (ev as CustomEvent).detail?.key;
-      const input = document.getElementById('image_key') as HTMLInputElement | null;
-      if (input && key) input.value = key;
-    });
-  </script>
 </Admin>

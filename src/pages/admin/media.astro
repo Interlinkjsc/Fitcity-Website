@@ -1,7 +1,7 @@
 ---
 // /admin/media — T3.5d: upload ảnh (R2.put + addMedia), gallery + xoá, đổi logo (settings.logo_key/logo_dark_key).
 import Admin from '../../layouts/Admin.astro';
-import Gallery from '../../components/Gallery.astro';
+import MediaPicker from '../../components/MediaPicker.vue';
 import { adminEnv, slugify } from '../../lib/admin';
 import { listMedia, addMedia, deleteMedia, getSettings, setSetting } from '../../lib/db';
 import { mediaUrl } from '../../lib/media';
@@ -79,7 +79,7 @@ const items = await listMedia(db);
 ---
 <Admin title="Ảnh" active="media">
   <h1 class="a-h1">Thư viện ảnh & logo</h1>
-  <p class="a-sub">Tải ảnh lên R2; dùng key ở các mục Cơ sở / Chương trình / Cẩm nang. Ảnh phục vụ qua <code>/media/&lt;key&gt;</code>.</p>
+  <p class="a-sub">Tải ảnh lên thư viện chung. Ở các mục Cơ sở / Chương trình / Cẩm nang, bấm “Chọn ảnh” để chọn trực quan — không cần nhớ đường dẫn.</p>
   {flash && <div class="a-flag ok">{flash}</div>}
   {flashErr && <div class="a-flag err">{flashErr}</div>}
 
@@ -99,12 +99,8 @@ const items = await listMedia(db);
           </select>
         </div>
         <div class="a-row">
-          <label class="a-l" for="alt">Alt (mô tả ảnh)</label>
+          <label class="a-l" for="alt">Mô tả ảnh (alt)</label>
           <input class="a-in" id="alt" name="alt" placeholder="Phòng tập FitCity Cầu Giấy" />
-        </div>
-        <div class="a-row">
-          <label class="a-l" for="key">Key tuỳ chỉnh (trống = tự sinh từ nhóm + tên)</label>
-          <input class="a-in" id="key" name="key" placeholder="branches/cau-giay-hero.webp" />
         </div>
       </div>
       <button class="a-btn" type="submit">Tải lên</button>
@@ -118,20 +114,14 @@ const items = await listMedia(db);
       <input type="hidden" name="_action" value="set_logo" />
       <div class="a-grid2">
         <div class="a-row">
-          <label class="a-l" for="logo_key">Logo (nền sáng) — R2 key</label>
-          <input class="a-in" id="logo_key" name="logo_key" value={logoKey} placeholder="logo/logo.webp" />
-          {logoKey && <img src={mediaUrl(logoKey)} alt="logo" style="height:38px; margin-top:8px; background:#fff; padding:4px; border-radius:6px;" />}
+          <label class="a-l">Logo (nền sáng)</label>
+          <MediaPicker client:load name="logo_key" group="logo" value={logoKey} />
         </div>
         <div class="a-row">
-          <label class="a-l" for="logo_dark_key">Logo trắng (footer) — R2 key</label>
-          <input class="a-in" id="logo_dark_key" name="logo_dark_key" value={logoDarkKey} placeholder="logo/logo-dark.webp" />
-          {logoDarkKey && <img src={mediaUrl(logoDarkKey)} alt="logo trắng" style="height:38px; margin-top:8px; background:#16170f; padding:4px; border-radius:6px;" />}
+          <label class="a-l">Logo trắng (footer)</label>
+          <MediaPicker client:load name="logo_dark_key" group="logo" value={logoDarkKey} />
         </div>
       </div>
-      <details>
-        <summary class="a-mut" style="cursor:pointer; margin-bottom:10px;">Chọn từ thư viện (nhóm logo) — bấm để chép key, dán vào ô trên ▾</summary>
-        <Gallery db={db} group="logo" picker name="_pick" selected={logoKey} />
-      </details>
       <button class="a-btn" type="submit" style="margin-top:8px;">Lưu logo</button>
     </form>
   </div>
@@ -146,7 +136,7 @@ const items = await listMedia(db);
           <li style="background:#0d0e0a; border:1px solid #23241f; border-radius:10px; overflow:hidden;">
             <img src={mediaUrl(m.key)} alt={m.alt} style="width:100%; aspect-ratio:1; object-fit:cover; display:block;" loading="lazy" />
             <div style="padding:7px 9px;">
-              <div style="font-size:11px; color:#c8cbbf; word-break:break-all;">{m.key}</div>
+              <div style="font-size:11px; color:#c8cbbf; word-break:break-all;">{m.filename || m.alt || '—'}</div>
               <div class="a-mut" style="font-size:11px; margin-top:2px;">{m.grp} · {(m.bytes / 1024).toFixed(0)}KB</div>
               <form method="POST" onsubmit="return confirm('Xoá ảnh này khỏi R2 + thư viện?')" style="margin-top:6px;">
                 <input type="hidden" name="_action" value="delete" />
@@ -159,13 +149,4 @@ const items = await listMedia(db);
       </ul>
     )}
   </div>
-
-  <script>
-    // Picker logo → đổ vào ô logo_key (ô nền sáng). Logo trắng dán tay nếu cần.
-    document.addEventListener('media:pick', (ev) => {
-      const key = (ev as CustomEvent).detail?.key;
-      const input = document.getElementById('logo_key') as HTMLInputElement | null;
-      if (input && key) input.value = key;
-    });
-  </script>
 </Admin>

@@ -279,3 +279,30 @@ node provision.mjs --dry                       # chỉ in kế hoạch
 
 ### Còn lại
 - **T3.7 deploy** (CUỐI): Cloudflare Pages + `wrangler secret put ADMIN_PASSWORD ADMIN_SECRET` + bọc Cloudflare Access trước `/admin`. CẦN **CF API token scope D1+Pages** (token R2-only hiện tại KHÔNG đủ) + **chủ nhân duyệt**.
+
+---
+
+## FITCITY-UI-1 — MediaPicker trực quan (chọn ảnh bằng thumbnail, KHÔNG còn "R2 key") ✅
+
+Vấn đề cũ: admin bắt nhập/dán "R2 key" hoặc bung `<details>` copy key → người không-code (anh Quân) chịu chết.
+Đã thay bằng **MediaPicker trực quan, end-to-end** — click thumbnail là chọn, upload ngay trong picker, không bao giờ thấy key/đường dẫn.
+
+**UI1.1 — API JSON cho picker** (bảo vệ sẵn bởi middleware `/admin/*`)
+- `src/pages/admin/api/media.ts` (GET): trả `[{key,url:'/media/'+key,group,filename,alt}]`; `?group=` lọc nhóm.
+- `src/pages/admin/api/upload.ts` (POST formData `file`+`group`): safeKey (slugify giữ đuôi) → `MEDIA.put` → `addMedia` → `{key,url}`. Lỗi → `{error}`.
+
+**UI1.2 — `src/components/MediaPicker.vue`** (Vue island, scoped style theme tối, nút brand cam)
+- Props `name`/`group`/`value`; 1 `<input type="hidden" :name :value="current">` cho form submit (backend GIỮ NGUYÊN).
+- Có value → thumbnail + "Đổi ảnh"/"Xoá chọn"; chưa → khung trống + "Chọn ảnh".
+- MODAL 2 tab: **Thư viện** (grid thumbnail từ `/admin/api/media?group=`, click = chọn + đóng, ảnh đang chọn viền cam) · **Tải ảnh mới** (file + preview → POST upload → vào grid + tự chọn). Đóng bằng X / Esc / click nền.
+
+**UI1.3 — Wire vào MỌI form** (bỏ ô "R2 key" + `<details>` copy-key + script `media:pick`)
+- `branches.astro` → `image_key` group=branches · `programs.astro` → `image_key` group=programs · `posts.astro` → `hero_key` group=blog · `media.astro` → 2 logo (`logo_key`,`logo_dark_key`) group=logo.
+
+**UI1.4 — Polish** (`Admin.astro`): nút chính lime chói `#c3d500` → brand cam `#ec6b25` (button/tab active/focus/link/brand-span); label tiếng Việt rõ ("Ảnh đại diện", "Logo"); bỏ field "Key tuỳ chỉnh" + chữ "R2 key" khắp nơi.
+
+**UI1.5 — Verify (preview pm2 `fitcity-preview` :8793)**
+- `npm run build` ✅ 0 error (MediaPicker chunk 5.18 kB).
+- GET `/admin/api/media?group=branches` → 84 ảnh; no-cookie → 302 (auth guard OK).
+- POST upload pixel test → `{key:general/test-pixel.png,url}` → servable 200 image/png → có trong list → đã xoá dọn (end-to-end OK).
+- 4 form admin: `grep -ci "R2 key"` = **0**; MediaPicker island + hidden input render đúng (media có đủ 2 logo picker).
