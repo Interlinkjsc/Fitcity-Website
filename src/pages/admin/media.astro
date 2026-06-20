@@ -100,14 +100,9 @@ const items = await listMedia(db);
             {GROUPS.map((g) => <option value={g}>{g}</option>)}
           </select>
         </div>
-        <div class="a-row">
-          <label class="a-l" for="alt">Mô tả ảnh ngắn (giúp Google & người khiếm thị hiểu — không bắt buộc)</label>
-          <input class="a-in" id="alt" name="alt" placeholder="VD: Phòng tập FitCity Cầu Giấy buổi tối" />
-          <p class="a-hint">💡 Để trống cũng được — hệ thống tự lấy theo tên tệp ảnh.</p>
-        </div>
       </div>
       <button class="a-btn" type="submit">Tải lên</button>
-      <p class="a-mut" style="margin-top:8px;">Lưu ý: chưa resize tự động (Sharp không chạy trên Cloudflare). Nén ảnh ≤ ~300KB trước khi tải để site nhẹ.</p>
+      <p class="a-mut" style="margin-top:8px;">💡 Nên chọn ảnh dưới ~300KB để web tải nhanh.</p>
     </form>
   </div>
 
