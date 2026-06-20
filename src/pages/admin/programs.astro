@@ -5,6 +5,7 @@ import MediaPicker from '../../components/MediaPicker.vue';
 import { adminEnv, slugify } from '../../lib/admin';
 import { getPrograms, getProgramById, saveProgram, deleteProgram } from '../../lib/db';
 import { imageKeyUrl } from '../../lib/media';
+import { href } from '../../lib/href';
 
 export const prerender = false;
 
@@ -54,6 +55,10 @@ const programs = await getPrograms(db);
   <form method="POST">
     <div class="a-card">
       <h2>{e ? `Sửa: ${e.name}` : 'Thêm chương trình'}</h2>
+      <div class="a-where">
+        <span>💡 Hiện ở <strong>thẻ chương trình (trang chủ)</strong> + <strong>trang chi tiết</strong>.</span>
+        <a href={href(e?.slug ? `/chuong-trinh/${e.slug}` : '/')} target="_blank" rel="noopener">Xem trên web ↗</a>
+      </div>
       {e && <input type="hidden" name="id" value={e.id} />}
       <div class="a-grid2">
         <div class="a-row">

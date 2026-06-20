@@ -6,6 +6,7 @@ import { adminEnv, slugify } from '../../lib/admin';
 import { listPosts, getPostById, savePost, deletePostById } from '../../lib/db';
 import { renderMarkdown } from '../../lib/markdown';
 import { mediaUrl } from '../../lib/media';
+import { href } from '../../lib/href';
 
 export const prerender = false;
 
@@ -54,6 +55,10 @@ const posts = await listPosts(db);
   <form method="POST">
     <div class="a-card">
       <h2>{e ? `Sửa: ${e.title}` : 'Viết bài mới'}</h2>
+      <div class="a-where">
+        <span>💡 Ảnh hero + nội dung hiện ở <strong>trang bài viết</strong> (chỉ khi đã chọn "Đăng").</span>
+        <a href={href(e?.slug ? `/blog/${e.slug}` : '/blog')} target="_blank" rel="noopener">Xem trên web ↗</a>
+      </div>
       {e && <input type="hidden" name="id" value={e.id} />}
       <div class="a-grid2">
         <div class="a-row">

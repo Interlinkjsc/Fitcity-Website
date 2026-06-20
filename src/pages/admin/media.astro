@@ -113,6 +113,10 @@ const items = await listMedia(db);
 
   <div class="a-card">
     <h2>Logo site</h2>
+    <div class="a-where">
+      <span>💡 Logo hiện ở <strong>đầu trang (menu)</strong> & <strong>chân trang</strong> mọi trang.</span>
+      <a href={href('/')} target="_blank" rel="noopener">Xem trên web ↗</a>
+    </div>
     <form method="POST">
       <input type="hidden" name="_action" value="set_logo" />
       <div class="a-grid2">
