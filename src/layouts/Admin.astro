@@ -52,7 +52,14 @@ const tabs = [
     textarea.a-in { resize:vertical; min-height:90px; }
     .a-row { margin-bottom:14px; }
     .a-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-    @media (max-width:640px){ .a-grid2 { grid-template-columns:1fr; } }
+    @media (max-width:640px){
+      .a-grid2 { grid-template-columns:1fr; }
+      /* FIX mobile: bỏ height cứng (tab wrap đè content), cho bar cao auto + thanh tab cuộn ngang gọn 1 hàng */
+      .a-bar-in { height:auto; min-height:54px; padding:8px 0; row-gap:8px; column-gap:12px; }
+      .a-tabs { order:3; flex-basis:100%; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
+      .a-tabs::-webkit-scrollbar { display:none; }
+      .a-tab { flex:0 0 auto; white-space:nowrap; }
+    }
     .a-btn { display:inline-flex; align-items:center; gap:6px; cursor:pointer; border:none; border-radius:9px;
       padding:9px 16px; font-size:14px; font-weight:700; background:#ec6b25; color:#fff; text-decoration:none; }
     .a-btn:hover { filter:brightness(1.06); }
