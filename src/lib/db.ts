@@ -113,6 +113,28 @@ export async function getProgram(db: D1Database, slug: string): Promise<Program 
     .first<Program>();
 }
 
+// ─── Slot images (gán ảnh theo vị trí — bảng slot_images) ────────────────────
+// slot_id = id slot trong admin/slots.js; media_key = R2 key (qua /media/<key>).
+// Public pages load 1 lần qua getSlotImages → resolveSlot (lib/images.ts).
+
+/** Map slot_id → media_key. CHỈ trả slot có media_key thật (bỏ row trống → caller fallback tĩnh). */
+export async function getSlotImages(db: D1Database): Promise<Map<string, string>> {
+  const { results } = await db
+    .prepare("SELECT slot_id, media_key FROM slot_images WHERE media_key != ''")
+    .all<{ slot_id: string; media_key: string }>();
+  return new Map((results ?? []).map((r) => [r.slot_id, r.media_key]));
+}
+
+/** Gán (hoặc xoá nếu key rỗng) ảnh cho 1 slot. UPSERT idempotent theo slot_id. */
+export async function setSlotImage(db: D1Database, slotId: string, mediaKey: string): Promise<void> {
+  await db
+    .prepare(
+      'INSERT INTO slot_images (slot_id, media_key) VALUES (?, ?) ON CONFLICT(slot_id) DO UPDATE SET media_key = excluded.media_key',
+    )
+    .bind(slotId, mediaKey ?? '')
+    .run();
+}
+
 // ─── Media (index R2 trong bảng `media` D1) ──────────────────────────────────
 // `key` = R2 object key; file thật ở R2 (binding MEDIA), bảng này chỉ là index gallery.
 
