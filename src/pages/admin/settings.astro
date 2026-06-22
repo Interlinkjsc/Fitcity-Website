@@ -1,17 +1,12 @@
 ---
-// /admin/settings — sửa TEXT site (settings key-value, D1). Lưu → SSR hiển thị ngay.
+// /admin/settings — sửa TEXT site (settings key-value, FMS API). Lưu → SSR hiển thị ngay.
 import Admin from '../../layouts/Admin.astro';
-import { adminEnv } from '../../lib/admin';
-import { getSettings, setSettings } from '../../lib/db';
+import { getSettings, setSettings } from '../../lib/erpAdminApi';
 import { href } from '../../lib/href';
 
 export const prerender = false;
 
-const env = adminEnv(Astro.locals);
-const db = env.DB;
-if (!db) return new Response('DB not available', { status: 503 });
-
-// Các trường text sửa được. key = settings.key trong D1.
+// Các trường text sửa được. key = settings.key trong FMS MongoDB.
 const FIELDS = [
   { key: 'home_hero_heading', label: 'Tiêu đề khối "Hệ thống cơ sở" (trang chủ)', type: 'text', ph: 'Đã khai trương khắp Hà Nội & TP.HCM', where: 'Hiện ở khối "Hệ thống cơ sở" giữa trang chủ.' },
   { key: 'slogan', label: 'Slogan', type: 'text', ph: 'Vận động đúng cho con khoẻ mạnh', where: 'Hiện ở đầu trang chủ.' },
@@ -26,12 +21,12 @@ if (Astro.request.method === 'POST') {
   const form = await Astro.request.formData();
   const patch: Record<string, string> = {};
   for (const f of FIELDS) patch[f.key] = String(form.get(f.key) ?? '');
-  await setSettings(db, patch);
+  await setSettings(patch);
   return Astro.redirect('/admin/settings?ok=1', 303);
 }
 if (Astro.url.searchParams.get('ok')) flash = 'Đã lưu cấu hình.';
 
-const settings = await getSettings(db);
+const settings = await getSettings();
 const logoKey = settings.logo_key || '';
 const logoDarkKey = settings.logo_dark_key || '';
 ---

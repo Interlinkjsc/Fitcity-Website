@@ -1,30 +1,27 @@
 ---
-// /admin/programs — CRUD chương trình (D1). List + form thêm/sửa + xoá + chọn ảnh (MediaPicker).
+// /admin/programs — CRUD chương trình (FMS API). List + form thêm/sửa + xoá + chọn ảnh (MediaPicker).
 import Admin from '../../layouts/Admin.astro';
 import MediaPicker from '../../components/MediaPicker.vue';
-import { adminEnv, slugify } from '../../lib/admin';
-import { getPrograms, getProgramById, saveProgram, deleteProgram } from '../../lib/db';
+import { slugify } from '../../lib/admin';
+import { getPrograms, getProgramById, saveProgram, deleteProgram } from '../../lib/erpAdminApi';
 import { imageKeyUrl } from '../../lib/media';
 import { href } from '../../lib/href';
 
 export const prerender = false;
 
-const env = adminEnv(Astro.locals);
-const db = env.DB;
-if (!db) return new Response('DB not available', { status: 503 });
-
 let flash = '';
 if (Astro.request.method === 'POST') {
   const form = await Astro.request.formData();
   if (String(form.get('_action') ?? '') === 'delete') {
-    await deleteProgram(db, Number(form.get('id')));
+    await deleteProgram(String(form.get('id') ?? ''));
     return Astro.redirect('/admin/programs?ok=del', 303);
   }
   const name = String(form.get('name') ?? '').trim();
   const slug = String(form.get('slug') ?? '').trim() || slugify(name);
   if (!name || !slug) return Astro.redirect('/admin/programs?err=1', 303);
-  await saveProgram(db, {
-    id: form.get('id') ? Number(form.get('id')) : undefined,
+  const id = String(form.get('id') ?? '').trim();
+  await saveProgram({
+    ...(id ? { id } : {}),
     slug, name,
     age: String(form.get('age') ?? ''),
     tagline: String(form.get('tagline') ?? ''),
@@ -42,9 +39,9 @@ if (ok === 'save') flash = 'Đã lưu chương trình.';
 else if (ok === 'del') flash = 'Đã xoá chương trình.';
 const err = Astro.url.searchParams.get('err') ? 'Thiếu tên chương trình.' : '';
 
-const editId = Number(Astro.url.searchParams.get('edit') || 0);
-const e = editId ? await getProgramById(db, editId) : null;
-const programs = await getPrograms(db);
+const editId = Astro.url.searchParams.get('edit') || '';
+const e = editId ? await getProgramById(editId) : null;
+const programs = await getPrograms();
 ---
 <Admin title="Chương trình" active="programs">
   <h1 class="a-h1">Chương trình</h1>

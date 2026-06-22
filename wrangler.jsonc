@@ -1,19 +1,11 @@
 {
   // FitCity — Cloudflare Pages SSR worker config
-  // database_id: điền sau khi chạy `wrangler d1 create fitcity` (T3.6 provision)
+  // D1 removed: content data now served from FMS MongoDB via ERP_API_URL.
+  // R2 kept: still used for media uploads (images, uploads).
   "name": "fitcity-web",
   "compatibility_date": "2024-09-23",
   "compatibility_flags": ["nodejs_compat"],
   "pages_build_output_dir": "./dist",
-
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "fitcity",
-      // Placeholder — thay bằng id thật sau khi provision (T3.6)
-      "database_id": "00000000-0000-0000-0000-000000000000"
-    }
-  ],
 
   "r2_buckets": [
     {
@@ -23,6 +15,9 @@
   ],
 
   "vars": {
-    "SITE_ENV": "production"
+    "SITE_ENV": "production",
+    // FMS backend base URL — admin write routes use X-Admin-Key header, not exposed here.
+    // Set ERP_API_URL and WEB_ADMIN_KEY as encrypted secrets in Cloudflare Pages dashboard.
+    "ERP_API_URL": "http://160.25.81.177"
   }
 }
