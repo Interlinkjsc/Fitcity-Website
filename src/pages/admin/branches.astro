@@ -1,31 +1,28 @@
 ---
-// /admin/branches — CRUD cơ sở (D1). List + form thêm/sửa + xoá + sort + chọn ảnh hero (MediaPicker).
+// /admin/branches — CRUD cơ sở (FMS API). List + form thêm/sửa + xoá + sort + chọn ảnh hero (MediaPicker).
 import Admin from '../../layouts/Admin.astro';
 import MediaPicker from '../../components/MediaPicker.vue';
-import { adminEnv, slugify } from '../../lib/admin';
-import { getBranches, getBranchById, saveBranch, deleteBranch } from '../../lib/db';
+import { slugify } from '../../lib/admin';
+import { getBranches, getBranchById, saveBranch, deleteBranch } from '../../lib/erpAdminApi';
 import { imageKeyUrl } from '../../lib/media';
 import { href } from '../../lib/href';
 
 export const prerender = false;
-
-const env = adminEnv(Astro.locals);
-const db = env.DB;
-if (!db) return new Response('DB not available', { status: 503 });
 
 let flash = '';
 if (Astro.request.method === 'POST') {
   const form = await Astro.request.formData();
   const action = String(form.get('_action') ?? 'save');
   if (action === 'delete') {
-    await deleteBranch(db, Number(form.get('id')));
+    await deleteBranch(String(form.get('id') ?? ''));
     return Astro.redirect('/admin/branches?ok=del', 303);
   }
   const name = String(form.get('name') ?? '').trim();
   const slug = (String(form.get('slug') ?? '').trim() || slugify(name));
   if (!name || !slug) return Astro.redirect('/admin/branches?err=1', 303);
-  await saveBranch(db, {
-    id: form.get('id') ? Number(form.get('id')) : undefined,
+  const id = String(form.get('id') ?? '').trim();
+  await saveBranch({
+    ...(id ? { id } : {}),
     slug, name,
     address: String(form.get('address') ?? ''),
     city: String(form.get('city') ?? ''),
@@ -46,9 +43,9 @@ if (ok === 'save') flash = 'Đã lưu cơ sở.';
 else if (ok === 'del') flash = 'Đã xoá cơ sở.';
 const err = Astro.url.searchParams.get('err') ? 'Thiếu tên cơ sở.' : '';
 
-const editId = Number(Astro.url.searchParams.get('edit') || 0);
-const editing = editId ? await getBranchById(db, editId) : null;
-const branches = await getBranches(db);
+const editId = Astro.url.searchParams.get('edit') || '';
+const editing = editId ? await getBranchById(editId) : null;
+const branches = await getBranches();
 const e = editing;
 ---
 <Admin title="Cơ sở" active="branches">

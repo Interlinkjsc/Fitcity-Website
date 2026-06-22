@@ -1,32 +1,29 @@
 ---
-// /admin/posts — CRUD cẩm nang/blog (D1). List + thêm/sửa/xoá + status draft/published + chọn hero (MediaPicker).
+// /admin/posts — CRUD cẩm nang/blog (FMS API). List + thêm/sửa/xoá + status draft/published + chọn hero (MediaPicker).
 import Admin from '../../layouts/Admin.astro';
 import MediaPicker from '../../components/MediaPicker.vue';
-import { adminEnv, slugify } from '../../lib/admin';
-import { listPosts, getPostById, savePost, deletePostById } from '../../lib/db';
+import { slugify } from '../../lib/admin';
+import { listPosts, getPostById, savePost, deletePostById } from '../../lib/erpAdminApi';
 import { renderMarkdown } from '../../lib/markdown';
 import { mediaUrl } from '../../lib/media';
 import { href } from '../../lib/href';
 
 export const prerender = false;
 
-const env = adminEnv(Astro.locals);
-const db = env.DB;
-if (!db) return new Response('DB not available', { status: 503 });
-
 let flash = '';
 if (Astro.request.method === 'POST') {
   const form = await Astro.request.formData();
   if (String(form.get('_action') ?? '') === 'delete') {
-    await deletePostById(db, Number(form.get('id')));
+    await deletePostById(String(form.get('id') ?? ''));
     return Astro.redirect('/admin/posts?ok=del', 303);
   }
   const title = String(form.get('title') ?? '').trim();
   const slug = String(form.get('slug') ?? '').trim() || slugify(title);
   if (!title || !slug) return Astro.redirect('/admin/posts?err=1', 303);
   const status = String(form.get('status') ?? 'draft') === 'published' ? 'published' : 'draft';
-  await savePost(db, {
-    id: form.get('id') ? Number(form.get('id')) : undefined,
+  const id = String(form.get('id') ?? '').trim();
+  await savePost({
+    ...(id ? { id } : {}),
     slug, title,
     excerpt: String(form.get('excerpt') ?? ''),
     body_md: String(form.get('body_md') ?? ''),
@@ -41,10 +38,10 @@ if (ok === 'save') flash = 'Đã lưu bài viết.';
 else if (ok === 'del') flash = 'Đã xoá bài viết.';
 const err = Astro.url.searchParams.get('err') ? 'Thiếu tiêu đề.' : '';
 
-const editId = Number(Astro.url.searchParams.get('edit') || 0);
-const e = editId ? await getPostById(db, editId) : null;
+const editId = Astro.url.searchParams.get('edit') || '';
+const e = editId ? await getPostById(editId) : null;
 const preview = e?.body_md ? renderMarkdown(e.body_md) : '';
-const posts = await listPosts(db);
+const posts = await listPosts();
 ---
 <Admin title="Cẩm nang" active="posts">
   <h1 class="a-h1">Cẩm nang / Blog</h1>
