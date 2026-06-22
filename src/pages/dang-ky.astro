@@ -59,6 +59,15 @@ const endpoint = import.meta.env.PUBLIC_TRIAL_ENDPOINT || '';
             <p class="fc-err" data-err="phone" hidden>Số điện thoại chưa hợp lệ (10–11 số).</p>
           </div>
 
+          <div>
+            <label for="f-email" class="block text-sm font-bold text-white mb-2">
+              Email <span class="text-lime">*</span>
+            </label>
+            <input id="f-email" name="email" type="email" required
+              autocomplete="email" placeholder="VD: nguyen@gmail.com" class="fc-input" />
+            <p class="fc-err" data-err="email" hidden>Email chưa hợp lệ.</p>
+          </div>
+
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
               <label for="f-branch" class="block text-sm font-bold text-white mb-2">Cơ sở <span class="text-lime">*</span></label>
@@ -154,13 +163,16 @@ const endpoint = import.meta.env.PUBLIC_TRIAL_ENDPOINT || '';
       const name = String(data.get('name') || '').trim();
       const phone = String(data.get('phone') || '').replace(/[\s.\-]/g, '');
       const branch = String(data.get('branch') || '');
+      const email = String(data.get('email') || '').trim();
       const nameOk = name.length >= 2;
       const phoneOk = /^0\d{9,10}$/.test(phone);
       const branchOk = branch !== '';
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       showErr('name', !nameOk);
       showErr('phone', !phoneOk);
       showErr('branch', !branchOk);
-      ok = nameOk && phoneOk && branchOk;
+      showErr('email', !emailOk);
+      ok = nameOk && phoneOk && branchOk && emailOk;
       return ok;
     };
 
