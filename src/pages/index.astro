@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getBranches, getPrograms, getSettings, getSlotImages } from '../lib/erpApi';
+import { getBranches, getPrograms, getSettings } from '../lib/erpApi';
 import { organizationSchema, websiteSchema } from '../schema/jsonld';
 import { href } from '../lib/href';
 import Button from '../components/Button.astro';
@@ -13,16 +13,15 @@ import HugeBand from '../components/HugeBand.astro';
 import HeroCollage from '../components/HeroCollage.astro';
 import BranchCarousel from '../components/BranchCarousel.vue';
 import Icon from '../components/Icon.astro';
-import { slotImg, resolveSlot } from '../lib/images';
-import { imageKeyUrl } from '../lib/media';
+import { slotImg, resolveSlot, imageKeyUrl } from '../lib/images';
 
 export const prerender = false;
 
-const [branches, programs, settings, slotMap] = await Promise.all([
+const slotMap = new Map<string, string>();
+const [branches, programs, settings] = await Promise.all([
   getBranches(),
   getPrograms(),
   getSettings(),
-  getSlotImages(),
 ]);
 // Logo CMS: settings.logo_key/logo_dark_key (R2) → Nav/Footer; thiếu → fallback slot tĩnh trong component.
 const logoKey = settings.logo_key || undefined;

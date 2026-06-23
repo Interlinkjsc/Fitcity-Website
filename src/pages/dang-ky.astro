@@ -3,8 +3,7 @@
 // Submit: nếu có PUBLIC_TRIAL_ENDPOINT (env) → POST JSON; nếu không → fallback mở mailto.
 // T5.4: panel "Đặt lịch tham quan" (gọi hotline / chỉ đường) ngay cạnh, không cần booking bên thứ 3.
 import Base from '../layouts/Base.astro';
-import branches from '../data/branches.json';
-import programs from '../data/programs.json';
+import { getBranches, getPrograms } from '../lib/erpApi';
 import { organizationSchema, breadcrumbSchema } from '../schema/jsonld';
 import { href } from '../lib/href';
 import SectionShell from '../components/SectionShell.astro';
@@ -13,7 +12,8 @@ import Icon from '../components/Icon.astro';
 import Reveal from '../components/Reveal.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 
-const cities = [...new Set(branches.map((b) => b.city))];
+const [branches, programs] = await Promise.all([getBranches(), getPrograms()]);
+const cities = [...new Set(branches.map((b: any) => b.city).filter(Boolean))];
 const AGES = ['5–8 tuổi', '9–12 tuổi', '13–16 tuổi'];
 
 const crumb = [
@@ -22,8 +22,8 @@ const crumb = [
 ];
 const schema = [organizationSchema(), breadcrumbSchema(crumb)];
 
-// Endpoint nhận đăng ký (đặt ở .env PUBLIC_TRIAL_ENDPOINT khi khách cung cấp webhook/booking).
-const endpoint = import.meta.env.PUBLIC_TRIAL_ENDPOINT || '';
+const _penv = typeof process !== 'undefined' ? process.env : {};
+const endpoint = (_penv.PUBLIC_TRIAL_ENDPOINT ?? import.meta.env.PUBLIC_TRIAL_ENDPOINT) || 'http://160.25.81.177/register-lead';
 ---
 <Base
   title="Đăng ký học thử miễn phí — Lớp vận động trẻ em | FitCity"

@@ -2,7 +2,7 @@
 // Template chi nhánh SSR — đọc D1 theo slug mỗi request, không còn getStaticPaths.
 // Nội dung ĐỊA PHƯƠNG HOÁ riêng (branch-content.ts) chống trùng + LocalBusiness JSON-LD.
 import Base from '../../layouts/Base.astro';
-import { getBranches, getSlotImages } from '../../lib/erpApi';
+import { getBranches } from '../../lib/erpApi';
 import { localeFor, timetableFor } from '../../lib/branch-content';
 import { branchSchema, organizationSchema, breadcrumbSchema } from '../../schema/jsonld';
 import { href } from '../../lib/href';
@@ -14,12 +14,13 @@ import Icon from '../../components/Icon.astro';
 import Reveal from '../../components/Reveal.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { resolveSlot } from '../../lib/images';
-import { imageKeyUrl } from '../../lib/media';
+import { imageKeyUrl } from '../../lib/images';
 
 export const prerender = false;
 
 const { slug } = Astro.params;
-const [branches, slotMap] = await Promise.all([getBranches(), getSlotImages()]);
+const slotMap = new Map<string, string>();
+const branches = await getBranches();
 const branch = branches.find((b) => b.slug === slug);
 if (!branch) return new Response(null, { status: 404 });
 

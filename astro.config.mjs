@@ -2,10 +2,9 @@ import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import vue from '@astrojs/vue';
 import sitemap from '@astrojs/sitemap';
-import cloudflare from '@astrojs/cloudflare';
+import node from '@astrojs/node';
 
-// rehype: prefix BASE vào link/ảnh nội bộ ('/...') trong Markdown blog (S7) — để chạy đúng
-// cả khi preview host dưới subpath. Production base='/' nên no-op. (href() helper chỉ áp cho .astro.)
+// rehype: prefix BASE vào link/ảnh nội bộ ('/...') trong Markdown blog
 function rehypeBasePrefix() {
   const base = (process.env.PREVIEW_BASE || '/').replace(/\/+$/, '');
   return (tree) => {
@@ -25,31 +24,17 @@ function rehypeBasePrefix() {
   };
 }
 
-// https://astro.build/config
 export default defineConfig({
   site: 'https://fitcity.vn',
-  // base='/' khi deploy thật; preview VPS dưới subpath thì set PREVIEW_BASE
   base: process.env.PREVIEW_BASE || '/',
   output: 'server',
-  adapter: cloudflare({
-    platformProxy: { enabled: true },
-  }),
+  adapter: node({ mode: 'standalone' }),
   integrations: [
     tailwind(),
     vue(),
-    // S6/T6.2 — sitemap auto. Loại trang noindex (rive-demo kỹ thuật); 404 Astro tự loại.
-    // URL trong sitemap luôn theo `site` (fitcity.vn) — không dính PREVIEW_BASE.
-    sitemap({
-      filter: (page) => !/\/(rive-demo|gallery-demo)\/?$/.test(page),
-    }),
+    sitemap(),
   ],
   markdown: { rehypePlugins: [rehypeBasePrefix] },
   build: { inlineStylesheets: 'auto' },
   image: { domains: [], service: { entrypoint: 'astro/assets/services/noop' } },
-  vite: {
-    ssr: {
-      // node:fs chỉ dùng tại build-time (prerender pages) — không bundle vào CF Worker
-      external: ['node:fs', 'node:path', 'node:url', 'node:os'],
-    },
-  },
 });

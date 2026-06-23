@@ -1,59 +1,93 @@
-// erpApi.ts — Thay thế db.ts (Cloudflare D1) bằng fetch từ ERP public API.
-// ERP_API_URL set qua biến môi trường Cloudflare (Pages/Workers) hoặc .env.
-// Ví dụ: ERP_API_URL=http://160.25.81.177
+// erpApi.ts — Public read-only API client. Gọi FMS để lấy data hiển thị website.
+// Không có POST/PUT/DELETE — mọi ghi đều qua ERP admin (fitcity-developer).
 
-import type { Branch, Program, Post, Setting } from './db';
+const BASE = ((typeof process !== 'undefined' ? process.env.ERP_API_URL : undefined)
+  ?? import.meta.env.ERP_API_URL
+  ?? 'http://localhost:3000'
+).replace(/\/+$/, '');
 
-const ERP_API = (import.meta.env.ERP_API_URL ?? '').replace(/\/+$/, '');
-
-async function apiFetch<T>(path: string): Promise<T> {
-    const url = ERP_API + '/api/web' + path;
-    const res = await fetch(url, { headers: { Accept: 'application/json' } });
-    if (!res.ok) throw new Error(`ERP API ${url} → ${res.status}`);
+async function get<T>(path: string, fallback: T): Promise<T> {
+  try {
+    const res = await fetch(`${BASE}/api/web${path}`, {
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) return fallback;
     return res.json() as Promise<T>;
+  } catch {
+    return fallback;
+  }
+}
+
+export interface Branch {
+  id: string;
+  slug: string;
+  name: string;
+  address?: string;
+  city?: string;
+  district?: string;
+  phone?: string;
+  hours?: string;
+  metric?: string;
+  coach?: string;
+  image_key?: string;
+  sort?: number;
+  is_main?: boolean;
+  published?: boolean;
+}
+
+export interface Program {
+  id: string;
+  slug: string;
+  name: string;
+  age?: string;
+  ages?: string;
+  tagline?: string;
+  summary?: string;
+  body?: string;
+  accent?: string;
+  image_key?: string;
+  sort?: number;
+  published?: boolean;
+}
+
+export interface Post {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt?: string;
+  body_md?: string;
+  hero_key?: string;
+  status?: string;
+  tags?: string[];
+  published_at?: string;
 }
 
 export async function getBranches(): Promise<Branch[]> {
-    return apiFetch<Branch[]>('/branches');
+  return get<Branch[]>('/branches', []);
 }
 
 export async function getBranch(slug: string): Promise<Branch | null> {
-    try {
-        return await apiFetch<Branch>('/branches/' + encodeURIComponent(slug));
-    } catch {
-        return null;
-    }
+  return get<Branch | null>(`/branches/${encodeURIComponent(slug)}`, null);
 }
 
 export async function getPrograms(): Promise<Program[]> {
-    return apiFetch<Program[]>('/programs');
+  return get<Program[]>('/programs', []);
 }
 
 export async function getProgram(slug: string): Promise<Program | null> {
-    try {
-        return await apiFetch<Program>('/programs/' + encodeURIComponent(slug));
-    } catch {
-        return null;
-    }
+  return get<Program | null>(`/programs/${encodeURIComponent(slug)}`, null);
 }
 
-export async function listPosts(): Promise<Post[]> {
-    return apiFetch<Post[]>('/posts');
+export async function getPosts(): Promise<Post[]> {
+  return get<Post[]>('/posts', []);
 }
+
+export const listPosts = getPosts;
 
 export async function getPost(slug: string): Promise<Post | null> {
-    try {
-        return await apiFetch<Post>('/posts/' + encodeURIComponent(slug));
-    } catch {
-        return null;
-    }
+  return get<Post | null>(`/posts/${encodeURIComponent(slug)}`, null);
 }
 
 export async function getSettings(): Promise<Record<string, string>> {
-    return apiFetch<Record<string, string>>('/settings');
-}
-
-// getSlotImages không còn cần thiết — không có slot trong ERP, trả Map rỗng → fallback ảnh tĩnh
-export async function getSlotImages(): Promise<Map<string, string>> {
-    return new Map();
+  return get<Record<string, string>>('/settings', {});
 }

@@ -1,32 +1,37 @@
-// images.ts — phân giải ảnh theo SLOT (build-time). Trả URL nếu file có trong public/, else undefined
-// → MediaFrame/HeroCollage hiện placeholder. `file` PHẢI khớp path slot trong admin/slots.js để dashboard
-// (admin/) up ảnh khách GHI ĐÈ đúng chỗ. Ảnh phục vụ tĩnh tại /images/... (nginx/Astro copy public/).
+// images.ts — phân giải ảnh tĩnh từ public/. Không còn slot_images từ admin.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { mediaUrl } from './media';
 
 const PUBLIC = fileURLToPath(new URL('../../public/', import.meta.url));
-const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const base = (typeof process !== 'undefined' ? process.env.PREVIEW_BASE : undefined) ?? import.meta.env.BASE_URL ?? '';
 
 export function slotImg(file: string): string | undefined {
   const rel = file.replace(/^\/+/, '');
   if (!existsSync(join(PUBLIC, rel))) return undefined;
-  return base + '/' + rel;
+  return base.replace(/\/+$/, '') + '/' + rel;
 }
 
-/**
- * Phân giải ảnh 1 SLOT: ưu tiên media_key trong slot_images (admin gán qua /admin/anh-vi-tri,
- * phục vụ /media/<key>), thiếu → fallback ảnh tĩnh public/ (slotImg). Thiếu cả hai → undefined
- * (MediaFrame/HeroCollage hiện placeholder, KHÔNG bịa ảnh).
- * @param map  kết quả getSlotImages(db) — load 1 lần mỗi trang.
- */
 export function resolveSlot(
-  map: Map<string, string>,
-  slotId: string,
+  _map: Map<string, string>,
+  _slotId: string,
   fallbackFile: string,
 ): string | undefined {
-  const key = map.get(slotId);
-  if (key) return mediaUrl(key);
   return slotImg(fallbackFile);
+}
+
+export function mediaUrl(key?: string | null): string | undefined {
+  if (!key) return undefined;
+  const mediaBase = (typeof process !== 'undefined' ? process.env.PUBLIC_MEDIA_URL : undefined)
+    ?? import.meta.env.PUBLIC_MEDIA_URL
+    ?? '/uploads';
+  return mediaBase.replace(/\/+$/, '') + '/' + key;
+}
+
+export function imageKeyUrl(key?: string | null): string | undefined {
+  if (!key) return undefined;
+  const mediaBase = (typeof process !== 'undefined' ? process.env.PUBLIC_MEDIA_URL : undefined)
+    ?? import.meta.env.PUBLIC_MEDIA_URL
+    ?? '/uploads';
+  return mediaBase.replace(/\/+$/, '') + '/' + key;
 }
