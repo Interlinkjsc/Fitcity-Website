@@ -13,10 +13,12 @@ export function slotImg(file: string): string | undefined {
 }
 
 export function resolveSlot(
-  _map: Map<string, string>,
-  _slotId: string,
+  map: Map<string, string>,
+  slotId: string,
   fallbackFile: string,
 ): string | undefined {
+  const key = map.get(slotId);
+  if (key) return mediaUrl(key);
   return slotImg(fallbackFile);
 }
 

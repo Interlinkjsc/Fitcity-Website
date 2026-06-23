@@ -91,3 +91,8 @@ export async function getPost(slug: string): Promise<Post | null> {
 export async function getSettings(): Promise<Record<string, string>> {
   return get<Record<string, string>>('/settings', {});
 }
+
+export async function getSlotImages(): Promise<Map<string, string>> {
+  const obj = await get<Record<string, string>>('/slot-images', {});
+  return new Map(Object.entries(obj));
+}
