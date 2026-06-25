@@ -1,4 +1,4 @@
-// markdown.ts — render body_md (D1 posts) → HTML cho trang blog SSR.
+// markdown.ts — render body_md (posts từ FMS) → HTML cho trang blog SSR.
 // Dùng `marked` (sync, không async extension) → trả string an toàn để set:html.
 // Nội dung blog là của FitCity (tin cậy); marked tự escape inline HTML nguy hiểm ở mức cơ bản.
 import { marked } from 'marked';
