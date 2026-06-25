@@ -1,13 +1,24 @@
 ---
 import { href } from '../lib/href';
-import { slotImg } from '../lib/images';
-import { mediaUrl } from '../lib/images';
-// Footer nội dung theo anh Quân (2026-06-19): tagline 4 dòng, Chương trình, HỆ THỐNG CƠ SỞ, Liên hệ thật.
-const FB = 'https://www.facebook.com/profile.php?id=61573604414502';
-// Logo TRẮNG footer: ưu tiên settings.logo_dark_key (R2 qua /media/), fallback slot tĩnh, thiếu → F-badge.
-interface Props { logoDarkKey?: string }
-const { logoDarkKey } = Astro.props;
+import { slotImg, mediaUrl } from '../lib/images';
+
+interface Props {
+  logoDarkKey?: string;
+  hotline?: string;
+  email?: string;
+  facebook?: string;
+  footerTagline?: string;
+}
+const {
+  logoDarkKey,
+  hotline = '090.4554.333',
+  email = 'fitcityofficial@gmail.com',
+  facebook = 'https://www.facebook.com/profile.php?id=61573604414502',
+  footerTagline,
+} = Astro.props;
+
 const logo = logoDarkKey ? mediaUrl(logoDarkKey) : slotImg('images/brand/logo-dark.webp');
+const hotlineRaw = hotline.replace(/[.\s]/g, '');
 ---
 <footer class="bg-night-soft text-cloud pt-16 pb-8 border-t border-night-line">
   <div class="wrap">
@@ -24,10 +35,16 @@ const logo = logoDarkKey ? mediaUrl(logoDarkKey) : slotImg('images/brand/logo-da
           )}
         </a>
         <div class="mt-4 max-w-[320px] text-sm text-mut space-y-1.5">
-          <p class="font-semibold text-cloud">Hệ thống phòng tập GymKid đầu tiên tại Việt Nam (since 2017)</p>
-          <p>Chuyên huấn luyện viên 1 kèm 1</p>
-          <p>Bứt tốc chiều cao · sửa gù chỉnh dáng</p>
-          <p>Dành cho trẻ từ 6 - 16 tuổi</p>
+          {footerTagline ? (
+            <p class="font-semibold text-cloud">{footerTagline}</p>
+          ) : (
+            <>
+              <p class="font-semibold text-cloud">Hệ thống phòng tập GymKid đầu tiên tại Việt Nam (since 2017)</p>
+              <p>Chuyên huấn luyện viên 1 kèm 1</p>
+              <p>Bứt tốc chiều cao · sửa gù chỉnh dáng</p>
+              <p>Dành cho trẻ từ 6 - 16 tuổi</p>
+            </>
+          )}
         </div>
         <a href={href('/blog')} class="inline-block mt-4 text-sm font-bold text-lime hover:opacity-80 transition">Đọc cẩm nang phụ huynh →</a>
       </div>
@@ -45,9 +62,11 @@ const logo = logoDarkKey ? mediaUrl(logoDarkKey) : slotImg('images/brand/logo-da
       </div>
       <div>
         <h4 class="text-white text-sm uppercase tracking-wider mb-3.5">Liên hệ</h4>
-        <a href="tel:0904554333" class="block py-1 text-sm text-mut hover:text-lime transition">Hotline: 090.4554.333</a>
-        <a href="mailto:fitcityofficial@gmail.com" class="block py-1 text-sm text-mut hover:text-lime transition">fitcityofficial@gmail.com</a>
-        <a href={FB} target="_blank" rel="noopener" class="block py-1 text-sm text-mut hover:text-lime transition">Facebook</a>
+        <a href={`tel:${hotlineRaw}`} class="block py-1 text-sm text-mut hover:text-lime transition">Hotline: {hotline}</a>
+        <a href={`mailto:${email}`} class="block py-1 text-sm text-mut hover:text-lime transition">{email}</a>
+        {facebook && (
+          <a href={facebook} target="_blank" rel="noopener" class="block py-1 text-sm text-mut hover:text-lime transition">Facebook</a>
+        )}
       </div>
     </div>
     <div class="border-t border-night-line mt-10 pt-6 flex flex-wrap justify-between gap-2.5 text-[13px] text-mut">

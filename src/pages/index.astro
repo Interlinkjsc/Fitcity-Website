@@ -17,17 +17,13 @@ import { slotImg, resolveSlot, imageKeyUrl } from '../lib/images';
 
 export const prerender = false;
 
-const [branches, programs, settings, slotMap] = await Promise.all([
+const [branches, programs, pageSettings, slotMap] = await Promise.all([
   getBranches(),
   getPrograms(),
   getSettings(),
   getSlotImages(),
 ]);
-// Logo CMS: settings.logo_key/logo_dark_key (R2) → Nav/Footer; thiếu → fallback slot tĩnh trong component.
-const logoKey = settings.logo_key || undefined;
-const logoDarkKey = settings.logo_dark_key || undefined;
-// Text CMS: tiêu đề khối "Hệ thống cơ sở" sửa được ở /admin/settings (fallback giữ nguyên bản gốc).
-const homeHeroHeading = settings.home_hero_heading || 'Đã khai trương khắp Hà Nội & TP.HCM';
+const homeHeroHeading = pageSettings.home_hero_heading || 'Đã khai trương khắp Hà Nội & TP.HCM';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const featured = branches[0]; // chi nhánh nổi bật
@@ -76,8 +72,6 @@ const BRAND_SVG: Record<string, string> = {
 <Base
   title="FitCity — Lớp vận động & chỉnh tư thế cho trẻ 6–16 tuổi | GymKid · BoxingKid · PilatesKid"
   schema={[organizationSchema(), websiteSchema()]}
-  logoKey={logoKey}
-  logoDarkKey={logoDarkKey}
 >
   <!-- PROMO BANNER — dải lime mảnh, chữ đen -->
   <div class="bg-lime text-forest text-center text-[13px] font-bold py-2 px-4">

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { ViewTransitions } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { getSettings } from '../lib/erpApi';
 
 interface Props {
   title: string;
@@ -10,8 +11,6 @@ interface Props {
   schema?: object | object[];
   ogImage?: string;
   noindex?: boolean;
-  logoKey?: string;       // settings.logo_key → Nav (R2 logo qua /media/), thiếu → fallback slot tĩnh
-  logoDarkKey?: string;   // settings.logo_dark_key → Footer
 }
 const {
   title,
@@ -19,26 +18,21 @@ const {
   schema,
   ogImage = '/og-cover.svg',
   noindex = false,
-  logoKey,
-  logoDarkKey,
 } = Astro.props;
+
+// Fetch settings từ FMS mỗi request (SSR) — không cache, đổi ERP là web cập nhật ngay.
+const s = await getSettings();
+
+// Brand colors từ ERP /admin/website/theme → override CSS vars toàn site.
+let themeStyle = '';
+const parts: string[] = [];
+if (s.brand_forest) parts.push(`--c-forest:${s.brand_forest}`);
+if (s.brand_orange) parts.push(`--c-orange:${s.brand_orange}`);
+if (parts.length) themeStyle = `:root{${parts.join(';')}}`;
+
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-// OG image tuyệt đối (social yêu cầu URL đầy đủ); ảnh thật thay sau khi có asset Drive.
 const ogImageUrl = new URL(ogImage, Astro.site).href;
 const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
-// THEME runtime: đọc màu brand từ D1 settings (admin /admin/theme) → override CSS var. Thiếu → dùng default global.css.
-let themeStyle = '';
-try {
-  const _env = (Astro.locals as any).runtime?.env;
-  if (_env?.DB) {
-    const r = await _env.DB.prepare("SELECT key, value FROM settings WHERE key IN ('brand_forest','brand_orange')").all();
-    const m = Object.fromEntries((((r as any).results) || []).map((x: any) => [x.key, x.value]));
-    const parts: string[] = [];
-    if (m.brand_forest) parts.push(`--c-forest:${m.brand_forest} !important`);
-    if (m.brand_orange) parts.push(`--c-orange:${m.brand_orange} !important`);
-    if (parts.length) themeStyle = `:root{${parts.join(';')}}`;
-  }
-} catch { /* build/prerender không có DB → bỏ qua, dùng default */ }
 ---
 <!doctype html>
 <html lang="vi">
@@ -74,15 +68,19 @@ try {
   ))}
 </head>
 <body>
-  <Nav logoKey={logoKey} />
+  <Nav logoKey={s.logo_key} />
   <main>
     <slot />
   </main>
-  <Footer logoDarkKey={logoDarkKey} />
+  <Footer
+    logoDarkKey={s.logo_dark_key}
+    hotline={s.hotline}
+    email={s.email}
+    facebook={s.facebook}
+    footerTagline={s.footer_tagline}
+  />
 
   <script>
-    // Smooth scroll (Lenis) + scroll-reveal — khuôn motion kiểu Phive.
-    // Lenis init 1 lần; reveal re-bind mỗi lần điều hướng (View Transitions: astro:page-load).
     import Lenis from 'lenis';
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -105,7 +103,6 @@ try {
       els.forEach((el) => io.observe(el));
     }
 
-    // Parallax nhẹ (T3.8): dịch nhẹ phần tử [data-parallax] theo scroll, ease Phive — 1 listener chung.
     function bindParallax() {
       if (reduce || (window as any).__fcParallax) return;
       if (!document.querySelector('[data-parallax]')) return;
