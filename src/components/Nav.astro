@@ -42,6 +42,7 @@ const links = [
       <!-- language hook (để sẵn cho song ngữ VI/EN ở sprint sau) -->
       <button type="button" aria-label="Ngôn ngữ" data-lang-toggle
         class="hidden md:inline-flex items-center text-[13px] font-bold text-mut hover:text-white transition">VI</button>
+      <a href="http://160.25.81.177:3000/auth/login" target="_blank" class="hidden md:inline-flex items-center text-[14px] font-semibold text-cloud hover:text-lime transition border border-night-line rounded-full px-4 py-2">Đăng nhập</a>
       <Button href="/dang-ky" class="text-[15px] py-3 px-5">Đăng ký học thử</Button>
       <!-- toggle menu mobile -->
       <button type="button" aria-label="Mở menu" aria-expanded="false" data-nav-toggle
@@ -55,6 +56,7 @@ const links = [
   <div data-nav-panel class="md:hidden hidden border-t border-night-line bg-night">
     <nav class="wrap py-4 flex flex-col gap-1 font-semibold text-cloud">
       {links.map((l) => <a href={href(l.href)} class="py-2.5 hover:text-lime transition">{l.label}</a>)}
+      <a href="http://160.25.81.177:3000/auth/login" target="_blank" class="py-2.5 hover:text-lime transition border-t border-night-line mt-1 pt-3 text-mut">Đăng nhập</a>
     </nav>
   </div>
 </header>
