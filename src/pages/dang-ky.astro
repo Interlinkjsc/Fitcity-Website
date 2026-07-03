@@ -23,7 +23,7 @@ const crumb = [
 const schema = [organizationSchema(), breadcrumbSchema(crumb)];
 
 const _penv = typeof process !== 'undefined' ? process.env : {};
-const endpoint = (_penv.PUBLIC_TRIAL_ENDPOINT ?? import.meta.env.PUBLIC_TRIAL_ENDPOINT) || 'http://160.25.81.177/register-lead';
+const endpoint = (_penv.PUBLIC_TRIAL_ENDPOINT ?? import.meta.env.PUBLIC_TRIAL_ENDPOINT) || 'https://fitcity.fit/register-lead';
 ---
 <Base
   title="Đăng ký học thử miễn phí — Lớp vận động trẻ em | FitCity"

@@ -1,5 +1,5 @@
 // Helper sinh JSON-LD schema (SEO local). Verify theo Google docs.
-const SITE = 'https://fitcity.vn';
+const SITE = 'https://fitcity.fit';
 
 export function organizationSchema() {
   return {

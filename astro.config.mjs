@@ -25,7 +25,7 @@ function rehypeBasePrefix() {
 }
 
 export default defineConfig({
-  site: 'https://fitcity.vn',
+  site: process.env.SITE_URL || 'https://fitcity.fit',
   base: process.env.PREVIEW_BASE || '/',
   output: 'server',
   adapter: node({ mode: 'standalone' }),
