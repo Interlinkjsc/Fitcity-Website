@@ -23,11 +23,21 @@ const {
 // Fetch settings từ FMS mỗi request (SSR) — không cache, đổi ERP là web cập nhật ngay.
 const s = await getSettings();
 
-// Brand colors từ ERP /admin/website/theme → override CSS vars toàn site.
+// Brand colors từ ERP CMS → override CSS vars toàn site.
+// Bug 6/7 #W1: vars dùng dạng triplet "R G B" cho rgb(var(--x) / alpha) —
+// bơm thẳng mã hex làm màu invalid, mỗi page hiển thị một kiểu. Convert + validate.
+function hexToTriplet(hex: string): string | null {
+  const m = /^#?([0-9a-fA-F]{6})$/.exec(String(hex || '').trim());
+  if (!m) return null;
+  const n = parseInt(m[1], 16);
+  return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
+}
 let themeStyle = '';
 const parts: string[] = [];
-if (s.brand_forest) parts.push(`--c-forest:${s.brand_forest}`);
-if (s.brand_orange) parts.push(`--c-orange:${s.brand_orange}`);
+const forestTriplet = hexToTriplet(s.brand_forest);
+const orangeTriplet = hexToTriplet(s.brand_orange);
+if (forestTriplet) parts.push(`--c-forest:${forestTriplet}`);
+if (orangeTriplet) parts.push(`--c-orange:${orangeTriplet}`);
 if (parts.length) themeStyle = `:root{${parts.join(';')}}`;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;

@@ -22,18 +22,26 @@ export function resolveSlot(
   return slotImg(fallbackFile);
 }
 
+// Bug 6/7 #W2: admin dán LINK (http/https, kể cả Google Drive) thay vì key file.
+// Link Drive dạng /file/d/<id>/view không nhúng <img> được → đổi sang thumbnail endpoint.
+function normalizeAbsoluteImageUrl(url: string): string {
+  const drive = /drive\.google\.com\/(?:file\/d\/([\w-]+)|open\?id=([\w-]+))/.exec(url);
+  if (drive) {
+    const id = drive[1] || drive[2];
+    return `https://drive.google.com/thumbnail?id=${id}&sz=w1600`;
+  }
+  return url;
+}
+
 export function mediaUrl(key?: string | null): string | undefined {
   if (!key) return undefined;
+  if (/^https?:\/\//i.test(key)) return normalizeAbsoluteImageUrl(key);
   const mediaBase = (typeof process !== 'undefined' ? process.env.PUBLIC_MEDIA_URL : undefined)
     ?? import.meta.env.PUBLIC_MEDIA_URL
     ?? '/uploads';
-  return mediaBase.replace(/\/+$/, '') + '/' + key;
+  return mediaBase.replace(/\/+$/, '') + '/' + key.replace(/^\/+/, '');
 }
 
 export function imageKeyUrl(key?: string | null): string | undefined {
-  if (!key) return undefined;
-  const mediaBase = (typeof process !== 'undefined' ? process.env.PUBLIC_MEDIA_URL : undefined)
-    ?? import.meta.env.PUBLIC_MEDIA_URL
-    ?? '/uploads';
-  return mediaBase.replace(/\/+$/, '') + '/' + key;
+  return mediaUrl(key);
 }

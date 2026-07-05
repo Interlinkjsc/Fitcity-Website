@@ -115,6 +115,8 @@ const endpoint = (_penv.PUBLIC_TRIAL_ENDPOINT ?? import.meta.env.PUBLIC_TRIAL_EN
             <div class="inline-grid place-items-center w-12 h-12 rounded-full bg-leaf text-white"><Icon name="check" class="w-6 h-6" /></div>
             <h3 class="text-lg font-extrabold text-white mt-2">Đã nhận đăng ký!</h3>
             <p class="text-cloud text-[15px] mt-1">Cảm ơn bạn — FitCity sẽ liên hệ sớm để xếp lịch học thử cho con.</p>
+            <!-- Bug 6/7 #W4: hiển thị lại thông tin khách vừa gửi -->
+            <div data-trial-summary class="mt-4 text-left text-sm text-cloud bg-night-soft/60 rounded-xl p-4 space-y-1"></div>
           </div>
         </form>
       </Reveal>
@@ -205,7 +207,20 @@ const endpoint = (_penv.PUBLIC_TRIAL_ENDPOINT ?? import.meta.env.PUBLIC_TRIAL_EN
           const body = Object.entries(payload).map(([k, v]) => `${k}: ${v}`).join('%0D%0A');
           window.location.href = `mailto:fitcityofficial@gmail.com?subject=${encodeURIComponent('Đăng ký học thử FitCity')}&body=${body}`;
         }
-        form.querySelectorAll<HTMLElement>('input,select,textarea,[data-submit],.text-xs').forEach((el) => (el.style.display = 'none'));
+        form.querySelectorAll<HTMLElement>('label,input,select,textarea,[data-submit],.text-xs,.fc-err').forEach((el) => (el.style.display = 'none'));
+        // Bug 6/7 #W4: tóm tắt lại thông tin đã đăng ký cho khách xem
+        const summary = ok.querySelector<HTMLElement>('[data-trial-summary]');
+        if (summary) {
+          const rows: string[] = [];
+          const label: Record<string, string> = { name: 'Phụ huynh', phone: 'SĐT', email: 'Email', branch: 'Cơ sở', program: 'Chương trình', age: 'Độ tuổi của con', notes: 'Ghi chú' };
+          for (const [k, v] of Object.entries(payload)) {
+            if (!v || !label[k]) continue;
+            const branchSel = form.querySelector<HTMLSelectElement>('[name=branch]');
+            const shown = k === 'branch' && branchSel ? (branchSel.selectedOptions[0]?.text || String(v)) : String(v);
+            rows.push(`<div><span class="text-mut">${label[k]}:</span> <strong class="text-white">${shown.replace(/</g, '&lt;')}</strong></div>`);
+          }
+          summary.innerHTML = rows.join('');
+        }
         ok.hidden = false;
         ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } catch {
