@@ -27,7 +27,7 @@ const loc = programLocale(program.slug);
 
 // Ảnh lớp: ưu tiên image_key (/admin/chương trình), rồi slot program-<slug> (/admin/anh-vi-tri), rồi tĩnh.
 // Đo trước/sau: slot program-<slug>-before/-after (admin gán được). Thiếu hết → placeholder, KHÔNG bịa.
-const classImg = imageKeyUrl(program.image_key) ?? resolveSlot(slotMap, `program-${program.slug}`, `images/programs/${program.slug}.webp`);
+const classImg = resolveSlot(slotMap, `program-${program.slug}`, `images/programs/${program.slug}.webp`) ?? imageKeyUrl(program.image_key);
 const beforeImg = resolveSlot(slotMap, `program-${program.slug}-before`, `images/programs/${program.slug}-before.webp`);
 const afterImg = resolveSlot(slotMap, `program-${program.slug}-after`, `images/programs/${program.slug}-after.webp`);
 

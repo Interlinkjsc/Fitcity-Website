@@ -35,7 +35,11 @@ function normalizeAbsoluteImageUrl(url: string): string {
 
 export function mediaUrl(key?: string | null): string | undefined {
   if (!key) return undefined;
+  // Link tuyệt đối (kể cả Google Drive) → chuẩn hoá, không ghép base.
   if (/^https?:\/\//i.test(key)) return normalizeAbsoluteImageUrl(key);
+  // Bug 23/7 W1-W3: key bắt đầu bằng '/' là ĐƯỜNG DẪN TĨNH của site (Astro phục vụ),
+  // KHÔNG phải key trong R2/uploads → trả nguyên, tránh biến /images/... thành /uploads/images/...
+  if (key.startsWith('/')) return key;
   const mediaBase = (typeof process !== 'undefined' ? process.env.PUBLIC_MEDIA_URL : undefined)
     ?? import.meta.env.PUBLIC_MEDIA_URL
     ?? '/uploads';

@@ -38,16 +38,21 @@ const heroTiles = [1, 2, 3, 4, 5, 6].map((i) =>
 // Carousel: hero chi nhánh — CÙNG nguồn với trang chi tiết (image_key → slot branch-<slug>-hero → tĩnh).
 const carouselBranches = branches.map((b) => ({
   ...b,
-  img: imageKeyUrl(b.image_key) ?? resolveSlot(slotMap, `branch-${b.slug}-hero`, `images/branches/${b.slug}-hero.webp`),
+  img: resolveSlot(slotMap, `branch-${b.slug}-hero`, `images/branches/${b.slug}-hero.webp`) ?? imageKeyUrl(b.image_key),
 }));
 
 // Chương trình → ẢNH THẬT từng lớp (slot images/programs/<slug>.webp, dashboard ghi đè được).
 // BoxingKid là nội dung MỚI, web cũ chưa có ảnh boxing → slotImg trả undefined → MediaFrame hiện
 // PLACEHOLDER rõ ràng (KHÔNG bịa icon AI). Thay icon tròn cartoon "AI" cũ bằng ảnh THẬT.
+// Bug 23/7 W1: ưu tiên slot admin upload → ảnh admin gắn ở ERP (image_key, kể cả Drive) → ảnh tĩnh.
+const programBySlug = Object.fromEntries(programs.map((p) => [p.slug, p]));
+const resolveProgImg = (slug: string) =>
+  resolveSlot(slotMap, `program-${slug}`, `images/programs/${slug}.webp`)
+  ?? imageKeyUrl(programBySlug[slug]?.image_key);
 const progImg: Record<string, string | undefined> = {
-  gymkid: slotImg('images/programs/gymkid.webp'),
-  boxingkid: slotImg('images/programs/boxingkid.webp'),
-  pilateskid: slotImg('images/programs/pilateskid.webp'),
+  gymkid: resolveProgImg('gymkid'),
+  boxingkid: resolveProgImg('boxingkid'),
+  pilateskid: resolveProgImg('pilateskid'),
 };
 
 // Social band — icon BRAND thật (inline SVG, currentColor). FB link đã biết; còn lại chờ anh Quân.

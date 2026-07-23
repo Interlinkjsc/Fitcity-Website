@@ -28,7 +28,7 @@ const slots = timetableFor(branch.slug);
 
 // Ảnh hero: ưu tiên image_key (/admin/cơ sở), rồi slot branch-<slug>-hero (/admin/anh-vi-tri), rồi tĩnh.
 // CÙNG nguồn với carousel trang chủ (đồng bộ — đổi 1 chỗ là cả 2 đổi). Thiếu hết → placeholder, KHÔNG bịa.
-const heroImg = imageKeyUrl(branch.image_key) ?? resolveSlot(slotMap, `branch-${branch.slug}-hero`, `images/branches/${branch.slug}-hero.webp`);
+const heroImg = resolveSlot(slotMap, `branch-${branch.slug}-hero`, `images/branches/${branch.slug}-hero.webp`) ?? imageKeyUrl(branch.image_key);
 const galleryImgs = [1, 2, 3].map((g) => resolveSlot(slotMap, `branch-${branch.slug}-g${g}`, `images/branches/${branch.slug}-g${g}.webp`));
 
 // Related: 1 chi nhánh khác CÙNG thành phố (vòng quanh), fallback chi nhánh kế tiếp.
